@@ -7,13 +7,23 @@ import subprocess
 import sys
 import tempfile
 
-from audit import ALLOWED, LEAN, MODULES, public_names, require, run
+from audit import ALLOWED, LEAN, PROOF_MODULES, REGISTRY, public_names, require, run, solution_names
 
 
 def validate_export(source, roots):
     """Resolve names in lean4export v3, checking actual declarations, not references."""
     names = {0: ""}
-    pending = set(roots)
+    goals = set(roots)
+    require(goals and len(goals) == len(roots), "empty or duplicate export roots")
+    pending = goals.copy()
+
+    def record(name, kind):
+        if name in REGISTRY:
+            require(kind == "thm", f"Solution root is not a theorem: {name}")
+        if name in goals:
+            require(name in pending, f"duplicate exported declaration {name}")
+            pending.remove(name)
+
     axioms = set()
     with source.open("rb") as f:
         metadata = json.loads(next(f))["meta"]
@@ -33,11 +43,11 @@ def validate_export(source, roots):
                 axioms.add(names[obj["axiom"]["name"]])
             elif "inductive" in obj:
                 for item in obj["inductive"]["types"]:
-                    pending.discard(names[item["name"]])
+                    record(names[item["name"]], "inductive")
             else:
                 for key in ("def", "thm", "opaque"):
                     if key in obj:
-                        pending.discard(names[obj[key]["name"]])
+                        record(names[obj[key]["name"]], key)
     require(not pending, f"export omitted {sorted(pending)}")
     require(axioms <= ALLOWED, f"unexpected exported axioms {axioms}")
     print("Exported", len(roots), "roots with axioms", ", ".join(sorted(axioms)), flush=True)
@@ -70,13 +80,13 @@ def mac_checkers(directory, source):
 
 
 def main():
-    roots = public_names()
+    roots = public_names() + solution_names()
     with tempfile.TemporaryDirectory(prefix="shift-export-") as scratch:
         directory = Path(scratch).resolve()
         source = directory / "proofs.ndjson"
         print("Exporting proof dependencies with leanexport", flush=True)
         with source.open("wb") as f:
-            subprocess.run(["lake", "env", "leanexport", *MODULES, "--", *roots],
+            subprocess.run(["lake", "env", "leanexport", *PROOF_MODULES, "--", *roots],
                            stdout=f, cwd=LEAN, check=True)
         digest = hashlib.sha256()
         with source.open("rb") as f:

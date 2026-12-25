@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BWSRegistry.shields_question_23",
+    "BWSRegistry.hilbert_weighted_shift_hyperinvariant",
+    "BWSRegistry.exists_pair_exact",
+    "BWSRegistry.gbws_hyperinvariant",
+    "BWSRegistry.finite_multiplicity_hyperinvariant",
+    "BWSRegistry.lcg_left_action"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

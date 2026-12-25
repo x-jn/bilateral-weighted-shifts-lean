@@ -1,5 +1,5 @@
 name = "BilateralWeightedShifts"
-defaultTargets = ["TranslationInvariant", "Extensions", "RealScalars", "Hardy", "Decay", "Growth", "HardyExtension", "HardyIndex", "HardyDivision", "Fourier", "Countable", "Commutant", "FamilyTopology", "Coordinates"]
+defaultTargets = ["TranslationInvariant", "Extensions", "RealScalars", "Hardy", "Decay", "Growth", "HardyExtension", "HardyIndex", "HardyDivision", "Fourier", "Countable", "Commutant", "FamilyTopology", "Coordinates", "Solution"]
 
 [[require]]
 name = "mathlib"
@@ -47,3 +47,9 @@ name = "FamilyTopology"
 
 [[lean_lib]]
 name = "Coordinates"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Challenge"

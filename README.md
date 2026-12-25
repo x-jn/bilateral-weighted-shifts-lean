@@ -10,7 +10,7 @@ The proof constructs two normalized sequences whose bilinear cross-correlation v
 
 ## Formal statements
 
-The coordinate and Hilbert-basis formulations are [`TI.shields_question_23`](lean/TranslationInvariant.lean) and [`TI.hilbert_weighted_shift_hyperinvariant`](lean/Extensions.lean). Section 8 and the [statement map](docs/coverage.tsv) distinguish direct proofs, equivalent models and conditional deductions. The [declaration table](docs/declarations.tsv) records each checked type and its axioms. See the [verification report](docs/verification.md) for the scope of the proof audit and reproduction details.
+The coordinate and Hilbert-basis formulations are [`TI.shields_question_23`](lean/TranslationInvariant.lean) and [`TI.hilbert_weighted_shift_hyperinvariant`](lean/Extensions.lean). Section 8 and the [statement map](docs/coverage.tsv) distinguish direct proofs, equivalent models and conditional deductions. The [declaration table](docs/declarations.tsv) records the checked types and axioms of 336 original declarations in namespace `TI`. The [verification report](docs/verification.md) explains the proof audit and the external mathematical inputs.
 
 The Hardy-space application uses a consequence of Esterle–Volberg, Theorem 5.8. The weight extension, division property and index computation are proved in Lean. Remarks 14 and 15 use the Cartwright–Levinson theorem and Esterle–Volberg, Theorem 6.1, respectively.
 
@@ -22,7 +22,9 @@ Use Git, Bash, Python 3.9 or newer and elan. The `BilateralWeightedShifts` packa
 ./scripts/verify.sh
 ```
 
-This retrieves the Mathlib cache, builds all targets, runs a fresh importer with `#check` and `#print axioms`, compares the results with the declaration table, replays the modules and checks the exported proofs. Use `LEAN_NUM_THREADS=2` to limit Lean parallelism.
+This retrieves the Mathlib cache and builds the 15 default proof modules. Separate Lean processes check the 336 original declarations against the table and the six `Solution` theorems against the corresponding `TI` types and axioms. The audit replays the modules and checks all 342 export roots. Use `LEAN_NUM_THREADS=2` to limit Lean parallelism.
+
+The six [comparison statements](lean/Challenge.lean) are checked against [Solution](lean/Solution.lean). Only Challenge contains the six intentional placeholders.
 
 With pdfLaTeX, `kpsewhich` and Poppler’s `pdfinfo` and `pdftotext` on the search path, run
 
