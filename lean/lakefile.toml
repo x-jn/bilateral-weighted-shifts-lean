@@ -1,0 +1,49 @@
+name = "BilateralWeightedShifts"
+defaultTargets = ["TranslationInvariant", "Extensions", "RealScalars", "Hardy", "Decay", "Growth", "HardyExtension", "HardyIndex", "HardyDivision", "Fourier", "Countable", "Commutant", "FamilyTopology", "Coordinates"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "TranslationInvariant"
+
+[[lean_lib]]
+name = "Extensions"
+
+[[lean_lib]]
+name = "RealScalars"
+
+[[lean_lib]]
+name = "Hardy"
+
+[[lean_lib]]
+name = "Decay"
+
+[[lean_lib]]
+name = "Growth"
+
+[[lean_lib]]
+name = "HardyExtension"
+
+[[lean_lib]]
+name = "HardyIndex"
+
+[[lean_lib]]
+name = "HardyDivision"
+
+[[lean_lib]]
+name = "Fourier"
+
+[[lean_lib]]
+name = "Countable"
+
+[[lean_lib]]
+name = "Commutant"
+
+[[lean_lib]]
+name = "FamilyTopology"
+
+[[lean_lib]]
+name = "Coordinates"

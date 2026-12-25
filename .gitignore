@@ -1,0 +1,14 @@
+.DS_Store
+.lake/
+*.olean
+*.olean.*
+*.ilean
+*.aux
+*.fls
+*.log
+*.out
+*.synctex.gz
+__pycache__/
+
+# Optional local typesetting tools
+/.tools/

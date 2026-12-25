@@ -1,0 +1,913 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[expansion=false]{microtype}
+\usepackage{amssymb}
+\usepackage[margin=2.6cm]{geometry}
+\usepackage[hidelinks,pdfusetitle=false]{hyperref}
+\hypersetup{pdfauthor={Jianuo Xu},pdftitle={Every bilateral weighted shift has a nontrivial hyperinvariant subspace}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\D}{\mathbb D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\conj}[1]{\overline{#1}}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\ran}{ran}
+
+\title[Bilateral weighted shifts]{Every bilateral weighted shift\\
+has a nontrivial hyperinvariant subspace}
+\author{Jianuo Xu}
+\date{25 December 2026}
+\subjclass[2020]{Primary 47A15, 47B37; Secondary 43A15, 46E30}
+\keywords{Bilateral weighted shift, hyperinvariant subspace, translation invariant subspace,
+weighted sequence space, locally compact group, weighted Hardy space}
+
+\begin{document}
+
+\begin{abstract}
+Every nonzero bilateral shift with scalar weights on a complex Hilbert space has a nonzero proper closed
+subspace invariant under every bounded operator that commutes with the shift. This answers
+Question~23 in Shields's survey. The proof starts with a dimension estimate on finite cyclic
+groups. It produces two normalized sequences on the integers whose cross-correlation vanishes
+at every lag and whose pointwise bounds involve a prescribed weight and its reciprocal.
+Taking the closed span of the translates gives a nontrivial subspace invariant under
+the shift and its inverse on weighted $\ell^p$ spaces
+for $1\le p<\infty$ and on weighted $c_0$ when the ratios of consecutive weights are bounded above
+and away from zero.
+We also treat generalized bilateral weighted shifts on Banach spaces, operator weights of finite
+multiplicity for $1\le p\le\infty$, and weighted $L^p$ spaces on locally compact groups.
+An application of a theorem of Esterle and Volberg gives zero-free invariant subspaces of
+index one in weighted Hardy spaces.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The problem}
+We work over $\C$ unless otherwise specified. In the title, a bilateral weighted shift
+is a nonzero operator with scalar weights. Individual weights may vanish. The zero operator
+commutes with every bounded operator and has no nontrivial hyperinvariant subspace.
+A closed linear subspace is \emph{hyperinvariant} for an operator if it is invariant under
+every bounded linear operator commuting with it.
+
+A \emph{weight} on $\Z$ is a function $w:\Z\to(0,\infty)$ such that
+\begin{equation}\label{eq:weight}
+\sup_{n\in\Z}\max\Bigl\{\frac{w(n+1)}{w(n)},\frac{w(n)}{w(n+1)}\Bigr\}<\infty .
+\end{equation}
+For $1\le p<\infty$ let $\ell^p(\Z,w)$ be the Banach space of all $a:\Z\to\C$ with
+$\sum_n\abs{a(n)w(n)}^p<\infty$, and let $c_0(\Z,w)$ be the space of all $a$ with $a(n)w(n)\to0$ as
+$\abs n\to\infty$. By \eqref{eq:weight} the shift $(Sa)(n)=a(n-1)$ is bounded and invertible on these
+spaces. A closed subspace $M$ is \emph{translation invariant} if $SM=M$, and it is \emph{nontrivial}
+if it is neither $\{0\}$ nor the whole space.
+
+\begin{center}
+\emph{Does $\ell^p(\Z,w)$ have a nontrivial translation invariant subspace for every weight $w$?}
+\end{center}
+
+For $p=2$ the question is equivalent to the existence of a nontrivial hyperinvariant
+subspace for every nonzero bilateral weighted shift on Hilbert space. Atzmon
+\cite[p.~1410]{Atzmon2001} identifies this as Question~23 of Shields \cite{Shields}.
+A zero weight gives a nontrivial kernel. For injective noninvertible
+shifts see \cite[p.~393]{CPS} or the proof of Theorem~\ref{thm:gbws}. For an invertible shift with weights $\alpha_n$,
+set $a_0=1$, $a_{n+1}=\alpha_n a_n$ and $w(n)=\abs{a_n}$. Multiplication
+by $a_n$ identifies $\ell^2(\Z,w)$ isometrically with $\ell^2(\Z)$ and
+intertwines $S$ with the given shift.
+
+The commutant of $S$ is the strong closure of the Laurent polynomials in $S$
+\cite[p.~393]{CPS}. Indeed, put $(D_tx)(n)=e^{int}x(n)$. If $CS=SC$,
+then $D_tCD_{-t}$ commutes with $S$ since $D_tSD_{-t}=e^{it}S$.
+This family is strongly continuous by finite approximation. Its $k$th Fourier
+coefficient $B_k$ has entries only on $i-j=k$. Thus $S^{-k}B_k$ is diagonal
+and commutes with $S$, so is scalar. The Fej\'er means at zero converge
+strongly to $C$. Since the commutant is strongly closed, this proves the
+claim. Hence $M$ is hyperinvariant for $S$ if and only if $SM=M$.
+
+Domar \cite[pp.~135--136]{Domar1981} considered the two-sided question for $\ell^p$ and
+$c_0$ on $\Z$. On $\R$ he proved existence for positive measurable weights with
+$\sup_{x\in\R,\,|t|\le1}w(x+t)/w(x)<\infty$ \cite[Theorem~4]{Domar1981}.
+Borichev \cite[pp.~286--287]{Borichev} relates Domar's later work
+\cite{Domar1983} to the Titchmarsh convolution theorem for functions
+that decay rapidly on one half-line. On $\Z$, Domar \cite[\S4]{Domar1997}
+constructed an annihilating pair by sampling an entire function when $\log w$ is
+odd with bounded first differences and absolutely summable second differences.
+
+As summarized by Atzmon \cite[p.~2050]{Atzmon2005}, for $p=2$ other cases include $\sum_n\abs{\log w(n)}/(1+n^2)<\infty$
+\cite{Atzmon1984}, non-increasing weights equal to $1$ on the nonnegative integers
+\cite{Esterle1997}, and even weights \cite{Atzmon2000}. The same account describes the reduction of Apostol \cite{Apostol} to
+$\log w(n)=o(\abs n)$. The question also appears in \cite[p.~190]{EV2002} and,
+for invertible scalar shifts, in \cite[Problem~4.3]{HP}.
+K\'erchy and Pearcy announced the scalar Hilbert space result in
+\cite[v1, Corollary~33]{KP}. Their withdrawal notice \cite[v2]{KP} reports
+a counterexample by Hari Bercovici to their Theorem~3.
+
+\subsection{Results}
+We first construct two sequences with prescribed decay. Their pairing is bilinear,
+with no complex conjugation.
+
+\begin{theorem}\label{thm:pair}
+Let $\varphi:\Z\to\R$ satisfy $\abs{\varphi(n+1)-\varphi(n)}\le L$ for all $n$, and put
+$K=\sqrt{11}\,e^{8(L+2)}$. There are $f,y:\Z\to\C$ with $f(0)=y(0)=1$ such that for all $n,m\in\Z$
+\begin{gather}
+\abs{f(n)}\le \frac{K\,e^{\varphi(0)-\varphi(n)}}{1+n^2},\qquad
+\abs{y(n)}\le \frac{K\,e^{\varphi(n)-\varphi(0)}}{1+n^2},\label{eq:bounds}\\
+\sum_{n\in\Z}f(n)\,y(n+m)=0.\label{eq:corr}
+\end{gather}
+\end{theorem}
+
+The series in \eqref{eq:corr} converges absolutely, since
+$\abs{f(n)y(n+m)}\le K^2 e^{L\abs m}/(1+n^2)$. If $\varphi=\log w$, then
+$f\in\ell^p(\Z,w)$, and by \eqref{eq:corr} all translates of $f$ are annihilated by the functional
+$a\mapsto\sum_na(n)y(n)$. This gives the first consequence.
+
+\begin{corollary}\label{cor:lp}
+For every weight $w$ on $\Z$ and every $1\le p<\infty$, the space $\ell^p(\Z,w)$ has a nontrivial closed
+translation invariant subspace. The same holds for $c_0(\Z,w)$.
+\end{corollary}
+
+The next theorem concerns the generalized bilateral weighted shifts of Atzmon \cite[\S5]{Atzmon1984}.
+He proved it when $\inf_n\abs{\alpha_n}=0$ and when all $\alpha_n\ne0$ and a two-sided logarithmic sum is
+finite \cite[Theorem~5.1]{Atzmon1984}.
+
+\begin{theorem}\label{thm:gbws}
+Let $E$ be a complex Banach space and let $(e_n)_{n\in\Z}$ be a sequence of unit vectors in $E$ whose
+linear span is dense. Assume that there are $e_n^*\in E^*$ with $\ip{e_n}{e_m^*}=\delta_{nm}$ and
+$\sup_n\norm{e_n^*}<\infty$. Let $A\ne0$ be a bounded operator on $E$ such that
+$Ae_n=\alpha_ne_{n+1}$ for all $n\in\Z$, where $\alpha_n\in\C$. Then $A$ has a nontrivial closed
+hyperinvariant subspace.
+\end{theorem}
+
+If $E$ is a Hilbert space and $(e_n)$ is an orthonormal basis, this is the positive answer to Shields's
+question. The result extends to shifts of finite multiplicity.
+
+\begin{theorem}\label{thm:matrix}
+Let $V$ be a complex normed space of finite dimension, let $1\le p\le\infty$, and let $T\neq0$ be a
+bounded operator on $\ell^p(\Z,V)$ of the form $(Tx)(n+1)=A_nx(n)$, $n\in\Z$, with linear maps
+$A_n:V\to V$. Then $T$ has a nontrivial closed hyperinvariant subspace.
+\end{theorem}
+
+For shifts of finite multiplicity on Hilbert space, Hazarika and Das
+\cite[abstract]{HD} obtain a nontrivial invariant subspace for the spectral
+radius algebra when one of its diagonal components is proper. The finite-dimensional hypothesis
+in Theorem~\ref{thm:matrix} is essential. The examples of OpenAI
+\cite[Theorem~1.1]{OpenAI} and M\"uller and Tomilov \cite[Theorem~5.2]{MT} are
+bilateral shifts on $\ell^2(\Z,H)$ with $\dim H=\infty$ and commuting positive
+multiplication operators as weights. They have no nontrivial hyperinvariant
+subspace. Their weights are not uniformly bounded below, so these examples do
+not decide the case of invertible shifts of infinite multiplicity.
+
+Let $G$ be a locally compact Hausdorff group with regular left Haar measure $dx$.
+We use the Borel $\sigma$-algebra. Regularity means outer regularity on Borel sets
+and inner approximation of open sets by compact sets. No countability assumption
+on $G$ is needed. A weight on $G$ is a Borel
+function $w:G\to(0,\infty)$ which is bounded and bounded away from $0$ on every compact set and satisfies
+\begin{equation}\label{eq:Gweight}
+W(s):=\sup_{x\in G}\frac{w(sx)}{w(x)}<\infty\qquad(s\in G).
+\end{equation}
+Then the left translations $(\lambda_sF)(x)=F(s^{-1}x)$ are bounded on the space $L^p(G,w)$ of all
+measurable $F$ with $\int_G\abs{Fw}^p\,dx<\infty$, modulo equality almost everywhere.
+Its norm is $\norm F_{p,w}=\norm{Fw}_p$.
+
+\begin{theorem}\label{thm:group}
+Let $G$ be a locally compact Hausdorff group with more than one element, let $w$ be a weight on $G$, and
+let $1\le p<\infty$. Then $L^p(G,w)$ has a nontrivial closed subspace that is invariant under all left
+translations.
+\end{theorem}
+
+For non-compact abelian groups this solves the translation invariant subspace problem as formulated by
+Atzmon \cite[pp.~1409--1410]{Atzmon2001}. He proved it for $1<p<\infty$ and weights for which
+$w(x^{-1})/w(x)$ is bounded \cite[Theorem~3]{Atzmon2001}. The step from $\Z$ to $G$ is short.
+
+Finally, let $S^+$ be the class of all $\sigma:\{0,1,2,\dots\}\to(0,\infty)$ for which
+$\sigma(n+1)/\sigma(n)$ is bounded and bounded away from $0$ and for which
+$\sup_p(\sigma(p)/\sigma(n+p))^{1/n}\to1$ and $\sup_p(\sigma(n+p)/\sigma(p))^{1/n}\to1$ as $n\to\infty$.
+For $\sigma\in S^+$ let $H^2_\sigma(\D)$ be the Hilbert space of all power series
+$h=\sum_{n\ge0}\hat h(n)z^n$ with $\sum_n\abs{\hat h(n)}^2\sigma(n)^2<\infty$. Such series
+are holomorphic in the unit disc $\D$. A subspace $N$ with $zN\subset N$ is \emph{zero-free} if no point of
+$\D$ is a common zero of all its elements, and its \emph{index} is $\dim(N/zN)$. The following corollary
+answers Problem~3 of Esterle and Volberg \cite[p.~218]{EV2002}. We use their description of translation invariant subspaces.
+
+\begin{corollary}\label{cor:EV}
+For every $\sigma\in S^+$ the space $H^2_\sigma(\D)$ has a nontrivial closed $z$-invariant subspace that
+is zero-free and has index $1$.
+\end{corollary}
+
+\subsection{Idea of the proof}
+We look for $f$ and $y$ on a finite cyclic group $G=\Z/N\Z$ first. There, pairs with vanishing
+cross-correlation are plentiful. We take $f$ from the space $V_d$ of trigonometric
+polynomials with frequencies $0,\dots,d-1$ and $\conj y$ from its orthogonal complement.
+Both spaces are translation invariant. We have to find a $d$ for which $f$ and $y$ can be normalized by $f(0)=y(0)=1$ and
+satisfy bounds that do not depend on $N$. These bounds must be slightly better than what the weight asks
+for, since otherwise the mass could escape to infinity as $N\to\infty$. If this were impossible for
+every $d$, then there would be a $d$ for which two extremal problems degenerate simultaneously, one for
+$V_d$ and one for $V_{d+1}^\perp$. Now multiplication by $(z-a)^4$, with $a$ close to $1$, maps $V_d$ into
+$V_{d+4}$ and changes the weight by exactly the factor that we want to gain. In this way we would obtain
+a space of dimension at least $N-4$ consisting of functions that are very small at the five points
+$0,1,2,3,4$, and this is impossible for reasons of dimension.
+
+\section{Sequences with vanishing cross-correlation}\label{sec:pair}
+
+Subtracting $\varphi(0)$ changes neither the hypothesis nor the bounds in
+Theorem~\ref{thm:pair}. We assume throughout this section that $\varphi(0)=0$.
+
+\subsection{The finite model}
+Fix an integer $M\ge2$ and put $N=4M$, $G=\Z/N\Z$. We represent the elements of $G$ by the integers $n$
+with $-N/2\le n<N/2$, and $\abs n$ denotes the absolute value of this representative. Define $t:G\to\Z$ by
+\[
+t(n)=\begin{cases} n & \text{if }\abs n\le M,\\ 2M-n & \text{if }M<n<2M,\\ -2M-n & \text{if }-2M\le n<-M.\end{cases}
+\]
+Then $\abs{t(n+1)-t(n)}=1$ for every $n\in G$, including the step from $2M-1$ to $-2M$. Hence $\varphi_N:=\varphi\circ t$
+satisfies
+\begin{equation}\label{eq:phiN}
+\abs{\varphi_N(n+1)-\varphi_N(n)}\le L\quad(n\in G),\qquad \varphi_N(n)=\varphi(n)\quad(\abs n\le M).
+\end{equation}
+Let $\zeta=e^{2\pi i/N}$, $a=1+4/N$, and
+\[
+\Lambda(n)=\log\frac{\abs{\zeta^n-a}}{a-1}\qquad(n\in G).
+\]
+Then $\Lambda(0)=0$,
+\begin{equation}\label{eq:L1}
+e^{2\Lambda(n)}=1+\frac{N^2}{4}\,a\,\sin^2\frac{\pi n}{N}\ \ge\ 1+n^2\qquad(n\in G),
+\end{equation}
+\begin{equation}\label{eq:L2}
+\abs{\Lambda(n+1)-\Lambda(n)}\le\log\Bigl(1+\frac\pi2\Bigr)<1\qquad(n\in G).
+\end{equation}
+For \eqref{eq:L1} use $\abs{\zeta^n-a}^2=(a-1)^2+4a\sin^2(\pi n/N)$, $(a-1)^2=16/N^2$ and
+$\abs{\sin(\pi n/N)}\ge2\abs n/N$. For \eqref{eq:L2} note that $\abs{\zeta^{n+1}-a}$ and $\abs{\zeta^n-a}$
+differ by at most $\abs{\zeta-1}\le2\pi/N$ and are both at least $a-1=4/N$, so that each of their two
+quotients is at most $1+\pi/2$.
+
+\subsection{Translation invariant spaces of functions on \texorpdfstring{$G$}{G}}
+Write $\ip gh=\sum_{n\in G}g(n)\conj{h(n)}$. For $0\le d\le N$ let
+\[
+V_d=\{\,n\mapsto P(\zeta^n):\ P\in\C[z],\ \deg P<d\,\}\subset\C^G .
+\]
+The characters $\chi_j(n)=\zeta^{jn}$, $0\le j<N$, form an orthogonal basis of $\C^G$. The space $V_d$ is
+the span of $\chi_0,\dots,\chi_{d-1}$, and $V_d^\perp$ is the span of $\chi_d,\dots,\chi_{N-1}$. So
+$\dim V_d=d$, $V_0=\{0\}$, $V_N=\C^G$, and both $V_d$ and $V_d^\perp$ are \emph{translation invariant}, that
+is, invariant under $g\mapsto g(\cdot+m)$ for all $m\in G$.
+
+For $u:G\to\R$ put $\norm g_u^2=\sum_{n\in G}\abs{g(n)}^2e^{2u(n)}$. Let $\delta>0$. We say that a subspace
+$V\subset\C^G$ is \emph{$\delta$-small for $u$} if
+\[
+\abs{g(0)}^2e^{2u(0)}\le\delta\,\norm g_u^2\qquad\text{for all }g\in V.
+\]
+This property is inherited by subspaces of $V$.
+
+\begin{lemma}\label{lem:move}
+Let $V\subset\C^G$ be translation invariant and $\delta$-small for $u$, and suppose that
+$\abs{u(n+1)-u(n)}\le\ell$ for all $n\in G$. Then
+$\abs{g(j)}^2e^{2u(j)}\le e^{4j\ell}\,\delta\,\norm g_u^2$ for all $g\in V$ and all integers $j\ge0$.
+\end{lemma}
+
+\begin{proof}
+Applying the definition to $g(\cdot+j)\in V$ and using $u(n)\le u(n+j)+j\ell$ gives
+\[
+\abs{g(j)}^2e^{2u(0)}\le\delta\sum_{n\in G}\abs{g(n+j)}^2e^{2u(n)}\le e^{2j\ell}\,\delta\,\norm g_u^2 .
+\]
+It remains to multiply by $e^{2u(j)-2u(0)}\le e^{2j\ell}$.
+\end{proof}
+
+Let $q(n)=(\zeta^n-a)^4$ for $n\in G$. This function has no zeros because $a>1$. Hence
+\begin{equation}\label{eq:q}
+\abs q=(a-1)^4e^{4\Lambda},\qquad qV_d\subset V_{\min(d+4,N)},\qquad \dim(qV_d)=d .
+\end{equation}
+
+\subsection{The main lemma}
+Put
+\[
+u_+=\varphi_N+2\Lambda,\qquad u_-=\varphi_N-2\Lambda,\qquad \ell=L+2,\qquad
+\delta=\tfrac1{11}\,e^{-16\ell}.
+\]
+By \eqref{eq:phiN} and \eqref{eq:L2}, the functions $u_+$ and $-u_-$ change by at most $\ell$ from $n$ to
+$n+1$, for every $n\in G$.
+
+\begin{lemma}\label{lem:main}
+There is a $d\in\{0,1,\dots,N\}$ such that $V_d$ is not $\delta$-small for $u_+$ and $V_d^\perp$ is not
+$\delta$-small for $-u_-$.
+\end{lemma}
+
+\begin{proof}
+Suppose that for every $d$ the space $V_d$ is $\delta$-small for $u_+$ or $V_d^\perp$ is $\delta$-small for
+$-u_-$. The space $V_0=\{0\}$ is $\delta$-small for $u_+$, and $V_N=\C^G$ is not, since it contains the
+indicator function of $\{0\}$ and $\delta<1$. Let $d$ be the largest index for which $V_d$ is
+$\delta$-small for $u_+$. Then $d<N$, and $V_{d+1}^\perp$ is $\delta$-small for $-u_-$. Put
+$d'=\min(d+4,N)$. As $d'\ge d+1$, the subspace $V_{d'}^\perp\subset V_{d+1}^\perp$ is $\delta$-small for
+$-u_-$, too. Consider
+\[
+X=e^{u_-}q\,V_d,\qquad Z=e^{-u_-}V_{d'}^\perp .
+\]
+
+(i) $X\perp Z$. Indeed, for $g\in V_d$ and $h\in V_{d'}^\perp$ we have
+$\ip{e^{u_-}qg}{e^{-u_-}h}=\ip{qg}h=0$, because $qg\in V_{d'}$.
+
+(ii) $\dim X+\dim Z=d+N-d'\ge N-4$. The functions on $G$ that vanish outside $\{0,1,2,3,4\}$ form a space
+of dimension $5$, since $N\ge8$. Its intersection with $X\oplus Z$ is nonzero.
+Thus some $x\in X$ and $z\in Z$ have $x+z\ne0$ supported on $\{0,1,2,3,4\}$.
+
+(iii) Let $0\le j\le4$. Write $z=e^{-u_-}h$ with $h\in V_{d'}^\perp$. By Lemma~\ref{lem:move}, applied to
+$V_{d'}^\perp$ and $-u_-$,
+\[
+\abs{z(j)}^2=\abs{h(j)}^2e^{-2u_-(j)}\le e^{16\ell}\,\delta\,\norm h_{-u_-}^2=\tfrac1{11}\norm z^2 .
+\]
+Here $\norm\cdot$ is the norm of $\ell^2(G)$. Write $x=e^{u_-}qg$ with $g\in V_d$. By \eqref{eq:q},
+\[
+\abs x=(a-1)^4e^{u_-+4\Lambda}\abs g=(a-1)^4e^{u_+}\abs g ,
+\]
+and Lemma~\ref{lem:move}, applied to $V_d$ and $u_+$, gives $\abs{x(j)}^2\le\tfrac1{11}\norm x^2$.
+
+From (i)--(iii) we obtain
+\[
+\norm x^2+\norm z^2=\norm{x+z}^2=\sum_{j=0}^4\abs{x(j)+z(j)}^2
+\le2\sum_{j=0}^4\bigl(\abs{x(j)}^2+\abs{z(j)}^2\bigr)\le\tfrac{10}{11}\bigl(\norm x^2+\norm z^2\bigr).
+\]
+Hence $x=z=0$, a contradiction.
+\end{proof}
+
+\subsection{Proof of Theorem \ref{thm:pair}}
+Take $d$ from Lemma~\ref{lem:main}. As $V_d$ is not $\delta$-small for $u_+$ and $u_+(0)=0$, there is a
+$g\in V_d$ with $\abs{g(0)}^2>\delta\norm g_{u_+}^2$. Put $f_N=g/g(0)$. In the same way we get
+$h_N\in V_d^\perp$ with $h_N(0)=1$ and $1>\delta\norm{h_N}_{-u_-}^2$. Since $1/\delta=K^2$, this means
+\[
+\sum_{n\in G}\abs{f_N(n)}^2e^{2\varphi_N(n)+4\Lambda(n)}<K^2,\qquad
+\sum_{n\in G}\abs{h_N(n)}^2e^{-2\varphi_N(n)+4\Lambda(n)}<K^2 .
+\]
+Estimating each term separately and using \eqref{eq:L1} gives, for $-N/2\le n<N/2$,
+\begin{equation}\label{eq:Nbounds}
+\abs{f_N(n)}\le\frac{K\,e^{-\varphi_N(n)}}{1+n^2},\qquad \abs{h_N(n)}\le\frac{K\,e^{\varphi_N(n)}}{1+n^2}.
+\end{equation}
+Since $V_d^\perp$ is translation invariant,
+\begin{equation}\label{eq:Ncorr}
+\sum_{n\in G}f_N(n)\,\conj{h_N(n+m)}=0\qquad(m\in G).
+\end{equation}
+
+Now let $M\to\infty$. For fixed $n\in\Z$ we have $\varphi_N(n)=\varphi(n)$ as soon as $M\ge\abs n$, so
+the numbers $f_N(n)$ and $h_N(n)$ remain bounded. By a diagonal argument there is a subsequence along which
+$f_N(n)\to f(n)$ and $h_N(n)\to h(n)$ for every $n\in\Z$. Put $y=\conj h$. Then $f(0)=y(0)=1$, and
+\eqref{eq:bounds} follows from \eqref{eq:Nbounds}. Fix $m\in\Z$. By \eqref{eq:Nbounds} and \eqref{eq:phiN}, the
+term with $-N/2\le n<N/2$ in \eqref{eq:Ncorr} is bounded by
+\[
+\frac{K\,e^{-\varphi_N(n)}}{1+n^2}\cdot K\,e^{\varphi_N(n+m)}\le\frac{K^2e^{L\abs m}}{1+n^2},
+\]
+and this bound does not depend on $N$. By dominated convergence (where the summand is read as $0$ for $n$
+outside $[-N/2,N/2)$), \eqref{eq:Ncorr} turns into \eqref{eq:corr}. \qed
+
+\begin{remark}[Faster decay]\label{rem:k}
+Let $k\ge1$ be an integer. If one uses $u_\pm=\varphi_N\pm\frac k2\Lambda$, $q=(\zeta^n-a)^k$, the points
+$0,1,\dots,k$, $\ell=L+k/2$ and $\delta=e^{-4k\ell}/(2k+3)$, the same argument (for $N>k$) gives $f$ and $y$ with
+$f(0)=y(0)=1$, \eqref{eq:corr}, and
+\begin{equation}\label{eq:kbounds}
+\abs{f(n)}\le\frac{K_k\,e^{\varphi(0)-\varphi(n)}}{(1+n^2)^{k/4}},\qquad
+\abs{y(n)}\le\frac{K_k\,e^{\varphi(n)-\varphi(0)}}{(1+n^2)^{k/4}},\qquad
+K_k=\sqrt{2k+3}\;e^{2k(L+k/2)} .
+\end{equation}
+To see why the limit still works for small $k$, write
+$A_n=\abs{f_N(n)}e^{\varphi_N(n)+k\Lambda(n)/2}$ and
+$B_n=\abs{h_N(n)}e^{-\varphi_N(n)+k\Lambda(n)/2}$.
+Both $\ell^2(G)$ norms are at most $K_k$. In the chosen set of representatives,
+$\abs{f_N(n)h_N(n+m)}$ is at most
+$A_n B_{n+m}e^{L\abs m}(1+n^2)^{-k/4}$. Cauchy--Schwarz gives
+\[
+\sum_{\abs n>R}\abs{f_N(n)\,h_N(n+m)}\le K_k^2\,e^{L\abs m}(1+R^2)^{-k/4}\qquad(R>0),
+\]
+uniformly in $N$. The same bound holds for every finite subsum in the limit,
+hence for the full tail. It gives absolute convergence and permits passage to
+the limit in the correlation identity even for $k=1$.
+\end{remark}
+
+\begin{remark}[Real sequences]\label{rem:real}
+In Theorem~\ref{thm:pair} one can choose $f$ and $y$ real, with the same constant $K$. For $0\le d<N/2$ let
+$V_d'\subset\R^G$ be the span of the functions $\cos(2\pi jn/N)$ and $\sin(2\pi jn/N)$ with $0\le j\le d$,
+and put $V_{-1}'=\{0\}$ and $V_{N/2}'=\R^G$. These spaces and their orthogonal complements in $\R^G$ are
+translation invariant, and $\dim V_d'=2d+1$ for $0\le d<N/2$. The function
+$\abs q=(1+a^2-2a\cos(2\pi n/N))^2$ is a trigonometric polynomial of degree $2$, so
+$\abs q\,V_d'\subset V_{d'}'$ with $d'=\min(d+2,N/2)$, and
+$\dim(\abs q\,V_d')+\dim(V_{d'}')^\perp\ge N-4$ for $-1\le d<N/2$. If one replaces $V_d$ by $V_d'$ and $q$ by
+$\abs q$, the proofs of Lemma~\ref{lem:main} and of Theorem~\ref{thm:pair} remain valid.
+
+There is also a direct way to obtain the real pair from the two bands used in
+\eqref{eq:Ncorr}. Choose $\lambda$ of modulus one with $\lambda^2=\zeta^{1-d}$,
+and take the real parts of $\lambda^n f_N(n)$ and $\lambda^n h_N(n)$ on $\Z$.
+The values at zero and both bounds are preserved. Twice the product at $n,n+m$
+is the real part of
+\[
+ \lambda^{-m} f_N(n)\conj{h_N(n+m)}
+ +\lambda^m\zeta^{(1-d)n} f_N(n) h_N(n+m).
+\]
+The first term sums to zero by \eqref{eq:Ncorr}. The second has frequencies
+between $1$ and $N-1$, since $f_N$ uses $0,\ldots,d-1$ and $h_N$ uses
+$d,\ldots,N-1$. Thus the product is periodic and has sum zero, even if the
+two real sequences change sign after a period. The same limit argument applies.
+\end{remark}
+
+\section{Operators with two-sided orbits}\label{sec:orbits}
+
+\begin{proposition}\label{prop:orbit}
+Let $A$ be a bounded operator on a complex Banach space $E$. Assume that there are $x_n\in E$ and $\xi_n\in E^*$,
+$n\in\Z$, with
+\begin{equation}\label{eq:orbit}
+Ax_n=x_{n+1},\qquad A^*\xi_{n+1}=\xi_n,\qquad \ip{x_n}{\xi_m}=\delta_{nm}\qquad(n,m\in\Z),
+\end{equation}
+and
+\begin{equation}\label{eq:orbitbounds}
+\sup_n\frac{\norm{x_n}}{\norm{x_{n+1}}}<\infty,\qquad \sup_n\norm{x_n}\,\norm{\xi_n}<\infty .
+\end{equation}
+Then $A$ has a nontrivial closed hyperinvariant subspace.
+\end{proposition}
+
+\begin{proof}
+Let $\varphi(n)=\log\norm{x_n}$. By \eqref{eq:orbitbounds} and $\norm{x_{n+1}}\le\norm A\norm{x_n}$ the
+differences $\varphi(n+1)-\varphi(n)$ are bounded. Let $f,y$ be as in Theorem~\ref{thm:pair}. By
+\eqref{eq:bounds} and \eqref{eq:orbitbounds}, the series
+\[
+x=\sum_{n\in\Z}f(n)x_n\in E,\qquad \xi=\sum_{n\in\Z}y(n)\xi_n\in E^*
+\]
+converge absolutely. We have $\ip{x}{\xi_0}=f(0)=1$ and $\ip{x_0}{\xi}=y(0)=1$. In particular $x\ne0$ and
+$\xi\neq0$.
+
+Let $C$ be a bounded operator that commutes with $A$. Then
+\[
+\ip{Cx_{n+1}}{\xi_{m+1}}=\ip{ACx_n}{\xi_{m+1}}=\ip{Cx_n}{\xi_m},
+\]
+so $c_m:=\ip{Cx_n}{\xi_{n+m}}$ does not depend on $n$. The double series
+$\sum_{n,k}f(n)y(k)\ip{Cx_n}{\xi_k}$ converges absolutely. We sum it along the lines $k-n=m$ and get
+\[
+\ip{Cx}\xi=\sum_{m\in\Z}c_m\sum_{n\in\Z}f(n)y(n+m)=0
+\]
+by \eqref{eq:corr}. Let $M$ be the closed linear span of all vectors $Cx$, where $C$ runs through the bounded
+operators that commute with $A$. The commutant is an algebra containing the identity, so this space is hyperinvariant
+for $A$ and contains $x\ne0$. It is contained
+in $\ker\xi$, so it is not all of $E$.
+\end{proof}
+
+\begin{remark}\label{rem:kappa}
+The second condition in \eqref{eq:orbitbounds} can be weakened to
+$\norm{x_n}\norm{\xi_n}\le c\,(1+\abs n)^\kappa$ with some $\kappa\ge0$. One then uses \eqref{eq:kbounds} with an
+integer $k>2+2\kappa$. Indeed, the two norm series are dominated by constants
+times $\sum_n(1+\abs n)^{-k/2}$ and $\sum_n(1+\abs n)^{\kappa-k/2}$,
+respectively. Both converge, so the same rearrangement is justified.
+\end{remark}
+
+\begin{proof}[Proof of Corollary \ref{cor:lp}]
+Apply Proposition~\ref{prop:orbit} to $A=S$, to the coordinate vectors $x_n=\delta_n$, and to the functionals
+$\xi_n(a)=a(n)$. We have $\norm{x_n}=w(n)$ and $\norm{\xi_n}=1/w(n)$. A subspace that is hyperinvariant for $S$ is
+invariant under $S$ and $S^{-1}$. Equivalently, one may take the common kernel of the
+functionals $a\mapsto\sum_na(n)y(n+m)$, $m\in\Z$, with $y$ from
+Theorem~\ref{thm:pair} for $\varphi=\log w$. This subspace contains $f$
+and excludes $\delta_0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:gbws}]
+Put $\beta=\sup_n\norm{e_n^*}$. We have $\abs{\alpha_n}=\norm{Ae_n}\le\norm A$, and since the span of the
+$e_n$ is dense, $A^*e_{n+1}^*=\alpha_ne_n^*$ for all $n$.
+
+If $\alpha_n=0$ for some $n$, then $\ker A$ contains $e_n$. It is closed, hyperinvariant and nontrivial, as
+$A\ne0$.
+
+Now let $\alpha_n\neq0$ for all $n$. Let $a_0=1$ and $a_{n+1}=\alpha_na_n$ for $n\in\Z$, and put
+$x_n=a_ne_n$ and $\xi_n=a_n^{-1}e_n^*$. Then \eqref{eq:orbit} holds, $\norm{x_n}=\abs{a_n}$ and
+$\norm{x_n}\norm{\xi_n}\le\beta$. If $\inf_n\abs{\alpha_n}>0$, then
+$\norm{x_n}/\norm{x_{n+1}}=1/\abs{\alpha_n}$ is bounded, and Proposition~\ref{prop:orbit} applies.
+
+It remains to consider the case $\inf_n\abs{\alpha_n}=0$, which is due to Atzmon
+\cite[Theorem~5.1]{Atzmon1984}. Let $C$ commute with $A$. As in the proof of Proposition~\ref{prop:orbit}, the
+number $c_m=\ip{Cx_n}{\xi_{n+m}}$ does not depend on $n$. For $k\ge1$ and all $n\in\Z$ we have
+\[
+\abs{c_{-k}}\le\norm C\,\beta\,\frac{\abs{a_n}}{\abs{a_{n-k}}}
+=\norm C\,\beta\,\abs{\alpha_{n-k}\cdots\alpha_{n-1}}\le\norm C\,\beta\,\norm A^{k-1}\,\abs{\alpha_{n-1}} .
+\]
+Taking the infimum over $n$ we get $c_{-k}=0$ for all $k\ge1$. Thus $\ip{Ce_n}{e_m^*}=0$ whenever $n\ge0>m$.
+The closed linear span of all $Ce_n$ with $n\ge0$ and $CA=AC$ is hyperinvariant. It contains $e_0$, and it is
+contained in $\ker e_{-1}^*$.
+\end{proof}
+
+\section{Finite multiplicity}\label{sec:matrix}
+
+\begin{proof}[Proof of Theorem \ref{thm:matrix}]
+For $v\in V$ let $e_n\otimes v$ be the sequence with value $v$ at $n$ and $0$ elsewhere. Then
+$T(e_n\otimes v)=e_{n+1}\otimes A_nv$. We use the coordinate identity
+for arbitrary $x$, including when $p=\infty$, where the finitely supported vectors
+need not be dense. If some $A_n$ is not injective, then $\ker T$ is a nontrivial closed
+hyperinvariant subspace. So let all $A_n$ be invertible. Put $W_0=I$ and $W_{n+1}=A_nW_n$ for $n\in\Z$. For
+$m\in\Z$ let
+\[
+\cB_m=\Bigl\{B\in\End(V):\ \sup_{j\in\Z}\norm{W_{j+m}BW_j^{-1}}<\infty\Bigr\}.
+\]
+
+Let $C$ be a bounded operator that commutes with $T$, and define $C_{ij}\in\End(V)$ by
+$C_{ij}v=(C(e_j\otimes v))(i)$. Then $\norm{C_{ij}}\le\norm C$. Comparing the coordinates with index $i+1$ of
+$CT(e_j\otimes v)=TC(e_j\otimes v)$ we find $C_{i+1,j+1}A_j=A_iC_{ij}$. Hence $W_i^{-1}C_{ij}W_j$ depends only on
+$i-j$. Denote it by $B_{i-j}(C)$. From $W_{j+m}B_m(C)W_j^{-1}=C_{j+m,j}$ we see that $B_m(C)\in\cB_m$ for all
+$m\in\Z$.
+
+For $v\in V$ and $\psi\in V^*$ let
+\[
+x_n=e_n\otimes W_nv,\qquad \xi_n(x)=\psi\bigl(W_n^{-1}x(n)\bigr)\quad(x\in\ell^p(\Z,V)),\qquad n\in\Z .
+\]
+Then $Tx_n=x_{n+1}$, $T^*\xi_{n+1}=\xi_n$, $\ip{x_n}{\xi_m}=\delta_{nm}\psi(v)$, and
+\begin{equation}\label{eq:Cx0}
+\ip{Cx_0}{\xi_m}=\psi\bigl(B_m(C)v\bigr)\qquad(m\in\Z)
+\end{equation}
+for every $C$ that commutes with $T$.
+
+\emph{Case 1.} Suppose there are $m\in\Z$, $v\neq0$ and $\psi\ne0$ such that $\psi(Bv)=0$ for all $B\in\cB_m$. Let $M$ be the
+intersection of the kernels of all functionals $x\mapsto\ip{Cx}{\xi_m}$, where $C$ runs through the bounded
+operators commuting with $T$. This is a closed hyperinvariant subspace. It contains $x_0\neq0$ by
+\eqref{eq:Cx0}, and it is contained in $\ker\xi_m$, which is not the whole space.
+
+\emph{Case 2.} Suppose there are no such $m$, $v$, $\psi$. Then $\cB_0$ is an algebra that contains the identity. It has no
+invariant subspace $U$ with $\{0\}\ne U\neq V$. Otherwise a vector $v\in U\setminus\{0\}$ and a functional
+$\psi\neq0$ that vanishes on $U$ would put us into Case~1 with $m=0$. By Burnside's theorem $\cB_0=\End(V)$. Fix $v$ and
+$\psi$ with $\psi(v)=1$. The operator $B=\psi(\cdot)v$ belongs to $\cB_0$. Since
+$W_nBW_n^{-1}z=\psi(W_n^{-1}z)W_nv$, there is a constant $c_1$ such that
+\begin{equation}\label{eq:c1}
+\abs{\psi(W_n^{-1}z)}\,\norm{W_nv}\le c_1\norm z\qquad(n\in\Z,\ z\in V).
+\end{equation}
+This says that $\norm{x_n}\norm{\xi_n}\le c_1$ for all $n$. As we are not in Case~1 with $m=-1$, there is a
+$B\in\cB_{-1}$ with $\psi(Bv)\neq0$. Let $c_2=\sup_n\norm{W_nBW_{n+1}^{-1}}<\infty$. We apply \eqref{eq:c1} to
+$z=W_nBv=(W_nBW_{n+1}^{-1})W_{n+1}v$ and obtain
+\[
+\abs{\psi(Bv)}\,\norm{W_nv}\le c_1c_2\,\norm{W_{n+1}v}\qquad(n\in\Z).
+\]
+So $\norm{x_n}/\norm{x_{n+1}}$ is bounded, and the claim follows from Proposition~\ref{prop:orbit}.
+\end{proof}
+
+\section{Locally compact groups}\label{sec:groups}
+
+\begin{proof}[Proof of Theorem \ref{thm:group}]
+We use the convention for the modular function $\Delta$ in which
+$\int F(xg)\,dx=\Delta(g)^{-1}\int F(x)\,dx$ for $g\in G$. By \eqref{eq:Gweight}, we have
+$\norm{\lambda_sF}\le W(s)\norm F$ for $F\in L^p(G,w)$ and $s\in G$.
+
+\emph{Case 1.} Suppose $G$ has a compact subgroup $K_0$ with more than one element. Let $M$ be the set of all
+$F\in L^p(G,w)$ such that for every $k\in K_0$ we have $F(xk)=F(x)$ for almost every $x$. This is a linear
+subspace that is invariant under left translations. It is closed, because every convergent sequence in
+$L^p(G,w)$ has a subsequence that converges almost everywhere, and right translations map null sets to null
+sets. If $g\ge0$ is a nonzero continuous function with compact support, then $x\mapsto\int_{K_0}g(xk)\,dk$ is a
+nonzero element of $M$. On the other hand, choose $k\in K_0$, $k\neq e$, and a non-empty relatively compact open
+set $U$ with $U\cap Uk^{-1}=\emptyset$. Then $1_U\in L^p(G,w)$ and $1_U(xk)=0\neq1_U(x)$ for $x\in U$, so
+$1_U\notin M$.
+
+\emph{Case 2.} Suppose $G$ has no such subgroup. Fix $h\in G$, $h\neq e$. The closure of the subgroup $H$ generated by $h$ is
+not compact. By a well-known lemma of Weil \cite[\S2.1]{HH} the group $H$ is then infinite cyclic, discrete and
+closed in $G$. Let $B_0$ be a relatively compact open neighbourhood of $e$ with $B_0^{-1}B_0\cap H=\{e\}$. For
+$u\in B_0$ we have
+\[
+\sup_{n\in\Z}\frac{w(uh^n)}{w(h^n)}\le W(u)<\infty,\qquad
+\sup_{n\in\Z}\frac{w(h^n)}{w(uh^n)}\le W(u^{-1})<\infty .
+\]
+Both suprema are Borel functions of $u$. Hence there is a number $R$ such that the set $U$ of all $u\in B_0$ for
+which both suprema are at most $R$ has positive measure. Let $\chi$ be the indicator function of $U$. The sets
+$Uh^n$, $n\in\Z$, are pairwise disjoint.
+
+Put $w_1(n)=\Delta(h)^{n/p}w(h^n)$. By \eqref{eq:Gweight} for $s=h$ and $s=h^{-1}$, this is a weight on $\Z$. Let
+$f$ and $y$ be the sequences from Theorem~\ref{thm:pair} for $\varphi=\log w_1$, so that
+$\sum_n\abs{f(n)}w_1(n)<\infty$ and $\sum_n\abs{y(n)}/w_1(n)<\infty$. Define
+\[
+F(x)=\sum_{n\in\Z}f(n)\,\chi(xh^{-n}),\qquad Y(x)=\sum_{n\in\Z}\Delta(h)^{-n}y(n)\,\chi(xh^{-n}).
+\]
+Let $1/p+1/p'=1$. For $p=1$ we take $p'=\infty$,
+$\norm{Y}_{\infty,1/w}=\operatorname*{ess\,sup}_x\abs{Y(x)}/w(x)$ and $\abs U^{1/p'}=1$. By the choice of $U$,
+\begin{align*}
+\norm{\chi(\cdot\,h^{-n})}_{L^p(G,w)}&\le R\,\abs U^{1/p}\,\Delta(h)^{n/p}\,w(h^n)=R\,\abs U^{1/p}\,w_1(n),\\
+\Delta(h)^{-n}\norm{\chi(\cdot\,h^{-n})}_{L^{p'}(G,1/w)}&\le
+R\,\abs U^{1/p'}\,\frac{\Delta(h)^{-n+n/p'}}{w(h^n)}=\frac{R\,\abs U^{1/p'}}{w_1(n)} .
+\end{align*}
+So the two series converge absolutely in $L^p(G,w)$ and in $L^{p'}(G,1/w)$, respectively, and
+$F'\mapsto\int F'Y\,dx$ is a bounded functional on $L^p(G,w)$. On $U$ we have $F=f(0)=1$ and $Y=y(0)=1$.
+
+Let $s\in G$. By H\"older's inequality the sum of the integrals of the absolute values of
+the terms below is at most $W(s)$ times the product of the two sums of norms just
+estimated. Thus the interchange and regrouping are justified. The substitution
+$x=zh^k$ gives
+\begin{align*}
+\int F(s^{-1}x)\,Y(x)\,dx
+&=\sum_{n,k}f(n)\,\Delta(h)^{-k}y(k)\int\chi(s^{-1}xh^{-n})\,\chi(xh^{-k})\,dx\\
+&=\sum_{n,k}f(n)\,y(k)\int\chi(s^{-1}zh^{k-n})\,\chi(z)\,dz\\
+&=\sum_{m\in\Z}\Phi_s(m)\sum_{n\in\Z}f(n)\,y(n+m)=0,
+\end{align*}
+where $\Phi_s(m)=\int\chi(s^{-1}zh^m)\chi(z)\,dz$. Only finitely many $\Phi_s(m)$ are different from $0$, because
+$\Phi_s(m)\neq0$ implies that $h^m$ belongs to the relatively compact set $U^{-1}sU$. Consequently the closed
+linear span of $\{\lambda_sF:s\in G\}$ is annihilated by $Y$. It is invariant under left translations, it
+contains $F\neq0$, and it does not contain $1_U$, since $\int1_UY\,dx=\abs U>0$.
+\end{proof}
+
+\section{Weighted Hardy spaces}\label{sec:EV}
+
+\begin{proof}[Proof of Corollary \ref{cor:EV}]
+Let $\sigma\in S^+$. The extension we need is provided by
+Esterle and Volberg \cite[Proposition~6.2, p.~217]{EV2002}.
+For clarity, we construct such an extension here. As
+in \cite[(2.2)]{EV2002}, write
+$b_n=\log\bigl(\sup_{p\ge0}\sigma(p)/\sigma(n+p)\bigr)=o(n)$.
+Choose strictly increasing integers $N_j\ge3$, $j\ge1$, such that
+$b_n/n\le 2^{-j}/1000$ for $n\ge N_j$. Set
+\[
+ \eta_j=\min\{1/4,1/\log N_{j+1}\},\qquad
+ h(t)=\sum_{j\ge1}\frac{2^{-j}}{1+\eta_j t}\quad(t\ge0),\qquad
+ g(x)=x h(\log x)\quad(x\ge1).
+\]
+Take $\omega(n)=\sigma(n)$ for $n\ge0$ and $\omega(-n)=e^{g(n)}$ for $n>0$.
+The series defining $h$ can be differentiated twice term by term, and
+$h(t),h'(t)\to0$. Thus $g'(x)\to0$. In particular $\omega$ is a weight in our sense,
+and $\omega\in\mathcal S$ in the notation of \cite[(3.1)--(3.2)]{EV2002}.
+Indeed, for each $\varepsilon>0$ the oscillation
+$\abs{\log\omega(r)-\log\omega(s)}$ is at most
+$\varepsilon\abs{r-s}+O_\varepsilon(1)$ on each half-line, by $\sigma\in S^+$
+on the right and the derivative estimate on the left. Splitting at zero gives
+the same bound on $\Z$. Hence the liminf and limsup of
+$(\sup_{p\in\Z}\omega(n+p)/\omega(p))^{1/\abs n}$ as $\abs n\to\infty$
+lie between $e^{-\varepsilon}$ and $e^\varepsilon$. Letting
+$\varepsilon\downarrow0$ gives the required limit.
+
+We verify the four conditions of \cite[Theorem~5.8, p.~214]{EV2002}.
+The first summand of $h$ gives
+$\sum_{n\ge1}\log\omega(-n)/n^2=\sum_{n\ge1}g(n)/n^2=\infty$
+by comparison with $\sum_{n\ge2}1/(n\log n)$.
+The function $t h(t)$ is increasing. Hence $g(n)(\log n)/n$ is increasing,
+as in condition~(2) with $A=1$.
+Since $\eta_j\le1/4$,
+\[
+ g''(x)=\frac{h'(\log x)+h''(\log x)}{x}
+ \le -\frac{\eta_1}{4x(1+\eta_1\log x)^2}.
+\]
+The right side is eventually less than $-2/x^2$. Thus $g(x)-2\log x$
+is eventually concave, so $\omega(-n)/n^2$ is eventually log-concave.
+This gives (3) with $\alpha=2>3/2$.
+Here we used
+$2\eta_j/(1+\eta_j\log x)\le 1/2$ in the derivative of each summand.
+For $N_j\le n<N_{j+1}$ we have $h(\log n)\ge2^{-j}/2$.
+Consequently
+$\limsup_{n\to\infty}b_n/g(n)\le1/500<1/200$, which is condition~(4).
+
+The squared norm in \cite[(3.3)]{EV2002} uses $\omega^2$, and bilateral
+invariance there means $SM=M$ \cite[pp.~198--199]{EV2002}. By
+Corollary~\ref{cor:lp} there is a nontrivial closed subspace
+$M\subset\ell^2(\Z,\omega)$ with this property. By the last assertion of
+\cite[Theorem~5.8, p.~214]{EV2002}, $M$ is generated by the nonpositive
+translates of coefficient sequences of a zero-free invariant Hardy subspace
+of index~$1$.\footnote{In the proof on p.~214 one can retain the exponent
+$0<s<1/4$ supplied by Corollary~5.7 on p.~213. This is the range used in
+Corollary~5.3 on p.~209 and in the outline on pp.~188--189, although the
+opening paragraph of the proof prints $s>1/4$.}
+We need only the consequence that some nonzero vector in $M$ vanishes
+at every negative index. Indeed, at least one generating sequence is
+nonzero and belongs to $M$.
+
+Write $\hat h$ for the coefficients of $h\in H^2_\sigma(\D)$ extended
+by zero to negative indices. This embedding is isometric by
+\cite[(2.4), (3.3)]{EV2002}. Put
+$N=\{h\in H^2_\sigma(\D):\hat h\in M\}$. Then $N$ is nonzero, closed
+and $z$-invariant. It is proper, since otherwise every coordinate vector
+would belong to $M$ by translation invariance, contradicting density of
+their span and $M\ne\ell^2(\Z,\omega)$.
+
+For $\abs\lambda<1$, the series
+$\sum_{j\ge0}\lambda^j S^{-j-1}$ converges in operator norm by the root
+estimate above and sums to $(S-\lambda I)^{-1}$. For $h\in N$ with
+$h(\lambda)=0$, applying this operator to $\hat h$ gives a vector of $M$
+whose coefficient at $-k$, $k\ge1$, is $\lambda^{k-1}h(\lambda)=0$.
+Thus it represents $h/(z-\lambda)$ in $N$. If every element vanished
+at a fixed point of $\D$, repeated division there would force every
+element to vanish to infinite order, contrary to $N\ne\{0\}$.
+Evaluation at zero therefore maps $N$ onto $\C$, and its kernel is
+exactly $zN$. Hence $\dim(N/zN)=1$.
+\end{proof}
+
+\section{Remarks}\label{sec:remarks}
+
+\begin{remark}[Real scalars]\label{rem:scalars}
+With Remark~\ref{rem:real}, Proposition~\ref{prop:orbit}, Corollary~\ref{cor:lp}, Theorem~\ref{thm:gbws} and
+Theorem~\ref{thm:group} hold for real scalars. In the orbit argument the series then have real
+coefficients and the functionals belong to the real dual. In the group argument
+the indicator functions and Haar integrals are already real. The use of Burnside's
+theorem in Section~\ref{sec:matrix} is separate.
+\end{remark}
+
+\begin{remark}[Limits for the decay]\label{rem:limits}
+The decay in Theorem~\ref{thm:pair} cannot be prescribed arbitrarily, even when $\varphi=0$.
+If $f,y\in\ell^1(\Z)$ satisfy \eqref{eq:corr} and $f\ne0$, the continuous functions
+$F(t)=\sum_n f(n)e^{int}$ and $Y(t)=\sum_n y(n)e^{-int}$ satisfy $FY=0$,
+since the coefficient of $e^{-imt}$ in their product is the sum in \eqref{eq:corr}.
+Thus $Y$ vanishes on a nonempty open arc. Suppose $\abs{y(n)}\le\rho(n)$ for $n\ge1$, where
+$\rho>0$ is non-increasing and $\sum_{n\ge1}n^{-2}\log(1/\rho(n))=\infty$.
+Put $b_n=1+\log(\rho(1)/\rho(n))$. Then $b_n$ is positive and non-decreasing,
+$\sum b_n/n^2=\infty$, and the measure $d\nu=Y(t)\,dt/(2\pi)$ satisfies
+$\hat\nu(-n)=y(n)=O(e^{-b_n})$. By the Cartwright--Levinson theorem
+\cite[Theorem~5.12]{Limani}, such a measure must have full support unless it
+vanishes. Consequently $y=0$.
+\end{remark}
+
+\begin{remark}[Countably many weights]\label{rem:countable}
+The conclusion of Corollary~\ref{cor:lp} can fail for the intersection
+associated with an increasing sequence of weights. For example, fix $1/2<\beta<1$. For integers $q\ge1$ put
+\[
+ \omega_q(n)=
+ \begin{cases}
+ \exp(q\abs n^\beta/2), & n<0,\\
+ \exp(-n/\log(n+2)), & n\ge0.
+ \end{cases}
+\]
+Then $\omega_q\le\omega_{q+1}$, and the first differences of
+$\log\omega_q$ have modulus at most $\max\{q/2,1/\log 2\}$. Indeed,
+$(x+1)^\beta-x^\beta\le1$ and the derivative of $x/\log(x+2)$ lies
+between $0$ and $1/\log 2$ for $x\ge0$. Squaring $\omega_q$ gives
+the factors in the definition of $\mathcal E_\beta$ in
+\cite[p.~217]{EV2002}. The positive integers are cofinal among the
+real parameters $q\ge1$, so they give the same intersection and topology.
+Esterle and Volberg \cite[Theorem~6.1]{EV2002} show that the Fr\'echet space
+$\bigcap_{q\ge1}\ell^2(\Z,\omega_q)$, with the topology defined by these norms,
+has no nontrivial closed translation invariant subspace. See also Atzmon
+\cite{AtzmonFrechet}. Theorem~\ref{thm:pair} controls one weight at a time,
+and its constant depends on the bound for the first differences.
+\end{remark}
+
+\begin{remark}[Unicellular shifts]\label{rem:unicellular}
+Let $T$ be an invertible bilateral weighted shift on $\ell^p(\Z)$, $1\le p<\infty$. By Theorem~\ref{thm:gbws} there is
+a nontrivial closed subspace $M$ with $TM=M$. Let $E_n$ be the closed linear span of $\{e_k:k\ge n\}$. If the closed
+invariant subspaces of $T$ were totally ordered, $M$ would be comparable with each $E_n$.
+If $M\subset E_n$ for some $n$, then $M=T^jM\subset E_{n+j}$ for every $j\ge0$,
+forcing $M=\{0\}$. Otherwise $E_n\subset M$ for every $n$, and density of the
+finitely supported vectors would give $M=\ell^p(\Z)$. Thus $T$
+is not unicellular. In the Hilbert space case this also follows from L\"u's result for unilateral
+shifts \cite{Lu}. In fact, a zero weight gives two incomparable invariant
+coordinate subspaces supported on complementary half-lines. If a bilateral shift were unicellular then its restriction
+to $E_0$ and the restriction of its adjoint to $E_0^\perp$ would both be
+unicellular unilateral shifts. For the latter use the order-reversing
+correspondence given by orthogonal complementation. Both restrictions would
+be quasinilpotent. The upper triangular form relative to $E_0\oplus E_0^\perp$
+would then make the bilateral shift quasinilpotent as well.
+\end{remark}
+
+\newpage
+\section{Formal verification}\label{sec:lean}
+
+The following declarations are proved in Lean~4.37.1 with Mathlib v4.37.1.
+All names in the table belong to the namespace \texttt{TI}. Their axiom
+dependencies are contained in \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{@{}ll@{}}
+\hline
+Statement & Lean declaration\\
+\hline
+Theorem~\ref{thm:pair} with the stated $K$ & \texttt{exists\_pair\_exact}\\
+Corollary~\ref{cor:lp}, weighted $\ell^p$ & \texttt{lp\_translation\_action}\\
+Corollary~\ref{cor:lp}, weighted $c_0$ & \texttt{c0\_translation\_action}\\
+Strong closure in Section~1 & \texttt{commutes\_iff\_mem\_laurent\_closure}\\
+Two-sided invariance in Section~1 & \texttt{shift\_onto\_iff\_hyperinvariant}\\
+Shields's question on $\ell^2(\Z)$ & \texttt{shields\_question\_23}\\
+A Hilbert basis indexed by $\Z$ & \texttt{hilbert\_weighted\_shift\_hyperinvariant}\\
+Scalar shifts on $\ell^p$, $p<\infty$ & \texttt{weighted\_shift\_hyperinvariant}\\
+Theorem~\ref{thm:gbws} & \texttt{gbws\_hyperinvariant}\\
+Theorem~\ref{thm:matrix}, $1\le p\le\infty$ & \texttt{finite\_multiplicity\_hyperinvariant}\\
+Theorem~\ref{thm:group} & \texttt{lcg\_left\_action}\\
+Corollary~\ref{cor:EV}, extension of the weight & \texttt{Hardy.ev62}\\
+Corollary~\ref{cor:EV}, conditional deduction & \texttt{Hardy.corollary\_of\_intersection}\\
+Lemmas~\ref{lem:move} and~\ref{lem:main} & \texttt{small\_shift}, \texttt{non\_small\_pair}\\
+Remark~\ref{rem:k}, all $k\ge1$ & \texttt{exists\_pair\_decay}\\
+Remark~\ref{rem:real} & \texttt{exists\_real\_pair\_exact}\\
+Proposition~\ref{prop:orbit} & \texttt{hasNHS\_of\_orbit}, \texttt{hasNHS\_of\_shift}\\
+Remark~\ref{rem:kappa} & \texttt{hasNHS\_of\_polynomial\_orbit}\\
+Remark~\ref{rem:scalars}, real orbits and shifts & \texttt{real\_hasNHS\_of\_orbit}, \texttt{real\_gbws\_hyperinvariant}\\
+Remark~\ref{rem:scalars}, real $\ell^p$ & \texttt{real\_lp\_translation\_action}\\
+Remark~\ref{rem:scalars}, real $c_0$ & \texttt{real\_c0\_translation\_action}\\
+Remark~\ref{rem:scalars}, real group action & \texttt{real\_lcg\_left\_action}\\
+Remark~\ref{rem:limits}, conditional deduction & \texttt{decay\_limit\_of\_cartwrightLevinson}\\
+Remark~\ref{rem:countable}, weights and topology & \texttt{Family.ratios}, \texttt{Family.topology\_eq}\\
+Remark~\ref{rem:countable}, conditional deduction & \texttt{Family.countable\_of\_EV61}\\
+Remark~\ref{rem:unicellular} & \texttt{invertible\_weighted\_shift\_not\_unicellular}\\
+\hline
+\end{tabular}
+\end{center}
+
+The exact theorem proves absolute convergence and \eqref{eq:corr}. For an
+adjacent ratio bound $C\ge1$, \texttt{exists\_pair\_bounds} gives
+$\sqrt{11}\,(9C)^8$. To obtain the stated $K$, the proof uses \eqref{eq:L2}
+with $C=e^L$ and conjugates the second vector. The qualitative theorem
+\texttt{exists\_pair} gives both weighted $\ell^1$ estimates. The real
+pair uses the modulation of Remark~\ref{rem:real}.
+
+Both Hilbert space theorems quantify over the entire commutant and allow
+zero weights provided the operator is nonzero. In Proposition~\ref{prop:orbit}
+the auxiliary weight is $\norm{x_n}$. For Corollary~\ref{cor:lp} the
+\texttt{Coordinates} lemmas verify both directions of the identification
+$x=aw$ and its norm formula. A shift by $k$ sends $x(n)$ to
+$w(n)x(n-k)/w(n-k)$.
+Theorem~\ref{thm:matrix} uses all vectors in the coordinate identity,
+including at $p=\infty$. For Theorem~\ref{thm:group} the formal proof
+constructs the bounded left translations on $L^p(G,w^p\,dx)$ with regular
+left Haar measure. They satisfy the group law and map the common subspace
+onto itself.
+
+For Corollary~\ref{cor:EV} the extension satisfies all four conditions
+by \texttt{Hardy.ev62}. The external input \texttt{Hardy.EVIntersection}
+asserts that $M$ meets the one-sided coefficient space nontrivially.
+The proof derives this input from the representation in
+\cite[Theorem~5.8]{EV2002}. Division in the intersection, the absence
+of common zeros and the quotient dimension are proved directly.
+
+In Remark~\ref{rem:limits} the product formula yields a nonempty open set
+of zeros. The hypothesis \texttt{CartwrightLevinsonDensity} supplies
+the full-support theorem for continuous densities. For
+Remark~\ref{rem:countable} the two families of norms define the same
+Fr\'echet topology. The nonexistence assertion for the real parameter
+family is the hypothesis \texttt{Family.EV61} from \cite[Theorem~6.1]{EV2002}.
+
+\newpage
+\begin{thebibliography}{99}
+\raggedright
+\setlength{\itemsep}{3pt}
+
+\bibitem{Apostol} C.~Apostol, \emph{Hyperinvariant subspaces for bilateral weighted shifts}, Integral Equations
+Operator Theory \textbf{7} (1984), 1--9.
+
+\bibitem{Atzmon1984} A.~Atzmon, \emph{On the existence of hyperinvariant subspaces}, J. Operator Theory \textbf{11}
+(1984), 3--40.
+
+\bibitem{AtzmonFrechet} A.~Atzmon, \emph{An operator on a Fr\'echet space with no common invariant subspace with its
+inverse}, J. Funct. Anal. \textbf{55} (1984), 68--77.
+
+\bibitem{Atzmon2000} A.~Atzmon, \emph{The existence of translation invariant subspaces of symmetric self-adjoint
+sequence spaces on $\Z$}, J. Funct. Anal. \textbf{178} (2000), 372--380.
+
+\bibitem{Atzmon2001} A.~Atzmon, \emph{Reducible representations of abelian groups}, Ann. Inst. Fourier (Grenoble)
+\textbf{51} (2001), \href{https://doi.org/10.5802/aif.1859}{1407--1418}.
+
+\bibitem{Atzmon2005} A.~Atzmon, \emph{Hilbert spaces of entire functions and translation invariant subspaces},
+Oberwolfach Reports, Report No.~36/2005, 2050--2051.
+
+\bibitem{Borichev} A.~A.~Borichev, \emph{Completeness of systems of translates and uniqueness
+theorems for asymptotically holomorphic functions}, in \emph{Progress in Approximation Theory}
+(A.~A.~Gonchar and E.~B.~Saff, eds.), Springer, 1992, 285--293.
+
+\bibitem{CPS} B.~Chevreau, C.~M.~Pearcy and A.~L.~Shields, \emph{Finitely connected domains $G$, representations of
+$H^\infty(G)$, and invariant subspaces}, J. Operator Theory \textbf{6} (1981), 375--405.
+
+\bibitem{Domar1981} Y.~Domar, \emph{Translation invariant subspaces of weighted $\ell^p$ and $L^p$ spaces}, Math. Scand.
+\textbf{49} (1981), 133--144.
+
+\bibitem{Domar1983} Y.~Domar, \emph{A solution of the translation-invariant subspace problem
+for weighted $L^p$ on $\R$, $\R^+$ or $\Z$}, Lecture Notes in Math. \textbf{975} (1983),
+\href{https://doi.org/10.1007/BFb0064552}{214--226}.
+
+\bibitem{Domar1997} Y.~Domar, \emph{Entire functions of order $\le1$, with bounds on both axes}, Ann. Acad. Sci. Fenn.
+Math. \textbf{22} (1997), \href{https://acadsci.fi/mathematica/Vol22/domar.pdf}{339--348}.
+
+\bibitem{Esterle1997} J.~Esterle, \emph{Singular inner functions and biinvariant subspaces for dissymetric weighted
+shifts}, J. Funct. Anal. \textbf{144} (1997), 64--104.
+
+\bibitem{EV2002} J.~Esterle and A.~Volberg, \emph{Asymptotically holomorphic functions and translation invariant
+subspaces of weighted Hilbert spaces of sequences}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{35} (2002), \href{https://www.numdam.org/item/ASENS_2002_4_35_2_185_0/}{185--230}.
+
+\bibitem{HD} M.~Hazarika and C.~Das, \emph{Spectral radius algebras for bilateral weighted shifts},
+Indian J. Pure Appl. Math. (2026), \href{https://doi.org/10.1007/s13226-026-00931-9}{doi:10.1007/s13226-026-00931-9}.
+
+\bibitem{Lu} F.~L\"u, \emph{On Rosenthal--Shields' problem}, Acta Math. Sinica (N.S.) \textbf{8} (1992), 189--203.
+
+\bibitem{HP} S.~M.~Hamid and C.~Pearcy, \emph{Hyperinvariant subspaces for some operator-weighted bilateral shifts},
+Acta Sci. Math. (Szeged) \textbf{72} (2006), 663--676.
+
+\bibitem{HH} H.~Hamrouni and K.~H.~Hofmann, \emph{Locally compact groups approximable by subgroups isomorphic to $\Z$
+or $\R$}, \href{https://arxiv.org/abs/1604.05885}{arXiv:1604.05885}.
+
+\bibitem{KP} L.~K\'erchy and C.~Pearcy, \emph{Hyperinvariant subspaces of block-triangular operators on Hilbert space},
+\href{https://arxiv.org/abs/2503.13005v1}{arXiv:2503.13005v1} (17 March 2025),
+withdrawn in \href{https://arxiv.org/abs/2503.13005v2}{v2} (29 March 2025).
+
+\bibitem{Limani} A.~Limani, \emph{The uncertainty principle in harmonic analysis
+--- lecture notes on selected topics}, \href{https://arxiv.org/abs/2604.24900v1}{arXiv:2604.24900v1} (2026).
+
+\bibitem{MT} V.~M\"uller and Y.~Tomilov, \emph{On the AI's solution to the hyperinvariant subspace problem},
+\href{https://arxiv.org/abs/2612.00340}{arXiv:2612.00340} (2026).
+
+\bibitem{OpenAI} OpenAI, \emph{Backward intertwiners and a transitive commutant}, preprint, 27 September 2026,
+\href{https://github.com/openai/math/blob/main/preprints/Backward-intertwiners-and-a-transitive-commutant-September-27-2026/paper.pdf}{preprint archive}.
+
+\bibitem{Shields} A.~L.~Shields, \emph{Weighted shift operators and analytic function theory}, in \emph{Topics in Operator
+Theory}, Math. Surveys \textbf{13}, Amer. Math. Soc., 1974, \href{https://doi.org/10.1090/surv/013/02}{49--128}.
+
+\end{thebibliography}
+
+\end{document}
