@@ -24,7 +24,7 @@ Use Git, Bash, Python 3.9 or newer and elan. The `BilateralWeightedShifts` packa
 
 This retrieves the Mathlib cache and builds the 15 default proof modules. Separate Lean processes check the 336 original declarations against the table and the six `Solution` theorems against the corresponding `TI` types and axioms. The audit replays the modules and checks all 342 export roots. Use `LEAN_NUM_THREADS=2` to limit Lean parallelism.
 
-The six [comparison statements](lean/Challenge.lean) are checked against [Solution](lean/Solution.lean). Only Challenge contains the six intentional placeholders.
+The [guide to local verification](docs/palomar.md) describes the [six statements](lean/Challenge.lean), their [proofs](lean/Solution.lean) and the [metadata](lean/formalization.yaml). The full `./scripts/verify-palomar.sh` entry point also builds `Challenge` separately, checks the paper package and runs the sandboxed Comparator in a local Linux guest. It needs Python 3.11 or later and the additional tools listed in that guide. The six specification holes are excluded from the proof audit.
 
 With pdfLaTeX, `kpsewhich` and Poppler’s `pdfinfo` and `pdftotext` on the search path, run
 
