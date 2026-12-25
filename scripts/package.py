@@ -21,7 +21,7 @@ AUTHOR = "Jianuo Xu"
 MIB = 1024 * 1024
 LABELS = ("thm:pair cor:lp thm:gbws thm:matrix thm:group cor:EV lem:move lem:main "
           "rem:k rem:real prop:orbit rem:kappa rem:scalars rem:limits rem:countable "
-          "rem:unicellular").split()
+          "rem:unicellular rem:infinite").split()
 
 
 def require(condition, message):
@@ -149,7 +149,7 @@ def inspect(directory, env):
             require(18 < float(word.get("xMin")) <= float(word.get("xMax")) < float(page.get("width")) - 18
                     and 18 < float(word.get("yMin")) < float(word.get("yMax")) < float(page.get("height")) - 18,
                     f"text outside safe page bounds on page {i}: {word.text}")
-    print(f"Checked {pages} pages, 16 numbered results, {len(labels)} labels and {len(bib)} references.")
+    print(f"Checked {pages} pages, {len(LABELS)} numbered results, {len(labels)} labels and {len(bib)} references.")
 
 
 def main():

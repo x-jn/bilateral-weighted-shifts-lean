@@ -32,7 +32,7 @@ def targets(path):
     require(names == list(REGISTRY), f"wrong theorem list, expected {list(REGISTRY)}, got {names}")
     require(obj == dict(challenge_module="Challenge", solution_module="Solution",
                         theorem_names=names, permitted_axioms=AXIOMS),
-            "only the two module names, six targets and three standard axioms are allowed")
+            "only the two module names, nine targets and three standard axioms are allowed")
     return obj
 
 
@@ -77,8 +77,16 @@ def prepare():
         folder.mkdir(parents=True)
         run("git", "init", "-q", cwd=folder)
         run("git", "remote", "add", "origin", dep["url"], cwd=folder)
-        run("git", "-c", "credential.helper=", "fetch", "--quiet", "--no-tags", "--depth=1",
-            "origin", dep["rev"], cwd=folder)
+        # A remote TLS interruption can occur before any object is written.
+        # Fetch the exact pinned public object again, keeping all revision checks.
+        for attempt in range(3):
+            try:
+                run("git", "-c", "credential.helper=", "-c", "http.version=HTTP/1.1",
+                    "fetch", "--quiet", "--no-tags", "--depth=1", "origin", dep["rev"], cwd=folder)
+                break
+            except sp.CalledProcessError as exc:
+                if exc.returncode != 128 or attempt == 2:
+                    raise
         run("git", "checkout", "-q", "--detach", dep["rev"], cwd=folder)
     check_deps(deps, True)
     require((LEAN / ".lake/packages/mathlib/lean-toolchain").read_bytes()

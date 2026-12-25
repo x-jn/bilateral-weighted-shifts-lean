@@ -1,6 +1,6 @@
 module
 
-public import Extensions
+public import FibreResults
 
 public section
 
@@ -80,5 +80,48 @@ theorem lcg_left_action {G : Type*} [Group G] [TopologicalSpace G] [IsTopologica
       ∃ M : Submodule ℂ (Lp ℂ p ν), IsClosed (M : Set (Lp ℂ p ν)) ∧ M ≠ ⊥ ∧ M ≠ ⊤ ∧
         ∀ s, L s '' (M : Set (Lp ℂ p ν)) = M := by
   exact TI.lcg_left_action μ p hp w hw hwm hwK hW
+
+theorem real_finite_multiplicity_hyperinvariant {V : Type*} [NormedAddCommGroup V]
+    [NormedSpace ℝ V] {p : ℝ≥0∞} [hp1 : Fact (1 ≤ p)] [FiniteDimensional ℝ V]
+    (a : ℤ → V →L[ℝ] V)
+    (T : lp (fun _ : ℤ => V) p →L[ℝ] lp (fun _ : ℤ => V) p)
+    (hT : ∀ (x : lp (fun _ : ℤ => V) p) (n : ℤ), T x (n + 1) = a n (x n))
+    (hT0 : T ≠ 0) :
+    ∃ M : Submodule ℝ (lp (fun _ : ℤ => V) p),
+      IsClosed (M : Set (lp (fun _ : ℤ => V) p)) ∧ M ≠ ⊥ ∧ M ≠ ⊤ ∧
+      ∀ B : lp (fun _ : ℤ => V) p →L[ℝ] lp (fun _ : ℤ => V) p,
+        B ∘L T = T ∘L B → ∀ x ∈ M, B x ∈ M := by
+  exact TI.real_finite_multiplicity_hyperinvariant a T hT hT0
+
+theorem finite_multiplicity_similarity {𝕜 V : Type*} [RCLike 𝕜]
+    [NormedAddCommGroup V] [NormedSpace 𝕜 V] [Nontrivial V] [FiniteDimensional 𝕜 V]
+    {p : ℝ≥0∞} [hp1 : Fact (1 ≤ p)] (a : ℤ → V →L[𝕜] V)
+    (T : lp (fun _ : ℤ => V) p →L[𝕜] lp (fun _ : ℤ => V) p)
+    (hT : ∀ (x : lp (fun _ : ℤ => V) p) (n : ℤ), T x (n + 1) = a n (x n))
+    (W R : ℤ → V →L[𝕜] V) (hWR : ∀ n, W n * R n = 1) (hRW : ∀ n, R n * W n = 1)
+    (hs : ∀ n v, W (n + 1) v = a n (W n v))
+    (htrans : ∀ u : V, u ≠ 0 → ∀ φ : V →L[𝕜] 𝕜, φ ≠ 0 →
+      ∃ B : V →L[𝕜] V, (∃ K : ℝ, ∀ n, ‖W n * B * R n‖ ≤ K) ∧ φ (B u) ≠ 0) :
+    (∃ C : ℝ, ∀ n, ‖W n‖ * ‖R n‖ ≤ C) ∧
+    ∃ D : lp (fun _ : ℤ => V) p ≃L[𝕜] lp (fun _ : ℤ => V) p,
+      (∀ x n, D x n = ((‖W n‖⁻¹ : ℝ) : 𝕜) • W n (x n)) ∧
+      ∀ x (n : ℤ), D.symm (T (D x)) (n + 1) = ((‖W (n + 1)‖ / ‖W n‖ : ℝ) : 𝕜) • x n := by
+  exact TI.finite_multiplicity_similarity a T hT W R hWR hRW hs htrans
+
+theorem finite_rank_hyperinvariant {𝕜 V : Type*} [RCLike 𝕜]
+    [NormedAddCommGroup V] [NormedSpace 𝕜 V] [CompleteSpace V]
+    {p : ℝ≥0∞} [hp1 : Fact (1 ≤ p)] (a : ℤ → V →L[𝕜] V)
+    (T : lp (fun _ : ℤ => V) p →L[𝕜] lp (fun _ : ℤ => V) p)
+    (hT : ∀ (x : lp (fun _ : ℤ => V) p) (n : ℤ), T x (n + 1) = a n (x n))
+    (W R : ℤ → V →L[𝕜] V) (hWR : ∀ n, W n * R n = 1) (hRW : ∀ n, R n * W n = 1)
+    (hs : ∀ n v, W (n + 1) v = a n (W n v))
+    (F : V →L[𝕜] V) (hF : F ≠ 0)
+    (hfin : FiniteDimensional 𝕜 (LinearMap.range (F : V →ₗ[𝕜] V)))
+    (hb : ∃ K : ℝ, ∀ n, ‖W n * F * R n‖ ≤ K) :
+    ∃ M : Submodule 𝕜 (lp (fun _ : ℤ => V) p),
+      IsClosed (M : Set (lp (fun _ : ℤ => V) p)) ∧ M ≠ ⊥ ∧ M ≠ ⊤ ∧
+      ∀ B : lp (fun _ : ℤ => V) p →L[𝕜] lp (fun _ : ℤ => V) p,
+        B ∘L T = T ∘L B → ∀ x ∈ M, B x ∈ M := by
+  exact TI.finite_rank_hyperinvariant a T hT W R hWR hRW hs F hF hfin hb
 
 end BWSRegistry

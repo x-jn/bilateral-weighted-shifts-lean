@@ -7,7 +7,10 @@
     "BWSRegistry.exists_pair_exact",
     "BWSRegistry.gbws_hyperinvariant",
     "BWSRegistry.finite_multiplicity_hyperinvariant",
-    "BWSRegistry.lcg_left_action"
+    "BWSRegistry.lcg_left_action",
+    "BWSRegistry.real_finite_multiplicity_hyperinvariant",
+    "BWSRegistry.finite_multiplicity_similarity",
+    "BWSRegistry.finite_rank_hyperinvariant"
   ],
   "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
 }

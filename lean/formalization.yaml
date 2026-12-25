@@ -14,6 +14,9 @@ project:
     locally compact Hausdorff groups for 1 ≤ p < ∞. The group result uses
     regular left Haar measure and positive Borel weights with local upper
     and lower bounds and bounded ratios under each left translation.
+    This revision also treats real finite multiplicity, diagonal similarity
+    in the transitive case and a finite-rank criterion over either field
+    on Banach fibres of arbitrary dimension.
   license: "CC-BY-4.0"
   authors: ["Jianuo Xu"]
   responsible_maintainers: ["Jianuo Xu"]
@@ -27,15 +30,25 @@ sources:
     authors: ["Jianuo Xu"]
     type: paper
     relationship: formalizes
-    id: "315dea7833d1aff1ccfa4ed77cc3a41a4f7a6c6b:paper/main.tex"
+    id: "sha256:44929c75becc9b56be8dd80d5df5b0a439855b53cefe6c8b4e9e0ce51504788f"
     location: >-
-      This repository, paper/main.tex, 25 December 2026. Theorems 1, 3, 4
-      and 5, the Hilbert space cases of Theorem 3, and the correspondence
-      table in Section 8.
+      This repository, paper/main.tex, Theorems 1 and 3–5, Remarks 13 and 17
+      and the correspondence table in Section 8. The identifier is the SHA-256
+      digest of the TeX source in this revision.
     note: >-
-      The manuscript and Lean proofs were developed together from earlier
-      drafts. This revision fixes the mathematical statements for comparison.
+      The revised paper and Lean development are by the same project.
+      This source adds three comparison statements to the earlier version.
       Priority has not been established.
+  - title: "Every bilateral weighted shift has a nontrivial hyperinvariant subspace"
+    authors: ["Jianuo Xu"]
+    type: paper
+    relationship: formalizes
+    id: "https://hexagonmath.org/2612.07899v1"
+    location: "Version 1, Sections 1–5, 25 December 2026."
+    note: >-
+      The first six comparison statements are retained from this version.
+      The real finite-fibre theorem, similarity and finite-rank criterion
+      are additions in the revised manuscript supplied with this repository.
   - title: "Weighted shift operators and analytic function theory"
     authors: ["A. L. Shields"]
     type: other
@@ -56,7 +69,7 @@ sources:
     authors: ["A. Atzmon"]
     type: paper
     relationship: background
-    id: "https://www.theta.ro/jot/archive/1984-011-001/1984-011-001-001.pdf"
+    id: "https://jot.theta.ro/jot/archive/1984-011-001/1984-011-001-001.pdf"
     location: "Journal of Operator Theory 11 (1984), Section 5, Theorem 5.1, p. 32."
     note: >-
       Discusses the generalized shifts considered in Theorem 3 and proves
@@ -64,25 +77,25 @@ sources:
       zero. The Lean development supplies the argument for this case.
 
 related_formalizations:
-  - id: "315dea7833d1aff1ccfa4ed77cc3a41a4f7a6c6b:lean"
+  - id: "https://github.com/x-jn/bilateral-weighted-shifts-lean/tree/d831ca40aeacc04fefe71bdad2f018b47415b20d/lean"
     relationship: builds-on
     note: >-
-      The earlier Lean development in this repository contains the proofs
-      in namespace TI. Its 14 proof modules and 336 recorded declarations
-      predate the comparison interface. Solution reuses six of those
-      declarations. The substantive proofs remain in this repository.
+      Version 1.0.0 of this development. The original 14 TI modules, 336
+      reviewed declarations and six comparison statements are preserved.
+      This revision includes the substantive proofs of all three additions.
 
 status:
   scope: >-
-    Comparator selects the six BWSRegistry theorems below. Challenge states
+    Comparator selects the nine BWSRegistry theorems below. Challenge states
     them independently using Mathlib objects and Solution proves them from TI.
-    The counts exclude the six intentional holes in Challenge. Each selected
+    The counts exclude the nine intentional holes in Challenge. Each selected
     theorem is proved without a literature hypothesis. The wider development
     also includes conditional deductions outside this selection. Corollary 6
     uses the intersection consequence of Esterle–Volberg, Theorem 5.8.
     Remark 14 uses the Cartwright–Levinson theorem for continuous densities.
     Remark 15 uses Esterle–Volberg, Theorem 6.1. Section 8 of the paper and
-    docs/coverage.tsv describe these boundaries.
+    docs/coverage.tsv describe these boundaries. The final example in
+    Remark 17 cites an external counterexample and is outside the comparison.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -98,37 +111,37 @@ automation:
       models: ["Opus 5.6"]
       tool_setup: "Claude Code with Opus 5.6"
   notes: >-
-    Jianuo Xu specified the comparison scope and confirmed these tool and
-    model descriptions. Claude Code contributed to the initial mathematical
-    research, manuscript drafts and early Lean development. Codex contributed
+    Jianuo Xu confirmed these tool and model descriptions for the project.
+    Claude Code contributed to the initial mathematical research, manuscript drafts and early Lean development. Codex contributed
     to subsequent formalization, additional proofs, verification and
     preparation of the comparison files. These roles describe the project
     as a whole. Individual lemma discoveries are not attributed separately.
 
 fidelity:
   divergences: >-
-    The first two statements express the Hilbert space consequence of
-    Theorem 3 in coordinates and in a chosen orthonormal basis. All four
-    shift statements require a nonzero operator. Hyperinvariance always
-    means that one nonzero proper closed complex linear subspace works for
-    every bounded linear operator in the commutant. Theorem 4 uses continuous
-    linear maps on a finite-dimensional fibre, where continuity is automatic.
-    It makes no claim for arbitrary infinite-dimensional fibres. Theorem 5
-    uses the equivalent measure wᵖ dμ and additionally specifies the bounded
-    operators, their norm bounds and the group law. Its conclusion concerns
-    invariance under the translations themselves.
+    The first two statements give coordinate and Hilbert basis forms of
+    the same consequence. Hyperinvariance means one nonzero proper closed
+    linear subspace preserved by the full commutant over the indicated field.
+    Theorem 4 and its real version use the coordinate formula on every vector,
+    including at p = ∞. Finite-dimensional linear weights are continuous.
+    Theorem 5 uses the equivalent measure wᵖ dμ and gives a bounded left
+    action with explicit norm bounds. The last two statements use families
+    W and R with WR = RW = I at each index and allow arbitrary invertible W₀.
+    The recurrence gives individual invertibility of the weights. No uniform
+    bound on their inverses is required. Taking W₀ = I recovers Section 4.
 
 review:
   status: agent-reviewed
   reviewers: ["Codex"]
   notes: >-
-    A Codex agent who wrote neither interface compared all six Challenge
-    and Solution declarations preserved at 6d623812835985a376f9fc9f4357505de490035b
-    with the manuscript, the TI statements, their definitions and the proof
-    applications. The review covered quantifiers, hypotheses, the explicit
-    constant, the p = ∞ endpoint and the weighted group action. It found no
-    mismatch in these six statements. No human peer review, line-by-line
-    author verification or registry approval is claimed.
+    A Codex agent who wrote neither comparison interface checked the nine
+    signatures, the proof calls and the mathematical assumptions. It also
+    contributed two supporting lemmas. The six earlier targets were compared
+    with the previous release. The three additions were checked for field,
+    dimension, invertibility, the p = ∞ endpoint and the order of conjugation.
+    The reviewed Challenge file has SHA-256
+    761d470ef8761d7129863b3cabfca7033baba6b903e2db356dface81e710c327.
+    This records agent review only. No human peer review is claimed.
 
 alignment:
   namespace: "BWSRegistry"
@@ -204,3 +217,37 @@ alignment:
         everywhere have norms at most any corresponding ratio bound.
         They satisfy L(1) = I and L(s)L(t) = L(st). One closed nonzero proper
         subspace M satisfies L(s)M = M for every s.
+    - source: "Remark 13, real form of Theorem 4, Sections 4, 7 and 8"
+      lean: "BWSRegistry.real_finite_multiplicity_hyperinvariant"
+      module: "Solution"
+      implementation: "TI.real_finite_multiplicity_hyperinvariant"
+      implementation_module: "FibreResults"
+      status: proved
+      note: >-
+        A nonzero bounded weighted shift on ℓᵖ(ℤ,V) with V a finite-dimensional
+        real normed space and 1 ≤ p ≤ ∞ has a nontrivial closed hyperinvariant
+        real subspace. The individual weights can be singular.
+    - source: "Remark 13, bounded condition numbers and similarity, Sections 4 and 7"
+      lean: "BWSRegistry.finite_multiplicity_similarity"
+      module: "Solution"
+      implementation: "TI.finite_multiplicity_similarity"
+      implementation_module: "FibreResults"
+      status: proved
+      note: >-
+        On a nonzero finite-dimensional real or complex fibre assume that for
+        each nonzero u and nonzero functional φ some B with bounded conjugates
+        Wₙ B Rₙ satisfies φ(Bu) ≠ 0. Then the condition numbers are uniformly
+        bounded. The diagonal isomorphism with blocks Wₙ/‖Wₙ‖ conjugates T to
+        the shift with scalar weights ‖Wₙ₊₁‖/‖Wₙ‖ for 1 ≤ p ≤ ∞.
+    - source: "Remark 17, finite-rank criterion, Sections 4, 7 and 8"
+      lean: "BWSRegistry.finite_rank_hyperinvariant"
+      module: "Solution"
+      implementation: "TI.finite_rank_hyperinvariant"
+      implementation_module: "FibreResults"
+      status: proved
+      note: >-
+        On any real or complex Banach fibre let T be a bounded weighted
+        shift for 1 ≤ p ≤ ∞. Given products Wₙ with inverses Rₙ as above,
+        if some nonzero finite-rank bounded operator F has uniformly
+        bounded conjugates Wₙ F Rₙ then T has a nontrivial closed
+        hyperinvariant subspace. The hypothesis is sufficient only.

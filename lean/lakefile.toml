@@ -1,5 +1,5 @@
 name = "BilateralWeightedShifts"
-defaultTargets = ["TranslationInvariant", "Extensions", "RealScalars", "Hardy", "Decay", "Growth", "HardyExtension", "HardyIndex", "HardyDivision", "Fourier", "Countable", "Commutant", "FamilyTopology", "Coordinates", "Solution"]
+defaultTargets = ["TranslationInvariant", "Extensions", "RealScalars", "Hardy", "Decay", "Growth", "HardyExtension", "HardyIndex", "HardyDivision", "Fourier", "Countable", "Commutant", "FamilyTopology", "Coordinates", "FibreRange", "FibreBound", "FibrePair", "FibreCondition", "FibreSimilarity", "FibreShift", "FibreResults", "Reflection", "WeightGrowth", "Solution"]
 
 [[require]]
 name = "mathlib"
@@ -47,6 +47,33 @@ name = "FamilyTopology"
 
 [[lean_lib]]
 name = "Coordinates"
+
+[[lean_lib]]
+name = "FibreRange"
+
+[[lean_lib]]
+name = "FibreBound"
+
+[[lean_lib]]
+name = "FibrePair"
+
+[[lean_lib]]
+name = "FibreCondition"
+
+[[lean_lib]]
+name = "FibreSimilarity"
+
+[[lean_lib]]
+name = "FibreShift"
+
+[[lean_lib]]
+name = "FibreResults"
+
+[[lean_lib]]
+name = "Reflection"
+
+[[lean_lib]]
+name = "WeightGrowth"
 
 [[lean_lib]]
 name = "Solution"

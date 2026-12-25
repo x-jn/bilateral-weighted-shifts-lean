@@ -14,7 +14,8 @@ given operator. The same closed subspace must work for the entire commutant.
 The first two statements answer Shields's Question 23 in coordinates and in a
 Hilbert basis. Theorem 1 supplies the sequence pair used to construct invariant
 subspaces. Theorems 3–5 treat Banach spaces, finite multiplicity and group
-translations.
+translations. Remarks 13 and 17 extend the fibre results to real scalars
+and to a class of operator weights on any Banach space.
 -/
 
 open scoped ENNReal
@@ -108,6 +109,61 @@ theorem lcg_left_action {G : Type*} [Group G] [TopologicalSpace G] [IsTopologica
       L 1 = ContinuousLinearMap.id ℂ (Lp ℂ p ν) ∧ (∀ s t, L s ∘L L t = L (s * t)) ∧
       ∃ M : Submodule ℂ (Lp ℂ p ν), IsClosed (M : Set (Lp ℂ p ν)) ∧ M ≠ ⊥ ∧ M ≠ ⊤ ∧
         ∀ s, L s '' (M : Set (Lp ℂ p ν)) = M := by
+  sorry
+
+/-- Remark 13. The finite multiplicity theorem holds over the real field.
+Individual weights may be singular. The coordinate identity is on all vectors. -/
+theorem real_finite_multiplicity_hyperinvariant {V : Type*} [NormedAddCommGroup V]
+    [NormedSpace ℝ V] {p : ℝ≥0∞} [hp1 : Fact (1 ≤ p)] [FiniteDimensional ℝ V]
+    (a : ℤ → V →L[ℝ] V)
+    (T : lp (fun _ : ℤ => V) p →L[ℝ] lp (fun _ : ℤ => V) p)
+    (hT : ∀ (x : lp (fun _ : ℤ => V) p) (n : ℤ), T x (n + 1) = a n (x n))
+    (hT0 : T ≠ 0) :
+    ∃ M : Submodule ℝ (lp (fun _ : ℤ => V) p),
+      IsClosed (M : Set (lp (fun _ : ℤ => V) p)) ∧ M ≠ ⊥ ∧ M ≠ ⊤ ∧
+      ∀ B : lp (fun _ : ℤ => V) p →L[ℝ] lp (fun _ : ℤ => V) p,
+        B ∘L T = T ∘L B → ∀ x ∈ M, B x ∈ M := by
+  sorry
+
+/-- Remark 13. On a nonzero finite-dimensional real or complex fibre let
+W be the products of the weights with inverses R. Suppose every nonzero
+vector and nonzero functional can be paired through an operator with
+uniformly bounded conjugates. The products have bounded condition numbers,
+and the normalized diagonal map conjugates T to a shift with scalar weights. -/
+theorem finite_multiplicity_similarity {𝕜 V : Type*} [RCLike 𝕜]
+    [NormedAddCommGroup V] [NormedSpace 𝕜 V] [Nontrivial V] [FiniteDimensional 𝕜 V]
+    {p : ℝ≥0∞} [hp1 : Fact (1 ≤ p)] (a : ℤ → V →L[𝕜] V)
+    (T : lp (fun _ : ℤ => V) p →L[𝕜] lp (fun _ : ℤ => V) p)
+    (hT : ∀ (x : lp (fun _ : ℤ => V) p) (n : ℤ), T x (n + 1) = a n (x n))
+    (W R : ℤ → V →L[𝕜] V) (hWR : ∀ n, W n * R n = 1) (hRW : ∀ n, R n * W n = 1)
+    (hs : ∀ n v, W (n + 1) v = a n (W n v))
+    (htrans : ∀ u : V, u ≠ 0 → ∀ φ : V →L[𝕜] 𝕜, φ ≠ 0 →
+      ∃ B : V →L[𝕜] V, (∃ K : ℝ, ∀ n, ‖W n * B * R n‖ ≤ K) ∧ φ (B u) ≠ 0) :
+    (∃ C : ℝ, ∀ n, ‖W n‖ * ‖R n‖ ≤ C) ∧
+    ∃ D : lp (fun _ : ℤ => V) p ≃L[𝕜] lp (fun _ : ℤ => V) p,
+      (∀ x n, D x n = ((‖W n‖⁻¹ : ℝ) : 𝕜) • W n (x n)) ∧
+      ∀ x (n : ℤ), D.symm (T (D x)) (n + 1) = ((‖W (n + 1)‖ / ‖W n‖ : ℝ) : 𝕜) • x n := by
+  sorry
+
+/-- Remark 17. Over the real or complex field let the fibre be any Banach
+space. The cumulative products W have individual inverses R. If a nonzero
+finite-rank operator F has uniformly bounded conjugates Wₙ F Rₙ, the shift
+has a nontrivial closed hyperinvariant subspace. No uniform bound on the
+inverse weights is assumed. -/
+theorem finite_rank_hyperinvariant {𝕜 V : Type*} [RCLike 𝕜]
+    [NormedAddCommGroup V] [NormedSpace 𝕜 V] [CompleteSpace V]
+    {p : ℝ≥0∞} [hp1 : Fact (1 ≤ p)] (a : ℤ → V →L[𝕜] V)
+    (T : lp (fun _ : ℤ => V) p →L[𝕜] lp (fun _ : ℤ => V) p)
+    (hT : ∀ (x : lp (fun _ : ℤ => V) p) (n : ℤ), T x (n + 1) = a n (x n))
+    (W R : ℤ → V →L[𝕜] V) (hWR : ∀ n, W n * R n = 1) (hRW : ∀ n, R n * W n = 1)
+    (hs : ∀ n v, W (n + 1) v = a n (W n v))
+    (F : V →L[𝕜] V) (hF : F ≠ 0)
+    (hfin : FiniteDimensional 𝕜 (LinearMap.range (F : V →ₗ[𝕜] V)))
+    (hb : ∃ K : ℝ, ∀ n, ‖W n * F * R n‖ ≤ K) :
+    ∃ M : Submodule 𝕜 (lp (fun _ : ℤ => V) p),
+      IsClosed (M : Set (lp (fun _ : ℤ => V) p)) ∧ M ≠ ⊥ ∧ M ≠ ⊤ ∧
+      ∀ B : lp (fun _ : ℤ => V) p →L[𝕜] lp (fun _ : ℤ => V) p,
+        B ∘L T = T ∘L B → ∀ x ∈ M, B x ∈ M := by
   sorry
 
 end BWSRegistry

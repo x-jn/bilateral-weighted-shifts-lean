@@ -2,25 +2,25 @@
 
 Jianuo Xu · *Every bilateral weighted shift has a nontrivial hyperinvariant subspace*
 
-The comparison covers **six statements**. The first two express the same Hilbert-space consequence in two coordinate systems. The [paper](../paper/main.tex), the full Lean development and the comparison have different scopes. The [coverage table](coverage.tsv) tracks the wider development.
+The comparison covers **nine statements**. The first two express the same Hilbert-space consequence in two coordinate systems. The [paper](../paper/main.tex), the full Lean development and the comparison have different scopes. The [coverage table](coverage.tsv) tracks the wider development.
 
 ## Release fields
 
 | Field | Value |
 |---|---|
 | Repository | `x-jn/bilateral-weighted-shifts-lean` |
-| Commit | The full Git ID reported by `git rev-parse v1.0.0^{commit}` for release v1.0.0 |
+| Commit | Full 40-character Git ID of the revision under review, reported by `git rev-parse HEAD` |
 | Project directory | `lean` |
 | Comparator configuration | `lean/comparator.json` |
 | Formalization metadata | `lean/formalization.yaml` |
-| Existing Palomar ID | Leave blank for a first registration |
+| Existing Palomar ID | Use the registered ID of the preceding version for an update |
 | License | `CC-BY-4.0`, detected from the single root [LICENSE](../LICENSE) |
 
 Both configuration paths are relative to the repository root. A normal submission needs a publicly accessible repository and the selected commit. The verification command performs no registration, publication or permission change. Use the full commit ID to reproduce a registration.
 
-## What the six statements say
+## What the nine statements say
 
-Each suffix below names one `BWSRegistry` theorem in both [Challenge](../lean/Challenge.lean) and [Solution](../lean/Solution.lean). The right column identifies the previously proved theorem. For each of the four shift statements, **one** closed complex subspace, different from zero and the entire space, is quantified before **every** bounded linear operator in the commutant. Each such operator sends every vector of the subspace into that same subspace.
+Each suffix below names one `BWSRegistry` theorem in both [Challenge](../lean/Challenge.lean) and [Solution](../lean/Solution.lean). The right column identifies the previously proved theorem. For each hyperinvariance conclusion, **one** closed linear subspace over the indicated field, different from zero and the entire space, is quantified before **every** bounded linear operator in the commutant. Each such operator sends every vector of the subspace into that same subspace.
 
 | Suffix | Source and scope | Implementation |
 |---|---|---|
@@ -30,14 +30,19 @@ Each suffix below names one `BWSRegistry` theorem in both [Challenge](../lean/Ch
 | `gbws_hyperinvariant` | Theorem 3. Assume unit vectors in a complex Banach space have dense linear span and uniformly bounded biorthogonal functionals. A nonzero bounded scalar shift on this system has a nontrivial closed hyperinvariant subspace. | [`TI.gbws_hyperinvariant`](../lean/Extensions.lean) |
 | `finite_multiplicity_hyperinvariant` | Theorem 4, Section 4. For a finite-dimensional complex normed fibre V and 1 ≤ p ≤ ∞, assume a nonzero bounded T on ℓᵖ(ℤ,V) satisfies the operator-weight equation on every vector and coordinate. Then T has a nontrivial closed hyperinvariant subspace. This includes p = ∞, where finite support need not be dense. Linear maps on V are automatically continuous. | [`TI.finite_multiplicity_hyperinvariant`](../lean/Extensions.lean) |
 | `lcg_left_action` | Theorem 5 in operator form. A nontrivial locally compact Hausdorff group has regular left Haar measure μ. A positive Borel weight w has upper and positive lower bounds on compact sets and a finite ratio bound for each left translation. For 1 ≤ p < ∞, bounded translations on Lᵖ(G,wᵖ dμ) act as F(s⁻¹x) almost everywhere, satisfy the norm bounds and group law, and map one nonzero proper closed subspace onto itself. | [`TI.lcg_left_action`](../lean/Extensions.lean) |
+| `real_finite_multiplicity_hyperinvariant` | Remark 13. Theorem 4 for real normed fibres of finite dimension with no invertibility hypothesis. | [`TI.real_finite_multiplicity_hyperinvariant`](../lean/FibreResults.lean) |
+| `finite_multiplicity_similarity` | Remark 13. Pointwise invertible weight products on a nonzero finite-dimensional real or complex fibre. The pairing condition at lag zero gives a uniform bound on condition numbers and an explicit bounded diagonal similarity. | [`TI.finite_multiplicity_similarity`](../lean/FibreResults.lean) |
+| `finite_rank_hyperinvariant` | Remark 17. A real or complex Banach fibre of any dimension and a nonzero bounded finite-rank operator with uniformly bounded conjugates under the invertible products. The shift has a nontrivial closed hyperinvariant subspace. | [`TI.finite_rank_hyperinvariant`](../lean/FibreResults.lean) |
 
-The group result concerns the translations themselves. There is no general claim about arbitrary bounded operators or infinite-dimensional fibres. Corollary 6 and Remarks 14 and 15 are outside the six targets. Their conditional deductions use respectively the intersection consequence of Esterle–Volberg Theorem 5.8, Cartwright–Levinson for continuous densities and Esterle–Volberg Theorem 6.1. Section 8 and the [proof audit report](verification.md) describe these external inputs.
+For all three new targets, the shift formula holds on every vector, also for p = ∞. In the last two targets the products satisfy Wₙ₊₁ = Aₙ Wₙ, with two-sided inverses Rₙ. We allow an arbitrary invertible initial product. This includes W₀ = I. In particular Aₙ = Wₙ₊₁ Rₙ is individually invertible. Its inverse need not be uniformly bounded in n. In the last target the nonzero finite-rank operator excludes the zero fibre, so the coordinate identity forces T ≠ 0.
+
+The group result concerns the translations themselves. There is no general claim about arbitrary bounded operators or infinite-dimensional fibres. Corollary 6 and Remarks 14 and 15 are outside the nine targets. Their conditional deductions use respectively the intersection consequence of Esterle–Volberg Theorem 5.8, Cartwright–Levinson for continuous densities and Esterle–Volberg Theorem 6.1. Section 8 and the [proof audit report](verification.md) describe these external inputs.
 
 ## Versions, attribution and review
 
-The [initial commit](https://github.com/x-jn/bilateral-weighted-shifts-lean/commit/315dea7833d1aff1ccfa4ed77cc3a41a4f7a6c6b) (`315dea7833d1aff1ccfa4ed77cc3a41a4f7a6c6b`) contains the paper, the 14 original proof modules, the declaration tables and the repository-wide license. The audit report describes the scope of that development.
+The [earlier release](https://github.com/x-jn/bilateral-weighted-shifts-lean/tree/d831ca40aeacc04fefe71bdad2f018b47415b20d) supplies the first six targets. The present version adds three and includes the revised [manuscript](../paper/main.tex). The nine types in Challenge use Mathlib only. Each theorem in Solution applies the named TI result in this repository. The first 336 declaration rows and the original 14 TI source files remain unchanged.
 
-An agent who authored neither interface compared the six statements preserved at `6d623812835985a376f9fc9f4357505de490035b` with the manuscript, the original Lean statements, the relevant definitions and the proof applications. The reviewer found no discrepancy in hypotheses, quantifiers, bounds or conclusions. The verifier pins the reviewed source bytes. A change in those files requires renewed review. The [metadata](../lean/formalization.yaml) records the author's tool disclosures and the review scope. This was an agent review. No human peer review or registry decision is claimed.
+A Codex agent who did not write the comparison interfaces checked all nine signatures and their proof applications. This reviewer contributed the finite-image and vector-functional lemmas. The review checked the fields, quantifiers, coordinate identities, endpoints, normalization and direction of the similarity map. The [metadata](../lean/formalization.yaml) records agent involvement, the source digest and the scope of the review. This is not human peer review. Any registry verification applies to its recorded commit and target list.
 
 [How to submit](https://palomar-registry.org/how-to-submit) and the following public materials were checked on 25 December 2026.
 
@@ -50,39 +55,11 @@ An agent who authored neither interface compared the six statements preserved at
 
 The pinned policy admits Lean 4.37.1 (`6be762c4573d467cf3159beda61a8e74cc269a36`). The Mathlib v4.37.1 checkout at `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf` selects that same toolchain. The [manifest](../lean/lake-manifest.json) fixes Mathlib and its eight transitive packages. The checker revision file selects no replacement for this release.
 
-## Local test record
+## Checking the comparison
 
-A fresh, detached checkout tested the proofs, interfaces and dependency lock reproduced in this release. No previously compiled project modules were present. The results below describe those local tests. Each full run writes its own commit and tree to `result.json` outside the repository.
+The [verification notes](verification.md) cover the complete declaration inventory and the mathematical boundaries. The full command below produces the machine-readable evidence for a specific checkout, including the Git commit, proof export hashes and independent checker receipts. Keep these reports outside the repository so that recording a digest does not change the snapshot being tested.
 
-| Check | Observed result |
-|---|---|
-| Reference run | The unmodified paper revision was rechecked independently. Its 14 modules, 336 declaration rows and all six export checks passed. |
-| macOS proof audit | All 336 original types and axiom lists matched both the table and the independent reference run. Six additional Solution theorems passed kernel type comparison with TI and transitive axiom checks. All 15 proof modules replayed. |
-| macOS export | All 342 named roots were present. Lean, leanchecker-paranoid, lean4lean, NanoDa, con-leche and con-ron accepted the same closed export. The count includes definitions and structures. |
-| Challenge | 113 lines, 6,215 UTF-8 bytes, one direct public import of Mathlib. All six specification types matched. The six intentional proof holes belong only to Challenge. An independent import traversal found 2,096 toolchain and 9,211 locked package modules, with no project imports. |
-| Metadata and repository | All 16 Lean headers, both schema checks, the Palomar metadata and source checks, the exact configuration and the SPDX check passed. The public Mathlib release tag and its eight transitive pins matched the local dependency tree. |
-| Linux Comparator | Lake reported `sandboxed = true`. Both builds and exports, statement comparison and the axiom check succeeded for the exact six names. The sole permitted axioms were `propext`, `Classical.choice` and `Quot.sound`. |
-| Kernel results | Lean default, con-ron and NanoDa each reported success on the Solution export. The con-ron receipt read `con-ron: accepted 57477 declarations (--verified)`. This counts dependencies in the export. |
-| Optional rendering | The local [pinned Verso source](https://github.com/PalomarRegistry/verso/tree/df1f1b371ac1dddb9f817ac91e54f4745ab6e0df) generated a page for all six statements. The official sanitation and artifact checks passed. The kernel-notation signatures from the two platforms agreed. |
-| Paper | The ZIP contained only `main.tex` at its root. Its bytes matched the paper source. A fresh pdfLaTeX build reproduced the 12-page PDF with stable references. The paper, PDF and ZIP retained their original digests. |
-
-The following SHA-256 digests identify the exports from that run. The macOS export includes all named proof roots. The two Linux exports include the six comparison targets and their respective dependencies.
-
-| Export | SHA-256 |
-|---|---|
-| macOS proof audit | `4272093e48499bc02dd5a73a7698b55047cfcff5fd485722688169f633f44416` |
-| Linux Challenge | `bfe1b998ebb1ca75828b1886c7b24a27a3a5757a8fd5b353ddcce7ff2862cef2` |
-| Linux Solution | `dee03c6bb2f670afc09bfa22843eae561d6cd1b1282a5274fd41044d9b2337fa` |
-
-### Negative controls
-
-Each change was made in a separate disposable copy of the comparison files. Both sandboxed negative comparisons resolved dependencies, built and exported both modules successfully. Neither returned a successful verdict.
-
-* Replacing `M ≠ ⊤` by `M = ⊤` in the coordinate theorem caused `compare_statements` to reject `BWSRegistry.shields_question_23`.
-* Removing `BWSRegistry.finite_multiplicity_hyperinvariant` from the list caused the ordered inventory check to identify the omission.
-* Replacing the first Solution proof with `sorry` caused `audit.py --check-solution` to reject `sorryAx`. The separate Comparator run accepted the statement comparison and then rejected the same axiom at `check_axioms`.
-
-Each rejection returned exit code 1. Another 22 isolated tests exercised malformed inputs and missing, skipped or contradictory receipts. The unmodified candidate was checked again. No changed fixture is part of the project.
+Negative controls can be reproduced on disposable copies. Change the last Challenge conclusion from `M ≠ ⊤` to `M = ⊤` and require a mismatch at `compare_statements`. Delete the final target from the configuration to test the ordered inventory check. Replace the final Solution proof with `sorry` to check rejection by both the fresh importer and the Comparator axiom check. Run the unmodified project separately. A dependency download or build failure does not establish any of these rejections.
 
 ## Reproduction
 
@@ -179,7 +156,7 @@ Run the full command above in the same shell. Stop this guest with `limactl stop
 
 1. The complete archive is compared with the working tree. The pinned submission helpers check paths, source headers, sizes, preservability, manifest, metadata, allowed Comparator configuration and SPDX detection. Both upstream JSON Schemas are resolved locally. Lean parses every header with `--deps-json`. The project also enforces the exact ordered target list and permits only four configuration keys.
 2. `./scripts/verify.sh --report "$report"` uses a fresh external report. It rebuilds the default proof targets and checks each original type and axiom list against [declarations.tsv](declarations.tsv). A separate importer checks that each new theorem belongs to Solution, has the corresponding TI type by kernel definitional equality and has the same transitive axioms. The module replay includes private lemmas. The closed proof export must actually contain each named root.
-3. `lake build Challenge` and `lake build Solution` run separately in `lean/`. Another fresh importer checks the Challenge declaration kinds, types, proof bodies, imports, `#check` results and `#print axioms`. Only the six specified Challenge theorem bodies may use `sorry`. Challenge is absent from all proof imports and proof replays. `./scripts/package-hexagon.sh --check` checks the preserved paper files.
+3. `lake build Challenge` and `lake build Solution` run separately in `lean/`. Another fresh importer checks the Challenge declaration kinds, types, proof bodies, imports, `#check` results and `#print axioms`. Only the nine specified Challenge theorem bodies may use `sorry`. Challenge is absent from all proof imports and proof replays. `./scripts/package-hexagon.sh --check` checks the preserved paper files.
 4. The Linux stage writes a temporary copy of the configuration, adding the bundled `con-ron` and `nanoda_bin` paths. It runs `lake comparator --config "$config" --json` in `lean/`. Read-only handles retain Lake's two temporary exports long enough to count actual theorem records, inspect axioms and hash the exact bytes after the process exits. Lake checks the types across the independent exports, then passes the same Solution export to all three kernels. Each step and kernel needs its own success record. The official outcome helpers also check the two external checker receipts.
 
 The local command requires all three successes. The [pinned checker policy](https://github.com/PalomarRegistry/PalomarSubmission/blob/e6254aed82dfc3bace3b4a7109c2c29a1cca56e8/scripts/kernel_outcomes.py) distinguishes an advisory NanoDa capacity issue from a rejection. Local ARM64 verification does not reproduce the registry's hosted hardware, remote provenance checks, resource controls, editorial review or acceptance decision.

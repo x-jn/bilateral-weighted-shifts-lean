@@ -51,8 +51,10 @@ Taking the closed span of the translates gives a nontrivial subspace invariant u
 the shift and its inverse on weighted $\ell^p$ spaces
 for $1\le p<\infty$ and on weighted $c_0$ when the ratios of consecutive weights are bounded above
 and away from zero.
-We also treat generalized bilateral weighted shifts on Banach spaces, operator weights of finite
-multiplicity for $1\le p\le\infty$, and weighted $L^p$ spaces on locally compact groups.
+We also treat generalized shifts on Banach spaces and weighted $L^p$ spaces on locally compact groups.
+For $1\le p\le\infty$ we prove the finite multiplicity result over both the real and complex fields.
+For individually invertible weights on any Banach fibre it suffices that some nonzero
+finite-rank operator have uniformly bounded conjugates by the cumulative products of the weights.
 An application of a theorem of Esterle and Volberg gives zero-free invariant subspaces of
 index one in weighted Hardy spaces.
 \end{abstract}
@@ -105,7 +107,17 @@ $c_0$ on $\Z$. On $\R$ he proved existence for positive measurable weights with
 $\sup_{x\in\R,\,|t|\le1}w(x+t)/w(x)<\infty$ \cite[Theorem~4]{Domar1981}.
 Borichev \cite[pp.~286--287]{Borichev} relates Domar's later work
 \cite{Domar1983} to the Titchmarsh convolution theorem for functions
-that decay rapidly on one half-line. On $\Z$, Domar \cite[\S4]{Domar1997}
+that decay rapidly on one half-line. The distinction between one-sided and
+two-sided invariance matters here. In Borichev's account of the discrete
+convolution theorem \cite[pp.~179--180]{Borichev1989}, the weights $v_n$
+satisfy $(\log v_n)/n\to-\infty$ as $\abs n\to\infty$. This is incompatible
+with \eqref{eq:weight}, which bounds $\abs{\log w(n)-\log w(0)}$ by a
+constant times $\abs n$. For the spaces considered there, Borichev
+\cite[Theorem~2 and the paragraph following it, p.~181]{Borichev1989}
+distinguishes subspaces satisfying $SM\subsetneq M$ from those satisfying
+$SM=M$ and leaves the existence question for the latter open.
+
+On $\Z$, Domar \cite[\S4]{Domar1997}
 constructed an annihilating pair by sampling an entire function when $\log w$ is
 odd with bounded first differences and absolutely summable second differences.
 
@@ -144,7 +156,8 @@ translation invariant subspace. The same holds for $c_0(\Z,w)$.
 
 The next theorem concerns the generalized bilateral weighted shifts of Atzmon \cite[\S5]{Atzmon1984}.
 He proved it when $\inf_n\abs{\alpha_n}=0$ and when all $\alpha_n\ne0$ and a two-sided logarithmic sum is
-finite \cite[Theorem~5.1]{Atzmon1984}.
+finite \cite[Theorem~5.1]{Atzmon1984}. Atzmon \cite[p.~34]{Atzmon1984}
+describes this theorem as an extension of work of Gellar and Herrero \cite{GH}.
 
 \begin{theorem}\label{thm:gbws}
 Let $E$ be a complex Banach space and let $(e_n)_{n\in\Z}$ be a sequence of unit vectors in $E$ whose
@@ -172,6 +185,10 @@ bilateral shifts on $\ell^2(\Z,H)$ with $\dim H=\infty$ and commuting positive
 multiplication operators as weights. They have no nontrivial hyperinvariant
 subspace. Their weights are not uniformly bounded below, so these examples do
 not decide the case of invertible shifts of infinite multiplicity.
+See also \cite[Problem~4.4]{HP} for a special class of weights.
+Remark~\ref{rem:scalars} extends Theorem~\ref{thm:matrix} to real scalars.
+Remark~\ref{rem:infinite} gives a sufficient condition on a Banach fibre of
+arbitrary dimension.
 
 Let $G$ be a locally compact Hausdorff group with regular left Haar measure $dx$.
 We use the Borel $\sigma$-algebra. Regularity means outer regularity on Borel sets
@@ -193,7 +210,19 @@ translations.
 
 For non-compact abelian groups this solves the translation invariant subspace problem as formulated by
 Atzmon \cite[pp.~1409--1410]{Atzmon2001}. He proved it for $1<p<\infty$ and weights for which
-$w(x^{-1})/w(x)$ is bounded \cite[Theorem~3]{Atzmon2001}. The step from $\Z$ to $G$ is short.
+$w(x^{-1})/w(x)$ is bounded \cite[Theorem~3]{Atzmon2001}. For an extension
+to certain nonreflexive spaces, see Atzmon and Godefroy \cite{AG} and
+the note added in proof in \cite[p.~1418]{Atzmon2001}.
+
+One point about symmetry is worth making explicit. Atzmon's Theorem~2
+\cite{Atzmon2001} assumes that $E$ is closed under the involution
+$g^*(x)=\conj{g(x^{-1})}$. Corollary~3.13 of Lomonosov and Shulman
+\cite[p.~61]{LS} states a reflexivity assumption and does not explicitly
+list this symmetry. The proof on p.~68 uses it when forming the real
+subspace of functions $g+g^*$ in $E$. The weight assumptions in
+Theorem~\ref{thm:group} alone do not give this symmetry. For example,
+on $\Z$ with $w(n)=2^n$, the indicator of the negative integers belongs
+to $\ell^p(\Z,w)$ for $1\le p<\infty$, whereas its reflection does not.
 
 Finally, let $S^+$ be the class of all $\sigma:\{0,1,2,\dots\}\to(0,\infty)$ for which
 $\sigma(n+1)/\sigma(n)$ is bounded and bounded away from $0$ and for which
@@ -566,7 +595,8 @@ set $U$ with $U\cap Uk^{-1}=\emptyset$. Then $1_U\in L^p(G,w)$ and $1_U(xk)=0\ne
 $1_U\notin M$.
 
 \emph{Case 2.} Suppose $G$ has no such subgroup. Fix $h\in G$, $h\neq e$. The closure of the subgroup $H$ generated by $h$ is
-not compact. By a well-known lemma of Weil \cite[\S2.1]{HH} the group $H$ is then infinite cyclic, discrete and
+not compact. By Weil's lemma \cite[Proposition~7.43]{HM}, as quoted in
+\cite[\S2.1]{HH}, the group $H$ is then infinite cyclic, discrete and
 closed in $G$. Let $B_0$ be a relatively compact open neighbourhood of $e$ with $B_0^{-1}B_0\cap H=\{e\}$. For
 $u\in B_0$ we have
 \[
@@ -694,11 +724,42 @@ exactly $zN$. Hence $\dim(N/zN)=1$.
 \section{Remarks}\label{sec:remarks}
 
 \begin{remark}[Real scalars]\label{rem:scalars}
-With Remark~\ref{rem:real}, Proposition~\ref{prop:orbit}, Corollary~\ref{cor:lp}, Theorem~\ref{thm:gbws} and
-Theorem~\ref{thm:group} hold for real scalars. In the orbit argument the series then have real
-coefficients and the functionals belong to the real dual. In the group argument
-the indicator functions and Haar integrals are already real. The use of Burnside's
-theorem in Section~\ref{sec:matrix} is separate.
+With Remark~\ref{rem:real}, Proposition~\ref{prop:orbit}, Corollary~\ref{cor:lp}
+and Theorems~\ref{thm:gbws} and~\ref{thm:group} hold over $\R$. The orbit
+argument uses real coefficients and the real dual. The indicator functions
+and Haar integrals in the group argument are already real.
+
+Theorem~\ref{thm:matrix} also holds over $\R$. The kernel argument and
+Case~1 of Section~\ref{sec:matrix} are unchanged. In Case~2 the following
+estimate replaces Burnside's theorem over either field.
+
+Let $V$ be any real or complex normed space, $E$ a nonzero finite-dimensional
+subspace and $W_n$ bounded operators on $V$, $n\in\Z$. Suppose that for
+each pair of unit vectors $u,v\in E$ there is a $c\ge0$ such that
+$\norm{W_nv}\le c\norm{W_nu}$ for all $n$. Put $r_n=\norm{W_n|_E}$.
+Whenever $\norm{v-y}+c\norm{x-u}<1/2$ for unit vectors $x,y\in E$,
+the triangle inequality gives $\norm{W_ny}\le c\norm{W_nx}+r_n/2$ for all $n$.
+These neighbourhoods cover the product of the two unit spheres. Taking
+the largest $c$ in a finite subcover makes the last estimate uniform.
+Taking the supremum over $y$ gives $r_n\le 2c\norm{W_nx}$. Hence, with $K=2c$,
+\[
+ \norm x\,\norm{W_ny}\le K\norm y\,\norm{W_nx}
+ \qquad(x,y\in E,\ n\in\Z).
+\]
+
+In finite dimension, excluding Case~1 just for $m=0$ gives $\cB_0u=V$
+for every $u\ne0$, since this subspace has zero annihilator. Choosing
+$B\in\cB_0$ with $Bu=v$ gives the required comparison on $E=V$ with
+$c=\sup_n\norm{W_nBW_n^{-1}}$. Set $x=W_n^{-1}z$ and take suprema over
+unit $y,z$. Thus $\norm{W_n}\norm{W_n^{-1}}\le K$ for all $n$.
+This proves \eqref{eq:c1} for every $v,\psi$, so Case~2 concludes as before.
+The same bound makes the diagonal map $D$ below boundedly invertible, and
+$W_{n+1}=A_nW_n$ gives the similarity
+\[
+ (Dx)(n)=\frac{W_nx(n)}{\norm{W_n}},\qquad
+ (D^{-1}TDx)(n+1)=\frac{\norm{W_{n+1}}}{\norm{W_n}}x(n)
+ \quad(x\in\ell^p(\Z,V),\ 1\le p\le\infty).
+\]
 \end{remark}
 
 \begin{remark}[Limits for the decay]\label{rem:limits}
@@ -737,6 +798,8 @@ $\bigcap_{q\ge1}\ell^2(\Z,\omega_q)$, with the topology defined by these norms,
 has no nontrivial closed translation invariant subspace. See also Atzmon
 \cite{AtzmonFrechet}. Theorem~\ref{thm:pair} controls one weight at a time,
 and its constant depends on the bound for the first differences.
+In this example, $\omega_{q+1}(n)/\omega_q(n)=\exp(\abs n^\beta/2)$
+for $n<0$, so the quotient grows faster than any power of $\abs n$.
 \end{remark}
 
 \begin{remark}[Unicellular shifts]\label{rem:unicellular}
@@ -756,51 +819,43 @@ be quasinilpotent. The upper triangular form relative to $E_0\oplus E_0^\perp$
 would then make the bilateral shift quasinilpotent as well.
 \end{remark}
 
-\newpage
+\begin{remark}[Infinite multiplicity]\label{rem:infinite}
+Let $V$ be any real or complex Banach space and $1\le p\le\infty$.
+Let $T$ be bounded on $\ell^p(\Z,V)$ with $(Tx)(n+1)=A_nx(n)$ for every
+$x$ and $n$, where each $A_n$ is boundedly invertible. Define $W_n,\cB_m$
+as in Section~\ref{sec:matrix}, using bounded operators $B$ on $V$.
+Here and in Remark~\ref{rem:scalars} any boundedly invertible $W_0$ is
+allowed. Replacing $W_n$ by $W_nJ$ with $J=W_0^{-1}$ normalizes $W_0$
+to $I$ and conjugates $\cB_m$ to $J^{-1}\cB_mJ$, preserving ranks.
+
+\emph{If $\cB_0$ contains a nonzero finite-rank operator $F$, then $T$
+has a nontrivial closed hyperinvariant subspace.}
+Case~1 follows from \eqref{eq:Cx0} as before. In Case~2 put $E=\ran F$.
+For each $u\ne0$ the subspace $F\cB_0u$ equals $E$. Otherwise some nonzero
+$\eta\in E^*$ annihilates it and $\eta F\ne0$ gives Case~1 with $m=0$.
+Since $FB\in\cB_0$ whenever $B\in\cB_0$, the estimate of
+Remark~\ref{rem:scalars} applies on $E$. Choose $0\ne v\in E$,
+$H=FB$ with $B\in\cB_0$ and $Hv=v$, and $\eta\in V^*$ with $\eta(v)=1$.
+Then $\psi=\eta H$ satisfies $\psi(v)=1$. Taking $x=HW_n^{-1}z$ and $y=v$ gives
+\[
+ \abs{\psi(W_n^{-1}z)}\,\norm{W_nv}
+ \le K\norm\eta\,\norm v\,\norm{W_nHW_n^{-1}z}\le c_1\norm z .
+\]
+This is \eqref{eq:c1}, so the choice of $B\in\cB_{-1}$ and the application
+of Proposition~\ref{prop:orbit} are unchanged.
+
+In \cite[Theorem~5.2]{MT} each weight is invertible, but
+$\sup_n\norm{A_n^{-1}}=\infty$, so the shift itself is not invertible.
+It has no nontrivial closed hyperinvariant subspace. Hence its $\cB_0$
+contains no nonzero finite-rank operator.
+\end{remark}
+
 \section{Formal verification}\label{sec:lean}
 
 The following declarations are proved in Lean~4.37.1 with Mathlib v4.37.1.
 All names in the table belong to the namespace \texttt{TI}. Their axiom
 dependencies are contained in \texttt{propext}, \texttt{Classical.choice}
 and \texttt{Quot.sound}.
-
-\begin{center}
-\small
-\setlength{\tabcolsep}{5pt}
-\renewcommand{\arraystretch}{1.06}
-\begin{tabular}{@{}ll@{}}
-\hline
-Statement & Lean declaration\\
-\hline
-Theorem~\ref{thm:pair} with the stated $K$ & \texttt{exists\_pair\_exact}\\
-Corollary~\ref{cor:lp}, weighted $\ell^p$ & \texttt{lp\_translation\_action}\\
-Corollary~\ref{cor:lp}, weighted $c_0$ & \texttt{c0\_translation\_action}\\
-Strong closure in Section~1 & \texttt{commutes\_iff\_mem\_laurent\_closure}\\
-Two-sided invariance in Section~1 & \texttt{shift\_onto\_iff\_hyperinvariant}\\
-Shields's question on $\ell^2(\Z)$ & \texttt{shields\_question\_23}\\
-A Hilbert basis indexed by $\Z$ & \texttt{hilbert\_weighted\_shift\_hyperinvariant}\\
-Scalar shifts on $\ell^p$, $p<\infty$ & \texttt{weighted\_shift\_hyperinvariant}\\
-Theorem~\ref{thm:gbws} & \texttt{gbws\_hyperinvariant}\\
-Theorem~\ref{thm:matrix}, $1\le p\le\infty$ & \texttt{finite\_multiplicity\_hyperinvariant}\\
-Theorem~\ref{thm:group} & \texttt{lcg\_left\_action}\\
-Corollary~\ref{cor:EV}, extension of the weight & \texttt{Hardy.ev62}\\
-Corollary~\ref{cor:EV}, conditional deduction & \texttt{Hardy.corollary\_of\_intersection}\\
-Lemmas~\ref{lem:move} and~\ref{lem:main} & \texttt{small\_shift}, \texttt{non\_small\_pair}\\
-Remark~\ref{rem:k}, all $k\ge1$ & \texttt{exists\_pair\_decay}\\
-Remark~\ref{rem:real} & \texttt{exists\_real\_pair\_exact}\\
-Proposition~\ref{prop:orbit} & \texttt{hasNHS\_of\_orbit}, \texttt{hasNHS\_of\_shift}\\
-Remark~\ref{rem:kappa} & \texttt{hasNHS\_of\_polynomial\_orbit}\\
-Remark~\ref{rem:scalars}, real orbits and shifts & \texttt{real\_hasNHS\_of\_orbit}, \texttt{real\_gbws\_hyperinvariant}\\
-Remark~\ref{rem:scalars}, real $\ell^p$ & \texttt{real\_lp\_translation\_action}\\
-Remark~\ref{rem:scalars}, real $c_0$ & \texttt{real\_c0\_translation\_action}\\
-Remark~\ref{rem:scalars}, real group action & \texttt{real\_lcg\_left\_action}\\
-Remark~\ref{rem:limits}, conditional deduction & \texttt{decay\_limit\_of\_cartwrightLevinson}\\
-Remark~\ref{rem:countable}, weights and topology & \texttt{Family.ratios}, \texttt{Family.topology\_eq}\\
-Remark~\ref{rem:countable}, conditional deduction & \texttt{Family.countable\_of\_EV61}\\
-Remark~\ref{rem:unicellular} & \texttt{invertible\_weighted\_shift\_not\_unicellular}\\
-\hline
-\end{tabular}
-\end{center}
 
 The exact theorem proves absolute convergence and \eqref{eq:corr}. For an
 adjacent ratio bound $C\ge1$, \texttt{exists\_pair\_bounds} gives
@@ -821,6 +876,56 @@ constructs the bounded left translations on $L^p(G,w^p\,dx)$ with regular
 left Haar measure. They satisfy the group law and map the common subspace
 onto itself.
 
+The similarity in Remark~\ref{rem:scalars} uses only the pairing
+condition at $m=0$. The inverse products are explicit in both this statement
+and Remark~\ref{rem:infinite}. The finite-rank criterion works over both
+fields and gives the real finite-dimensional conclusion with $F=I$ once
+singular weights have been handled. The use of the example from
+\cite[Theorem~5.2]{MT} is separate.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{@{}ll@{}}
+\hline
+Statement & Lean declaration\\
+\hline
+Theorem~\ref{thm:pair} with the stated $K$ & \texttt{exists\_pair\_exact}\\
+Corollary~\ref{cor:lp}, weighted $\ell^p$ & \texttt{lp\_translation\_action}\\
+Corollary~\ref{cor:lp}, weighted $c_0$ & \texttt{c0\_translation\_action}\\
+Strong closure in Section~1 & \texttt{commutes\_iff\_mem\_laurent\_closure}\\
+Two-sided invariance in Section~1 & \texttt{shift\_onto\_iff\_hyperinvariant}\\
+Shields's question on $\ell^2(\Z)$ & \texttt{shields\_question\_23}\\
+A Hilbert basis indexed by $\Z$ & \texttt{hilbert\_weighted\_shift\_hyperinvariant}\\
+Scalar shifts on $\ell^p$, $p<\infty$ & \texttt{weighted\_shift\_hyperinvariant}\\
+Theorem~\ref{thm:gbws} & \texttt{gbws\_hyperinvariant}\\
+Theorem~\ref{thm:matrix}, $1\le p\le\infty$ & \texttt{finite\_multiplicity\_hyperinvariant}\\
+Theorem~\ref{thm:group} & \texttt{lcg\_left\_action}\\
+Example after Theorem~\ref{thm:group} & \texttt{reflection\_example}\\
+Corollary~\ref{cor:EV}, extension of the weight & \texttt{Hardy.ev62}\\
+Corollary~\ref{cor:EV}, conditional deduction & \texttt{Hardy.corollary\_of\_intersection}\\
+Lemmas~\ref{lem:move} and~\ref{lem:main} & \texttt{small\_shift}, \texttt{non\_small\_pair}\\
+Remark~\ref{rem:k}, all $k\ge1$ & \texttt{exists\_pair\_decay}\\
+Remark~\ref{rem:real} & \texttt{exists\_real\_pair\_exact}\\
+Proposition~\ref{prop:orbit} & \texttt{hasNHS\_of\_orbit}, \texttt{hasNHS\_of\_shift}\\
+Remark~\ref{rem:kappa} & \texttt{hasNHS\_of\_polynomial\_orbit}\\
+Remark~\ref{rem:scalars}, real orbits and shifts & \texttt{real\_hasNHS\_of\_orbit}, \texttt{real\_gbws\_hyperinvariant}\\
+Remark~\ref{rem:scalars}, real $\ell^p$ & \texttt{real\_lp\_translation\_action}\\
+Remark~\ref{rem:scalars}, real $c_0$ & \texttt{real\_c0\_translation\_action}\\
+Remark~\ref{rem:scalars}, real group action & \texttt{real\_lcg\_left\_action}\\
+Remark~\ref{rem:scalars}, real fibres & \texttt{real\_finite\_multiplicity\_hyperinvariant}\\
+Remark~\ref{rem:scalars}, similarity & \texttt{finite\_multiplicity\_similarity}\\
+Remark~\ref{rem:limits}, conditional deduction & \texttt{decay\_limit\_of\_cartwrightLevinson}\\
+Remark~\ref{rem:countable}, weights and topology & \texttt{Family.ratios}, \texttt{Family.topology\_eq}\\
+Remark~\ref{rem:countable}, successive ratios & \texttt{Family.successive\_weight\_growth}\\
+Remark~\ref{rem:countable}, conditional deduction & \texttt{Family.countable\_of\_EV61}\\
+Remark~\ref{rem:unicellular} & \texttt{invertible\_weighted\_shift\_not\_unicellular}\\
+Remark~\ref{rem:infinite}, finite-rank criterion & \texttt{finite\_rank\_hyperinvariant}\\
+\hline
+\end{tabular}
+\end{center}
+
 For Corollary~\ref{cor:EV} the extension satisfies all four conditions
 by \texttt{Hardy.ev62}. The external input \texttt{Hardy.EVIntersection}
 asserts that $M$ meets the one-sided coefficient space nontrivially.
@@ -835,10 +940,9 @@ Remark~\ref{rem:countable} the two families of norms define the same
 Fr\'echet topology. The nonexistence assertion for the real parameter
 family is the hypothesis \texttt{Family.EV61} from \cite[Theorem~6.1]{EV2002}.
 
-\newpage
 \begin{thebibliography}{99}
 \raggedright
-\setlength{\itemsep}{3pt}
+\setlength{\itemsep}{2pt}
 
 \bibitem{Apostol} C.~Apostol, \emph{Hyperinvariant subspaces for bilateral weighted shifts}, Integral Equations
 Operator Theory \textbf{7} (1984), 1--9.
@@ -858,6 +962,12 @@ sequence spaces on $\Z$}, J. Funct. Anal. \textbf{178} (2000), 372--380.
 \bibitem{Atzmon2005} A.~Atzmon, \emph{Hilbert spaces of entire functions and translation invariant subspaces},
 Oberwolfach Reports, Report No.~36/2005, 2050--2051.
 
+\bibitem{AG} A.~Atzmon and G.~Godefroy, \emph{An application of the smooth variational principle to the existence of
+nontrivial invariant subspaces}, C. R. Acad. Sci. Paris S\'er. I Math. \textbf{332} (2001), \href{https://doi.org/10.1016/S0764-4442(00)01803-6}{151--156}.
+
+\bibitem{Borichev1989} A.~A.~Borichev, \emph{A Titchmarsh-type convolution theorem on the group $\Z$}, Ark. Mat.
+\textbf{27} (1989), \href{https://doi.org/10.1007/BF02386370}{179--187}.
+
 \bibitem{Borichev} A.~A.~Borichev, \emph{Completeness of systems of translates and uniqueness
 theorems for asymptotically holomorphic functions}, in \emph{Progress in Approximation Theory}
 (A.~A.~Gonchar and E.~B.~Saff, eds.), Springer, 1992, 285--293.
@@ -876,15 +986,18 @@ for weighted $L^p$ on $\R$, $\R^+$ or $\Z$}, Lecture Notes in Math. \textbf{975}
 Math. \textbf{22} (1997), \href{https://acadsci.fi/mathematica/Vol22/domar.pdf}{339--348}.
 
 \bibitem{Esterle1997} J.~Esterle, \emph{Singular inner functions and biinvariant subspaces for dissymetric weighted
-shifts}, J. Funct. Anal. \textbf{144} (1997), 64--104.
+shifts}, J. Funct. Anal. \textbf{144} (1997), \href{https://doi.org/10.1006/jfan.1996.2996}{64--104}.
 
 \bibitem{EV2002} J.~Esterle and A.~Volberg, \emph{Asymptotically holomorphic functions and translation invariant
 subspaces of weighted Hilbert spaces of sequences}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{35} (2002), \href{https://www.numdam.org/item/ASENS_2002_4_35_2_185_0/}{185--230}.
 
+\bibitem{GH} R.~Gellar and D.~A.~Herrero, \emph{Hyperinvariant subspaces of bilateral weighted shifts}, Indiana Univ.
+Math. J. \textbf{23} (1974), 771--790.
+
 \bibitem{HD} M.~Hazarika and C.~Das, \emph{Spectral radius algebras for bilateral weighted shifts},
 Indian J. Pure Appl. Math. (2026), \href{https://doi.org/10.1007/s13226-026-00931-9}{doi:10.1007/s13226-026-00931-9}.
 
-\bibitem{Lu} F.~L\"u, \emph{On Rosenthal--Shields' problem}, Acta Math. Sinica (N.S.) \textbf{8} (1992), 189--203.
+\bibitem{Lu} F.~L\"u, \emph{On Rosenthal--Shields' problem}, Acta Math. Sinica (N.S.) \textbf{8} (1992), \href{https://doi.org/10.1007/BF02629939}{189--203}.
 
 \bibitem{HP} S.~M.~Hamid and C.~Pearcy, \emph{Hyperinvariant subspaces for some operator-weighted bilateral shifts},
 Acta Sci. Math. (Szeged) \textbf{72} (2006), 663--676.
@@ -892,12 +1005,17 @@ Acta Sci. Math. (Szeged) \textbf{72} (2006), 663--676.
 \bibitem{HH} H.~Hamrouni and K.~H.~Hofmann, \emph{Locally compact groups approximable by subgroups isomorphic to $\Z$
 or $\R$}, \href{https://arxiv.org/abs/1604.05885}{arXiv:1604.05885}.
 
+\bibitem{HM} K.~H.~Hofmann and S.~A.~Morris, \emph{The Structure of Compact Groups}, 3rd ed., De Gruyter, 2013.
+
 \bibitem{KP} L.~K\'erchy and C.~Pearcy, \emph{Hyperinvariant subspaces of block-triangular operators on Hilbert space},
 \href{https://arxiv.org/abs/2503.13005v1}{arXiv:2503.13005v1} (17 March 2025),
 withdrawn in \href{https://arxiv.org/abs/2503.13005v2}{v2} (29 March 2025).
 
 \bibitem{Limani} A.~Limani, \emph{The uncertainty principle in harmonic analysis
 --- lecture notes on selected topics}, \href{https://arxiv.org/abs/2604.24900v1}{arXiv:2604.24900v1} (2026).
+
+\bibitem{LS} V.~I.~Lomonosov and V.~S.~Shulman, \emph{Halmos problems and related results in the theory of invariant
+subspaces}, Russian Math. Surveys \textbf{73} (2018), \href{https://doi.org/10.1070/RM9793}{31--90}.
 
 \bibitem{MT} V.~M\"uller and Y.~Tomilov, \emph{On the AI's solution to the hyperinvariant subspace problem},
 \href{https://arxiv.org/abs/2612.00340}{arXiv:2612.00340} (2026).

@@ -1,4 +1,4 @@
-"""Examine the six specifications in an environment independent of all proof modules."""
+"""Examine the nine specifications in an environment independent of all proof modules."""
 import json
 from pathlib import Path
 import re
@@ -49,7 +49,7 @@ def importer():
 
 def check_messages(output, first, solution):
     """Accept the intentional specification holes here, never in the proof audit."""
-    require(solution.keys() == REGISTRY.keys(), "expected the six checked Solution rows")
+    require(solution.keys() == REGISTRY.keys(), "expected the nine checked Solution rows")
     messages = {}
     for line in output.splitlines():
         row = json.loads(line)

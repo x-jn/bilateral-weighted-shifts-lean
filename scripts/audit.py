@@ -11,6 +11,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parent.parent
 LEAN = ROOT / "lean"
 MODULES = ["TranslationInvariant", "Extensions", "RealScalars", "Hardy", "Decay", "Growth", "HardyExtension", "HardyIndex", "HardyDivision", "Fourier", "Countable", "Commutant", "FamilyTopology", "Coordinates"]
+MODULES += ["FibreRange", "FibreBound", "FibrePair", "FibreCondition", "FibreSimilarity", "FibreShift", "FibreResults", "Reflection", "WeightGrowth"]
 PROOF_MODULES = [*MODULES, "Solution"]
 LAKE_MODULES = [*PROOF_MODULES, "Challenge"]
 REGISTRY = {
@@ -18,6 +19,8 @@ REGISTRY = {
     for name in (
         "shields_question_23", "hilbert_weighted_shift_hyperinvariant", "exists_pair_exact",
         "gbws_hyperinvariant", "finite_multiplicity_hyperinvariant", "lcg_left_action",
+        "real_finite_multiplicity_hyperinvariant", "finite_multiplicity_similarity",
+        "finite_rank_hyperinvariant",
     )
 }
 LOCK = "58c6d92675d93a780d1d024facde5bed30d899562420ae0a9f2bc5fb60d97e13"
@@ -43,6 +46,9 @@ TI.hilbert_weighted_shift_hyperinvariant
 TI.exists_translation_invariant_subspace_c0
 TI.invertible_weighted_shift_not_unicellular
 TI.hasNHS_of_shift
+TI.real_finite_multiplicity_hyperinvariant
+TI.finite_multiplicity_similarity
+TI.finite_rank_hyperinvariant
 """.split())
 
 
@@ -145,9 +151,13 @@ def solution_names():
 def reference():
     """The declaration table pins the reviewed statements independently of source discovery."""
     data = (ROOT / "docs" / "declarations.tsv").read_bytes()
-    require(hashlib.sha256(data).hexdigest()
+    original = b"".join(data.splitlines(keepends=True)[:337])
+    require(hashlib.sha256(original).hexdigest()
             == "4d98f4032557927d708a010787c34b333985e7aa5462cbdaf2b7e3e22c1ab143",
-            "the original declaration table changed")
+            "the v1 declaration table changed")
+    require(hashlib.sha256(data).hexdigest()
+            == "289a77ff7e3538223dad39bd36c948074f8b38005d05643c1897cdb1c9557df6",
+            "the extended declaration table changed")
     lines = data.decode("utf-8").splitlines()
     require(lines[0] == "Declaration\tModule\tAxioms\tChecked type", "invalid declaration table")
     result = {}

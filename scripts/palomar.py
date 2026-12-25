@@ -23,16 +23,16 @@ PINS = {
     "PalomarSubmission": "e6254aed82dfc3bace3b4a7109c2c29a1cca56e8",
     "formalization.yaml": "99c678e569c7c4c0772db297c5ddd5e4c9b6322e",
 }
-PAPER = "315dea7833d1aff1ccfa4ed77cc3a41a4f7a6c6b"
-REVIEWED = "6d623812835985a376f9fc9f4357505de490035b"
+PREVIOUS = "d831ca40aeacc04fefe71bdad2f018b47415b20d"
+REVIEWED = "761d470ef8761d7129863b3cabfca7033baba6b903e2db356dface81e710c327"
 BASELINE = {
-    "paper/main.tex": "757574f2721482a1e11cbe636912e28e6706fa18fe654ce3e5518047085acbd8",
-    "paper/paper.pdf": "43c4f8d74d7fd066dcb6a5ab1e3d5916130eaad99bfa762ffae1d61253a32a74",
-    "dist/bilateral-weighted-shifts-hexagon.zip": "dd11786073d76fc25f6f36f4cf6c86136da47dfd3becebf2dc75b5a7761b5eff",
-    "docs/verification.md": "744b56705e961df8b94e4792ba38707d72a5440584fe980ec526dee7a2d27831",
-    "docs/coverage.tsv": "50261cc8492e9648bac4bbfef2c296c8d305b075919a63c651fbabe28f842501",
-    "docs/declarations.tsv": "4d98f4032557927d708a010787c34b333985e7aa5462cbdaf2b7e3e22c1ab143",
-    "LICENSE": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411",
+    "paper/main.tex": "44929c75becc9b56be8dd80d5df5b0a439855b53cefe6c8b4e9e0ce51504788f",
+    "paper/paper.pdf": "efc78fc8ccdbd575fe51de8505459018678855186ff6568fc4d7a182692c4ebc",
+    "dist/bilateral-weighted-shifts-hexagon.zip": "3d5587fa6448798b8ee49623181cad30ff8437e2d932b724844d8ef1c1e0de22",
+    "docs/verification.md": "83ca8c7003d9dbc295a9879b8f33707d219473dd7a004fd3a9b172c8e6d542eb",
+    "docs/coverage.tsv": "8e1bead3a2e50fdd2d0ed15c294f42b9e242bd14ce58b6b3e53b0118e7ab935a",
+    "docs/declarations.tsv": "289a77ff7e3538223dad39bd36c948074f8b38005d05643c1897cdb1c9557df6",
+    "LICENSE": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
 }
 
 
@@ -111,10 +111,13 @@ def metadata_check(root, upstream, contract, verify, config):
             and status["axioms"] == AXIOMS, "wrong proof scope")
     paper = doc["sources"][0]
     title = "Every bilateral weighted shift has a nontrivial hyperinvariant subspace"
-    require(paper["id"] == PAPER + ":paper/main.tex" and paper["type"] == "paper"
+    require(paper["id"] == "sha256:" + BASELINE["paper/main.tex"] and paper["type"] == "paper"
             and paper["relationship"] == "formalizes" and paper["authors"] == project["authors"]
             and paper["title"] == project["name"] == title, "paper identification changed")
-    require(doc["related_formalizations"][0]["id"] == PAPER + ":lean", "missing earlier proof")
+    require(doc["related_formalizations"][0]["id"] ==
+            f"https://github.com/x-jn/bilateral-weighted-shifts-lean/tree/{PREVIOUS}/lean"
+            and doc["sources"][1]["id"] == "https://hexagonmath.org/2612.07899v1",
+            "missing earlier proof or earlier paper")
     require(doc["automation"]["methods"] == [
         dict(method="agent", framework="Codex", models=["Astra 6.3"],
              tool_setup="Codex with Astra 6.3 Ultra"),
@@ -149,7 +152,7 @@ def inspect_interfaces(project, config):
     # Mathlib import and one isolated proof hole per target are allowed here.
     def declarations(source, template):
         preamble, body = source.split("namespace BWSRegistry\n")
-        imported = "Mathlib" if template else "Extensions"
+        imported = "Mathlib" if template else "FibreResults"
         preamble = re.sub(r"/-!.*?-/", "", preamble, flags=re.S)
         require(preamble.split() == f"module public import {imported} public section open scoped ENNReal open MeasureTheory".split(),
                 f"unexpected header, expected {imported}")
@@ -176,11 +179,22 @@ def inspect_interfaces(project, config):
     require(declarations(challenge, True) == declarations(solution, False), "source signatures differ")
     # Bind the independent semantic review to the files it covered. Comparator
     # and the kernel checks still run independently on the full submitted data.
-    reviewed = {"Challenge.lean": "b32c06203f71308d81ceaf78536b9ee80cfdbc0c73186930ab5a287d43d577e3",
-                "Solution.lean": "320f1bcc8270b6bfabf28c3bbd61d6f36425b922cf3648165037d3bcc50ede12",
-                "TranslationInvariant.lean": "963d82cc71bf0682b644febe2f2b283a9585705839d934a04e44ea7e7f9cb091",
-                "Extensions.lean": "082edf3d5994260ca737f044944bfb7efd97deb6b6416e4305111a6edae1f54c",
-                "RealScalars.lean": "7f7dda7c33856c8ee86a056157384afb6046df5b65723c5b7224d3b87f95217a"}
+    reviewed = {
+        "Challenge.lean": "761d470ef8761d7129863b3cabfca7033baba6b903e2db356dface81e710c327",
+        "Solution.lean": "f67645dead1dcf32e6c2b6a2e3888355d8016d7c2847e2b9bf2da5206120fbd4",
+        "TranslationInvariant.lean": "963d82cc71bf0682b644febe2f2b283a9585705839d934a04e44ea7e7f9cb091",
+        "Extensions.lean": "082edf3d5994260ca737f044944bfb7efd97deb6b6416e4305111a6edae1f54c",
+        "RealScalars.lean": "7f7dda7c33856c8ee86a056157384afb6046df5b65723c5b7224d3b87f95217a",
+        "FibreRange.lean": "d92f48b97348e37a9c3a818b2f6be911496ee3e7b94edcbb75ccb97ac000d0a5",
+        "FibreBound.lean": "8808485f188712580d79b2ba53febf85b9c24c61dcdbb2c9efc031a433344c83",
+        "FibrePair.lean": "16b9711e9b075dac5c6513aaaf92b645f026d7afaac48d0fb7b782bea33c540c",
+        "FibreCondition.lean": "c15dcc115734ff6e4dd8ff85607ded3a69e16caa19a22afc5de5e8629e6ea943",
+        "FibreSimilarity.lean": "2ad4a8bc94253718675e2476287d610a8174d873ee64a39bd9dbd91ea0561b1c",
+        "FibreShift.lean": "1b115b68a3a664cee746b2a8f115248c8f432b271c3479c692518f4cee0862cb",
+        "FibreResults.lean": "e9e77f3004117b478ecf343b4b92923926b908c185f63807be14da13a8176021",
+        "Reflection.lean": "e1887fc1216ca4dc1c602fd348551aca2288da4bb3ba3d0dac5ab6d42d06a92e",
+        "WeightGrowth.lean": "74b80de3f72d72996d1c14fcf3fbb52a6cd6074b2e5498e8d9b72b41ee0fa7ba"
+    }
     require({name: digest(project / name) for name in reviewed} == reviewed,
             "reviewed mathematical sources changed, repeat the semantic review")
     return {"lines": len(challenge.splitlines()), "bytes": len(challenge.encode()), "reviewed": reviewed}
@@ -207,7 +221,7 @@ def preflight(root):
             "upstream Comparator configuration differs")
     interfaces = inspect_interfaces(project, config)
     deps = check_config()
-    require(len(public_names()) == 336 and solution_names() == list(REGISTRY), "proof counts differ")
+    require(len(public_names()) == 349 and solution_names() == list(REGISTRY), "proof counts differ")
     info, issues = source.inspect_lean_sources(root)
     require(not issues, [str(issue) for issue in issues])
     files = sorted(root.rglob("*.lean"))
@@ -221,7 +235,7 @@ def preflight(root):
         header = verify.parse_lean_header(json.dumps({"imports": [entry]}))
         require(header.is_module, f"missing module header {path}")
         headers[path.stem] = list(header.imports)
-    require(headers["Challenge"] == ["Mathlib"] and headers["Solution"] == ["Extensions"],
+    require(headers["Challenge"] == ["Mathlib"] and headers["Solution"] == ["FibreResults"],
             "invalid public imports")
     packages = verify.manifest_packages(project)
     require([(p["name"], p["revision"]) for p in packages] == [(d["name"], d["rev"]) for d in deps],
@@ -271,7 +285,7 @@ def host(out, static):
     declarations = json.loads(report.read_bytes(), object_pairs_hook=unique)
     solution = {name: declarations.pop(name) for name in REGISTRY}
     compare_results(declarations)
-    require(len(declarations) == 336 and all(set(r["axioms"]) == set(AXIOMS)
+    require(len(declarations) == 349 and all(set(r["axioms"]) == set(AXIOMS)
             for r in solution.values()), "invalid declaration audit")
     mathlib = checked_dependencies(static)
     for module in ("Challenge", "Solution"):
@@ -348,7 +362,7 @@ LEAN_NUM_THREADS=2 ./scripts/verify-palomar.sh --linux
         require(data["theorems"] == sorted(REGISTRY) and data["bytes"] > 0
                 and re.fullmatch("[0-9a-f]{64}", data["sha256"]), f"bad export {name}")
         print(f"{name} export SHA-256 {data['sha256']}")
-    print("Sandboxed Comparator accepted all six statements. Lean, con-ron and NanoDa succeeded.")
+    print("Sandboxed Comparator accepted all nine statements. Lean, con-ron and NanoDa succeeded.")
     return {"archive_sha256": fingerprint, "exports": exports, "outcomes": verdicts,
             "linux_report_sha256": digest(out / "linux.json")}
 
