@@ -32,7 +32,7 @@ def targets(path):
     require(names == list(REGISTRY), f"wrong theorem list, expected {list(REGISTRY)}, got {names}")
     require(obj == dict(challenge_module="Challenge", solution_module="Solution",
                         theorem_names=names, permitted_axioms=AXIOMS),
-            "only the two module names, nine targets and three standard axioms are allowed")
+            "only the two module names, nineteen targets and three standard axioms are allowed")
     return obj
 
 

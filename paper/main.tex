@@ -2,6 +2,16 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
+\ifdefined\pdfglyphtounicode
+  \pdfglyphtounicode{parenleftbig}{0028}
+  \pdfglyphtounicode{parenrightbig}{0029}
+  \pdfglyphtounicode{parenleftBig}{0028}
+  \pdfglyphtounicode{parenrightBig}{0029}
+  \pdfglyphtounicode{parenleftbigg}{0028}
+  \pdfglyphtounicode{parenrightbigg}{0029}
+  \pdfglyphtounicode{parenleftBigg}{0028}
+  \pdfglyphtounicode{parenrightBigg}{0029}
+\fi
 \usepackage[expansion=false]{microtype}
 \usepackage{amssymb}
 \usepackage[margin=2.6cm]{geometry}
@@ -34,36 +44,63 @@
 \title[Bilateral weighted shifts]{Every bilateral weighted shift\\
 has a nontrivial hyperinvariant subspace}
 \author{Jianuo Xu}
-\date{25 December 2026}
-\subjclass[2020]{Primary 47A15, 47B37; Secondary 43A15, 46E30}
+\date{Version 3, 26 December 2026}
+\subjclass[2020]{Primary 47A15, 47B37; Secondary 43A15, 46E30, 30H10}
 \keywords{Bilateral weighted shift, hyperinvariant subspace, translation invariant subspace,
-weighted sequence space, locally compact group, weighted Hardy space}
+weighted sequence space, locally compact group, weighted Hardy space, cyclicity}
 
 \begin{document}
 
 \begin{abstract}
-Every nonzero bilateral shift with scalar weights on a complex Hilbert space has a nonzero proper closed
-subspace invariant under every bounded operator that commutes with the shift. This answers
-Question~23 in Shields's survey. The proof starts with a dimension estimate on finite cyclic
-groups. It produces two normalized sequences on the integers whose cross-correlation vanishes
-at every lag and whose pointwise bounds involve a prescribed weight and its reciprocal.
-Taking the closed span of the translates gives a nontrivial subspace invariant under
-the shift and its inverse on weighted $\ell^p$ spaces
-for $1\le p<\infty$ and on weighted $c_0$ when the ratios of consecutive weights are bounded above
-and away from zero.
-We also treat generalized shifts on Banach spaces and weighted $L^p$ spaces on locally compact groups.
-For $1\le p\le\infty$ we prove the finite multiplicity result over both the real and complex fields.
-For individually invertible weights on any Banach fibre it suffices that some nonzero
-finite-rank operator have uniformly bounded conjugates by the cumulative products of the weights.
-An application of a theorem of Esterle and Volberg gives zero-free invariant subspaces of
-index one in weighted Hardy spaces.
+Every nonzero bilateral shift with scalar weights on a complex Hilbert
+space has a nonzero proper closed subspace invariant under its full
+commutant. This answers Question~23 of Shields. A dimension estimate
+on finite cyclic groups yields two normalized sequences with vanishing
+cross-correlation and bounds determined by a prescribed weight and its
+reciprocal. We obtain translation invariant subspaces on weighted sequence
+spaces and locally compact groups, and treat generalized shifts on Banach
+spaces. We prove the finite multiplicity theorem over both scalar fields
+and give a finite-rank criterion for arbitrary Banach fibres.
+For operator weights on a Hilbert fibre, a nonscalar strong subsequential
+limit of the positive roots of the forward products suffices, without
+invertibility. We obtain a strictly increasing family of hyperinvariant
+subspaces in Problem~4.4 of Hamid and Pearcy. For every weighted Hardy
+space in the class of Esterle and Volberg we construct a single normalized
+zero-free noncyclic function by nearest approximation. A variational
+argument extends the separation to Banach spaces of analytic functions
+and yields a hyperinvariant subspace with division. We determine when
+functions with nondense bounded analytic multiples are dense among
+normalized zero-free functions in the weighted Hardy spaces.
 \end{abstract}
 
 \maketitle
+\raggedbottom
 
 \section{Introduction}
 
-\subsection{The problem}
+A weight changes the cost of translating a sequence without changing
+which coordinates a translation moves. This elementary observation leads
+to three questions. Can two nonzero vectors, one in the weighted space
+and one in its dual, have zero pairing after \emph{every} integer
+translation? If the coordinates are themselves vectors, can a proper
+closed subspace be invariant under \emph{every} operator commuting with
+the shift? On the nonnegative integers, can a single analytic function
+with no zero in the disc fail to generate the space by its forward
+translates? We treat these questions by constructing separating
+functionals or subspaces. The source of the separation changes from
+finite-dimensional orthogonality to spectral growth and then to
+approximation by zero-free functions.
+
+The scalar question goes back to Shields \cite{Shields} and the
+translation problem studied by Domar \cite{Domar1981}. The operator and
+analytic questions take particular forms in Hamid and Pearcy
+\cite[Problem~4.4]{HP} and in the paragraph following Problem~3 of
+Esterle and Volberg \cite[p.~218]{EV2002}. We state the scalar results
+first, then describe how the two further questions differ from them.
+Readers interested in the latter can go directly to
+Sections~\ref{sec:growth} and~\ref{sec:single}.
+
+\subsection{The scalar problem}
 We work over $\C$ unless otherwise specified. In the title, a bilateral weighted shift
 is a nonzero operator with scalar weights. Individual weights may vanish. The zero operator
 commutes with every bounded operator and has no nontrivial hyperinvariant subspace.
@@ -130,9 +167,11 @@ K\'erchy and Pearcy announced the scalar Hilbert space result in
 \cite[v1, Corollary~33]{KP}. Their withdrawal notice \cite[v2]{KP} reports
 a counterexample by Hari Bercovici to their Theorem~3.
 
-\subsection{Results}
+\subsection{From the scalar estimate to invariant subspaces}
 We first construct two sequences with prescribed decay. Their pairing is bilinear,
-with no complex conjugation.
+with no complex conjugation. In duality brackets $\ip{x}{\xi}=\xi(x)$
+for a linear functional $\xi$. When both arguments are Hilbert space
+vectors we use the inner product linear in the second argument.
 
 \begin{theorem}\label{thm:pair}
 Let $\varphi:\Z\to\R$ satisfy $\abs{\varphi(n+1)-\varphi(n)}\le L$ for all $n$, and put
@@ -224,21 +263,137 @@ Theorem~\ref{thm:group} alone do not give this symmetry. For example,
 on $\Z$ with $w(n)=2^n$, the indicator of the negative integers belongs
 to $\ell^p(\Z,w)$ for $1\le p<\infty$, whereas its reflection does not.
 
-Finally, let $S^+$ be the class of all $\sigma:\{0,1,2,\dots\}\to(0,\infty)$ for which
+Following \cite[(2.1)--(2.4), p.~191]{EV2002}, let $S^+$ be the class of all $\sigma:\{0,1,2,\dots\}\to(0,\infty)$ for which
 $\sigma(n+1)/\sigma(n)$ is bounded and bounded away from $0$ and for which
-$\sup_p(\sigma(p)/\sigma(n+p))^{1/n}\to1$ and $\sup_p(\sigma(n+p)/\sigma(p))^{1/n}\to1$ as $n\to\infty$.
+$\sup_{p\ge0}(\sigma(p)/\sigma(n+p))^{1/n}\to1$ and $\sup_{p\ge0}(\sigma(n+p)/\sigma(p))^{1/n}\to1$ as $n\to\infty$.
 For $\sigma\in S^+$ let $H^2_\sigma(\D)$ be the Hilbert space of all power series
 $h=\sum_{n\ge0}\hat h(n)z^n$ with $\sum_n\abs{\hat h(n)}^2\sigma(n)^2<\infty$. Such series
 are holomorphic in the unit disc $\D$. A subspace $N$ with $zN\subset N$ is \emph{zero-free} if no point of
 $\D$ is a common zero of all its elements, and its \emph{index} is $\dim(N/zN)$. The following corollary
-answers Problem~3 of Esterle and Volberg \cite[p.~218]{EV2002}. We use their description of translation invariant subspaces.
+answers Problem~3 of Esterle and Volberg \cite[p.~218]{EV2002}. Section~\ref{sec:EV}
+uses their description of translation invariant subspaces.
+Section~\ref{sec:single} gives a second proof and a single generator.
 
 \begin{corollary}\label{cor:EV}
 For every $\sigma\in S^+$ the space $H^2_\sigma(\D)$ has a nontrivial closed $z$-invariant subspace that
 is zero-free and has index $1$.
 \end{corollary}
 
-\subsection{Idea of the proof}
+\subsection{Operator weights and growth on a single fibre}
+For scalar invertible shifts the equality $SM=M$ settles the commutant
+question. With vector entries even the unweighted shift of multiplicity
+two shows why another argument is needed. A fixed line in the fibre
+gives a subspace invariant in both directions, but the commutant
+contains every constant operator on the fibres. The proof of
+Theorem~\ref{thm:matrix} uses finite dimension to analyze the
+compressions of the commutant to a single coordinate.
+
+On a Hilbert space of infinite dimension, Hamid and Pearcy
+\cite[Definitions~2.1--2.2]{HP} take weights $P_j$ satisfying
+$\theta I\le P_j\le I$, where $0<\theta<1$. Both strong limits have
+spectrum $[\theta,1]$ and neither endpoint is an eigenvalue of either limit. In the commuting case their
+Theorem~4.2 covers different limits and also equal limits in the
+presence of a common reducing summand on which the weights act by
+suitable scalars. Problem~4.4 asks what happens under commutation
+alone within this class. Equal limits with purely continuous spectrum
+already illustrate the point. In that case neither a difference between
+the ends nor a common eigenvector is available.
+
+For the right shift in Theorem~\ref{thm:matrix}, now with a complex
+Hilbert space $H$ in place of $V$, form the ordered products
+\[
+ W_n=A_{n-1}\cdots A_0,\qquad R_n=(W_n^*W_n)^{1/(2n)}
+ \quad(n\ge1).
+\]
+Theorem~\ref{thm:root} shows that \emph{a nonscalar strong limit of
+$R_n$ along one subsequence suffices}. It gives a family of closed
+subspaces simultaneously invariant under all operators satisfying
+the sampled power inequality \eqref{eq:powerbound}. The spectrum of
+the limit detects strict inclusions in the family. For the original
+left-moving matrix, reflection puts the negative tail on the forward
+side. Its limit gives a strictly increasing chain indexed by
+$(\theta,1)$, proving Corollary~\ref{cor:HP}. The restriction on the
+point spectra and the hypotheses on the other limit can both be dropped.
+
+Power inequalities occur in the theory of Deddens algebras
+\cite{Deddens,PS}. Approximating vectors occur in the growth subspaces
+of Haagerup and Schultz \cite[\S3]{HS}. In the present proof a low
+spectral cutoff moves with the sampled product, and one tests its
+image against a high cutoff on the same fibre. This works without
+invertibility or commutation of the weights and for $1\le p\le\infty$.
+There is also an indirect solution of the existence part of Problem~4.4
+using Ji and Yang \cite[Proposition~3.4]{JY}. We give the deduction
+in Section~\ref{sec:growth} and an example in Remark~\ref{rem:moving}
+where their fixed-vector inequality fails. No assertion about every
+invertible shift of infinite multiplicity follows from these tests.
+
+\subsection{One-sided orbits and division}
+Write $Zf(z)=zf(z)$ and $[f]=\overline{\C[z]f}$. In the unweighted
+Hardy space, Beurling's theorem \cite[Theorem~IV]{Beurling} describes
+the nonzero closed invariant subspaces by inner functions. For example
+$\exp(-(1+z)/(1-z))$ is zero-free and generates a proper subspace.
+Indeed it is a nonconstant inner function, as one sees from its boundary
+values away from $1$. Dividing by its value at zero normalizes it.
+For general $\sigma$ this argument loses the isometric action of
+inner factors. There are even weights in $S^+$ for which \emph{every
+bounded} zero-free analytic function is cyclic
+\cite[Theorem~1]{EKS}. We give an example after
+Theorem~\ref{thm:single}.
+
+Earlier constructions include the exponential weights
+$\sigma(n)=\exp(-n^\alpha)$, $1/2<\alpha<1$, of
+\cite[Theorem~5.3]{EV2001}. Borichev, Hedenmalm and Volberg
+\cite[Theorem~2.1]{BHV} obtain zero-free noncyclic functions with
+additional control of their reciprocals for rapidly decreasing radial
+Bergman weights. In the Hilbert case the squares of the coefficient
+weights are then moments of a positive measure. Such weights are
+log-convex by Cauchy--Schwarz. The adjacent ratio and root conditions
+in $S^+$ permit oscillations outside this class. See also the
+discussion of partial results in \cite[pp.~218--219]{EV2002}.
+
+Corollary~\ref{cor:EV} locates a space with no common zero. To find
+one generator without zeros we instead fix a function with a zero,
+say $g(z)=1-2z$, and approximate it as closely as possible by
+zero-free functions $f$ with $f(0)=1$. The error is nonzero. Varying
+the nearest point by small bounded analytic factors produces a
+functional that annihilates every $z^nf$, including $f$. More is true:
+if $E=H^2_\sigma(\D)$ then
+\[
+  \{0\}\ne[f]\ \subseteq\ \overline{E\cap fH^\infty(\D)}
+       \ \subsetneq\ E .
+\]
+The second space includes limits of bounded analytic multiples
+whenever those products belong to $E$. We impose no multiplier
+assumption on the individual factors. Theorem~\ref{thm:density}
+determines exactly when this stronger obstruction is dense among the
+normalized zero-free functions.
+
+The proof of Atzmon, Godefroy and Kalton \cite[Theorem~1]{AGK}
+already gives a route to the qualitative noncyclicity assertion.
+One must retain the point chosen in their closed set, since
+nontransitivity alone would not specify a zero-free vector.
+Section~\ref{sec:single} explains the deduction. Our distance
+estimate for a prescribed target persists, with a constant, in
+Banach spaces by a form of Ekeland's principle \cite{Ek}.
+Under the backward shift hypothesis of Corollary~\ref{cor:division},
+both spaces above admit division at interior zeros and have index
+one. The second space is hyperinvariant. This also answers the
+division question posed by Esterle \cite[\S1]{Esterle2021}
+for the spaces of his Definition~3.1.
+
+\subsection{Scope of the third revision}
+The two arguments in Sections~\ref{sec:growth} and~\ref{sec:single}
+are new to this version. The results through
+Remark~\ref{rem:infinite}, including the real case and the
+finite-rank sufficient condition, are retained from the preceding
+version \cite{XuV2}. The new proof of Corollary~\ref{cor:EV}
+uses neither Theorem~\ref{thm:pair} nor the representation theorem
+used in Section~\ref{sec:EV}. Section~\ref{sec:lean} records the Lean
+statements and separates the two proofs. The deductions from
+\cite{JY,AGK} are included to specify the relation with earlier work.
+We make no priority claim for the existence conclusions.
+
+\subsection{Proof of the scalar estimate in outline}
 We look for $f$ and $y$ on a finite cyclic group $G=\Z/N\Z$ first. There, pairs with vanishing
 cross-correlation are plentiful. We take $f$ from the space $V_d$ of trigonometric
 polynomials with frequencies $0,\dots,d-1$ and $\conj y$ from its orthogonal complement.
@@ -641,6 +796,9 @@ contains $F\neq0$, and it does not contain $1_U$, since $\int1_UY\,dx=\abs U>0$.
 
 \section{Weighted Hardy spaces}\label{sec:EV}
 
+Here we use the representation theorem of Esterle and Volberg.
+The proof in Section~\ref{sec:single} is independent of that input.
+
 \begin{proof}[Proof of Corollary \ref{cor:EV}]
 Let $\sigma\in S^+$. The extension we need is provided by
 Esterle and Volberg \cite[Proposition~6.2, p.~217]{EV2002}.
@@ -850,10 +1008,678 @@ It has no nontrivial closed hyperinvariant subspace. Hence its $\cB_0$
 contains no nonzero finite-rank operator.
 \end{remark}
 
+\section{Growth on one Hilbert fibre}\label{sec:growth}
+
+\subsection{An ordered family}
+Let $H\ne\{0\}$ be a complex Hilbert space, $1\le p\le\infty$ and
+$X=\ell^p(\Z,H)$. Write $Jv=e_0\otimes v$ and $\pi x=x(0)$.
+For a bounded shift on $X$ use the convention
+\begin{equation}\label{eq:products}
+ (Tx)(n+1)=A_nx(n),\qquad W_0=I,\qquad W_{n+1}=A_nW_n\quad(n\ge0).
+\end{equation}
+The coordinate formula for $T$ holds at every integer and on every vector.
+Only the products starting at zero occur below. For $n\ge1$ put
+\[
+ R_n=\abs{W_n}^{1/n}=(W_n^*W_n)^{1/(2n)} .
+\]
+We use the positive functional calculus, also when $W_n$ is singular.
+
+Fix positive integers $k_j\to\infty$. Let $\mathcal A_k$ consist of
+the bounded operators $C$ on $X$ such that for some $K_C\ge0$,
+\begin{equation}\label{eq:powerbound}
+ \norm{T^{k_j}Cx}\le K_C\norm{T^{k_j}x}\qquad(j\ge1,\ x\in X).
+\end{equation}
+This is a unital algebra. In a product one can multiply the two constants.
+It contains the commutant of $T$, with $K_C=\norm C$ there. For the full
+sequence of powers this is the Deddens algebra, see
+\cite[p.~577]{PS} for its use with operator weights.
+
+\begin{theorem}\label{thm:root}
+Suppose that $R_{k_j}$ converges strongly to $R$ on $H$. There is an
+increasing family $(M_s)_{s\in\R}$ of closed subspaces of $X$, invariant
+under every member of $\mathcal A_k$, such that
+\[
+ s<c<t,\quad c\in\sigma(R)\qquad\Longrightarrow\qquad M_s\subsetneq M_t .
+\]
+If $R$ is nonscalar, $T$ has a nontrivial closed hyperinvariant subspace.
+No invertibility or commutation of the weights is required.
+\end{theorem}
+
+\begin{proof}
+The limit $R$ is positive. For $C\in\mathcal A_k$ put $B=\pi CJ$.
+At time $n=k_j$, the $n$th coordinate of $T^nx$ equals $W_nx(0)$.
+Since $T^nJv$ is supported at $n$, we have
+\begin{equation}\label{eq:compressed}
+ \norm{R_n^n Bv}=\norm{W_nBv}\le\norm{T^n C Jv}
+ \le K_C\norm{T^nJv}=K_C\norm{R_n^n v}.
+\end{equation}
+The norm identities follow by squaring and using $R_n^{2n}=W_n^*W_n$.
+No density argument in $X$ is needed.
+
+Write $\rho(u)=\min(1,\max(0,u))$, $l_a(u)=\rho(a-u)$ and
+$h_b(u)=\rho(u-b)$. For $0<a<b$ we have
+\[
+ \norm{R_n^n l_a(R_n)}\le a^n,\qquad
+ \norm{h_b(R_n)y}\le b^{-n}\norm{R_n^n y}.
+\]
+For the latter estimate use $h_b(u)/\max(b,u)^n$, a continuous function
+bounded by $b^{-n}$ whose product with $u^n$ is $h_b(u)$.
+Applying \eqref{eq:compressed} to $l_a(R_n)v$ now gives
+\begin{equation}\label{eq:cut}
+ \norm{h_b(R_n)B l_a(R_n)}\le K_C(a/b)^n\qquad(n=k_j).
+\end{equation}
+The uniform boundedness principle puts the spectra of $R_{k_j}$ and $R$
+in one compact interval. For any continuous function on that interval
+the functional calculi converge strongly. Indeed, multiplication preserves
+strong convergence on bounded sets, so one first has convergence for
+polynomials and then uses uniform approximation. In particular the product
+on the left of \eqref{eq:cut} converges strongly, even though both cutoffs vary.
+It follows that
+\begin{equation}\label{eq:separated}
+ h_b(R)\pi C J l_a(R)=0\qquad(C\in\mathcal A_k,\ 0<a<b).
+\end{equation}
+
+Define
+\[
+ M_s=\bigcap_{b>s}\ \bigcap_{C\in\mathcal A_k}\ker\bigl(h_b(R)\pi C\bigr).
+\]
+These closed subspaces increase with $s$, and composition in $\mathcal A_k$
+gives their common invariance. Let $s<d<c<a<t$ with $c\in\sigma(R)$.
+Then $a>0$ and $h_d(R)l_a(R)\ne0$, since the product of the two functions
+is positive at $c$. Choose $v$ with $h_d(R)l_a(R)v\ne0$. By
+\eqref{eq:separated}, $Jl_a(R)v\in M_t$. Testing $C=I$ and $b=d$ excludes
+this vector from $M_s$. Finally a nonscalar self-adjoint operator has
+at least two spectral points. A threshold strictly between two such
+points gives a nonzero proper $M_s$, by applying the strict inclusion
+on either side of $s$.
+\end{proof}
+
+For a single space one may instead choose $0<a<b$ with both
+$l_a(R)$ and $h_b(R)$ nonzero. Fix nonzero $v\in\ran l_a(R)$ and
+$w\in\ran h_b(R)$. Then $\ip{w}{\pi CJv}=0$ for every $C\in\mathcal A_k$.
+Here and below the Hilbert inner product is linear in its second argument.
+The closed linear span of the vectors $CJv$ contains $Jv$, is invariant by
+composition and is contained in the kernel of the nonzero functional
+$x\mapsto\ip{w}{\pi x}$. At $p=2$ this functional is $\ip{Jw}{x}$.
+
+\begin{corollary}\label{cor:log}
+Suppose each $W_{k_j}$ is invertible and
+$L_{k_j}=k_j^{-1}\log\abs{W_{k_j}}$ converges strongly to a nonscalar
+self-adjoint $L$. Then Theorem~\ref{thm:root} applies with $R=\exp L$.
+In particular $T$ has a nontrivial closed hyperinvariant subspace.
+\end{corollary}
+
+\begin{proof}
+Uniform boundedness and the preceding polynomial argument give
+$\exp L_{k_j}\to\exp L$ strongly. These exponentials are $R_{k_j}$,
+and $\log(\exp L)=L$ rules out a scalar limit.
+\end{proof}
+
+Here is the logarithmic estimate directly. For $CT=TC$ and $n=k_j$
+we have $C_{nn}W_n=W_nB$. In the polar decomposition
+$W_n=U_n\abs{W_n}$, $U_n$ is unitary, so
+\[
+ e^{nL_n}B e^{-nL_n}=U_n^*C_{nn}U_n .
+\]
+If bounded continuous real functions $l,h$ are supported in
+$(-\infty,a]$ and $[b,\infty)$ respectively, $a<b$, then
+\[
+ \norm{h(L_n)B l(L_n)}
+ \le \norm{h}_\infty\norm{l}_\infty e^{-n(b-a)}\norm C .
+\]
+Indeed the two outside factors are $h(L_n)e^{-nL_n}$ and $e^{nL_n}l(L_n)$.
+This keeps the order of the weights in \eqref{eq:products}. No uniform
+bound on the inverse products occurs.
+
+\begin{corollary}\label{cor:means}
+Suppose the $A_n$, $n\ge0$, commute pairwise, satisfy $A_n\ge\theta I$
+for some $\theta>0$, and converge strongly to a nonscalar $P$. Then $R_n$
+converges strongly to $P$, and $T$ has a nontrivial closed hyperinvariant
+subspace.
+\end{corollary}
+
+\begin{proof}
+All the forward weights and $P$ have spectra in $[\theta,D]$ for a
+common $D$, by strong convergence and the order bound. Thus
+$\log A_n\to\log P$ strongly, for instance by applying
+$u\mapsto\log\max(\theta,u)$. The logarithms commute. Exponentiating
+their sum gives the ordered product $W_n$, which is therefore positive.
+For $n\ge1$,
+\[
+ \frac{1}{n}\log\abs{W_n}=\frac{1}{n}\sum_{i=0}^{n-1}\log A_i
+ \longrightarrow\log P
+\]
+strongly by Ces\`aro convergence on each vector. Exponentiating gives the
+assertion.
+\end{proof}
+
+\subsection{The problem of Hamid and Pearcy}
+We spell out the indexing in \cite[Definitions~2.1--2.2, pp.~666--667]{HP}.
+The space $H$ there is complex, separable and infinite dimensional.
+For $0<\theta<1$ the positive operators $P_j$, $j\in\Z$, have spectra
+in $[\theta,1]$. The strong limits $P_{\pm\infty}=\lim_{n\to\infty}P_{\pm n}$
+have spectrum $[\theta,1]$ and point spectrum contained in $(\theta,1)$.
+The latter restriction concerns the limits. The representative on
+$\ell^2(\Z,H)$ moves to the left. In terms of the input coordinate $j$ it is
+\begin{equation}\label{eq:HP}
+ (T_0x)(j-1)=D_jx(j),\qquad
+ D_j=\begin{cases}
+ P_j & j<0,\\
+ I & j=0,1,\\
+ P_{j-1} & j\ge2.
+ \end{cases}
+\end{equation}
+In particular $P_0$ does not occur. Positivity and the spectral bounds
+give $\theta I\le D_j\le I$, so the representative is bounded and invertible.
+
+\begin{corollary}[Hamid--Pearcy, Problem 4.4]\label{cor:HP}
+If the $P_j$ commute pairwise, every operator unitarily equivalent to
+\eqref{eq:HP} admits a strictly increasing family of nonzero proper closed
+hyperinvariant subspaces indexed by $(\theta,1)$. For the existence of one
+such subspace it suffices to keep the bounds on the weights, commutation
+and the strong limit at the negative end with both endpoints in its spectrum.
+\end{corollary}
+
+\begin{proof}
+Reflect coordinates by $(J_-x)(n)=x(-n)$. Then $J_-T_0J_-$ is the
+right shift with $A_n=D_{-n}$. Its central identities are $A_{-1}=A_0=I$,
+and $A_n=P_{-n}$ for $n\ge1$. Corollary~\ref{cor:means} gives the
+root limit $P_{-\infty}$. Every two distinct thresholds in $(\theta,1)$
+have a spectral point strictly between them, and the endpoints ensure
+nontriviality at each threshold. Apply Theorem~\ref{thm:root} and
+transport the subspaces back. An invertible intertwiner conjugates
+the full commutants and preserves closedness and strict inclusion.
+\end{proof}
+
+Theorem~4.2 of \cite[p.~672]{HP} assumes in addition either unequal
+limits or, for equal limits, a common nonzero proper reducing projection
+on which every weight is scalar with value in $(\theta,1)$. Neither
+alternative is used here. For instance, on $L^2([\theta,1])$ with
+Lebesgue measure one may take every $P_j$ to be multiplication by the
+independent variable. The two limits coincide and have no eigenvalues.
+For another example take $\theta=1/2$ and give each rational
+$q\in(1/2,1)$ one coordinate in $\ell^2$. Set $P_j e_q=q e_q$ for
+every $j$. The spectrum is the closure of the diagonal entries,
+since outside that closure the diagonal resolvent is bounded.
+All eigenvalues are interior despite both endpoints being spectral.
+
+For any bounded invertible operator $S$, hyperinvariance implies
+$SM=M$ since $S$ and $S^{-1}$ commute with $S$. The converse for
+the scalar model in Section~1 cannot be used in the argument above.
+For the ordinary right shift of multiplicity two the sequences taking
+values in $\C(1,0)$ form a closed subspace mapped onto itself. Applying
+the same map $(a,b)\mapsto(0,a)$ at every site commutes with the shift
+and takes some vectors out of that subspace.
+
+\subsection{Comparison with other growth tests}
+The use of approximating vectors in tests on powers has a precedent
+in Haagerup and Schultz \cite[Definition~3.1 and Lemma~3.2]{HS}.
+Their strong limit theorem \cite[Theorem~8.1]{HS} is in a finite-factor
+setting. Here convergence is assumed only on one fibre along selected
+times, and the ambient space need not be Hilbert.
+
+For clarity, even the existence assertion of Corollary~\ref{cor:HP}
+can be deduced from a fixed-vector test in the literature. Ji and Yang
+\cite[Proposition~3.4, pp.~11--12]{JY} give hyperinvariance on a separable complex
+Hilbert space if
+for some $x\ne0$ and unit $y$,
+\begin{equation}\label{eq:JY}
+ \limsup_{n\to\infty}
+ \bigl(\ip{y}{\abs{T^n}^{1/n}y}-\norm{T^nx}^{1/n}\bigr)>0.
+\end{equation}
+We use real values for the quadratic forms of positive operators.
+For the reflected shift the zero block of $\abs{T^n}^{1/n}$ is $R_n$,
+since the Gram operator is block diagonal. Choose
+$\theta<u<a<b<1$ and unit vectors $v,w$ in the spectral subspaces
+of $P_{-\infty}$ for $[\theta,u]$ and $[b,1]$, respectively. Put
+$Q_n=\mathbf1_{[0,a]}(R_n)$. Then $Q_nv\to v$ by using a continuous
+cutoff equal to one on $[\theta,u]$ and zero above $a$.
+Indeed, the complementary projection kills the cutoff applied to $R_n$.
+Pass to $n_j$ with $\sum_j\norm{(I-Q_{n_j})v}<1/2$.
+The projections commute, so the products of the first $j$ projections
+applied to $v$ have successive differences bounded by these summands.
+Their limit $v'\ne0$ is fixed by every selected projection. Thus
+$\norm{T^{n_j}Jv'}\le a^{n_j}\norm{v'}$, whereas the quadratic forms
+at $Jw$ tend to a value at least $b$. This proves \eqref{eq:JY} for
+$x=Jv'$ and $y=Jw$. This deduction uses commutation to obtain a
+\emph{fixed} slow vector. In \eqref{eq:cut} the low vector can move with $n$.
+
+\begin{remark}[A shift with moving low directions]\label{rem:moving}
+We give a shift to which Corollary~\ref{cor:log} applies, although
+$\cB_0$ in Remark~\ref{rem:infinite} is scalar and \eqref{eq:JY}
+fails for each of $T,T^*,T^{-1},(T^{-1})^*$. The claim concerns these
+specific sufficient conditions.
+
+Take $F=\ell^2(\Z)$ and $H=F\oplus F$. On $F$ let $U$ be the ordinary
+bilateral shift and $V$ a diagonal unitary with distinct diagonal entries.
+In $H$ take the five subspaces
+\[
+ E_1=F\oplus0,\quad E_2=0\oplus F,\quad
+ E_3=\operatorname{graph} I,\quad E_4=\operatorname{graph} U,\quad
+ E_5=\operatorname{graph} V .
+\]
+Choose unitaries $J_i$ taking $E_1$ onto $E_i$. Use the identity, the
+interchange and the maps $(x,y)\mapsto2^{-1/2}(x+y,A(x-y))$ for
+$A=I,U,V$. Cycle through $i=1,\ldots,5$ periodically as $k=1,2,\ldots$
+and let $Q_k$ project orthogonally onto $J_i\{(x,x/k):x\in F\}$.
+If $J_i^*v=(x,y)$, then
+\[
+ \norm{Q_kv}=\frac{\norm{x+y/k}}{\sqrt{1+k^{-2}}},\qquad
+ \norm{(I-Q_k)v}=\frac{\norm{y-x/k}}{\sqrt{1+k^{-2}}}.
+\]
+For each fixed $v\ne0$ both norms are at least $c_v/k$ for all large $k$
+with $c_v>0$. In each of the five coordinate systems a nonzero
+constant term gives an eventual positive lower bound, and a zero
+constant term leaves a nonzero term of order $1/k$. Along each residue
+class $Q_k$ converges in norm to the projection $P_i$ onto $E_i$.
+
+For $j\le2$ set $d_j=0$ and $W_j=I$. On the block $2^k\le j\le2^{k+1}$
+set
+\[
+ d_j=\min(j-2^k,2^{k+1}-j),\qquad
+ W_j=I+(e^{-d_j}-1)Q_k,\qquad A_j=W_{j+1}W_j^{-1}.
+\]
+Use the same rule for $A_j$ on the whole axis. The two formulas for $W_j$
+agree at every shared endpoint. Each step uses one projection, so the
+weights are positive with $\norm{A_j},\norm{A_j^{-1}}\le e$.
+The projections cannot all commute since $P_1$ and $P_3$ do not.
+At the centres $n_k=3\cdot2^{k-1}$ we have $L_{n_k}=-Q_k/3$,
+with nonscalar norm limits $-P_i/3$ along residue classes. At the
+endpoints the logarithms vanish.
+
+For $B\in\cB_0$ write $K=\sup_j\norm{W_jBW_j^{-1}}$. Taking the corner
+from $Q_kH$ to $(I-Q_k)H$ at $n_k$ gives
+$\norm{(I-Q_k)BQ_k}\le K e^{-2^{k-1}}$. Thus $B$ leaves each $E_i$
+invariant. The first three force $B=D\oplus D$ and the other two give
+$DU=UD$, $DV=VD$. Commutation with $V$ forces $D$ diagonal and
+commutation with $U$ makes it scalar. In particular the finite-rank
+hypothesis fails on this infinite-dimensional fibre.
+
+Finally work on $\ell^2(\Z,H)$. For $S=T,T^*,T^{-1},(T^{-1})^*$
+in that order, the nonzero block of $S^n$ in input column $j$ is
+\[
+ W_{j+n}W_j^{-1},\qquad W_{j-n}^{-1}W_j,\qquad
+ W_{j-n}W_j^{-1},\qquad W_{j+n}^{-1}W_j .
+\]
+The order here uses self-adjointness of the individual $W_j$.
+For the first three operators put $b_n=1$ and for the fourth put
+$b_n=e^{d_n/n}$. In a fixed column the $n$th root of the block norm
+is at most $b_n+o(1)$, since $\norm{W_m}\le1$,
+$\norm{W_m^{-1}}=e^{d_m}$ and $\abs{d_{j+n}-d_n}\le\abs j$.
+On a fixed nonzero vector of that column the $n$th root of the output
+norm is at least $b_n-o(1)$. Indeed, the middle two blocks are eventually
+constant and invertible. In the first block use the $(I-Q_k)$ component
+of $W_j^{-1}x(j)$, and in the last the $Q_k$ component of $W_jx(j)$
+amplified by $e^{d_{j+n}}$, where $j+n$ is in block $k$. The loss $c/k$
+has $n$th root tending to one. A single nonzero column of $x$ gives
+the lower bound for $\norm{S^nx}^{1/n}$ because different columns have
+different output sites. The Gram operator is block diagonal, so the
+upper bound holds for $\ip{y}{\abs{S^n}^{1/n}y}$ first on finitely
+supported unit vectors and then on all unit vectors by the uniform
+norm bound $e$. Thus the limsup in \eqref{eq:JY} is at most zero
+for all four operators.
+\end{remark}
+
+\section{One zero-free generator}\label{sec:single}
+
+For a Banach space $E$ of holomorphic functions on $\D$ in which
+$Zf(z)=zf(z)$ is bounded, write
+\[
+ [f]=\overline{\spn}\{Z^nf:n\ge0\}=\overline{\C[z]f}.
+\]
+Cyclicity means $[f]=E$. The constant polynomial is included. If
+evaluations are continuous, $[f]$ has no common zero exactly when $f$
+has no zero in $\D$. The question after Problem~3 of Esterle and
+Volberg \cite[p.~218]{EV2002} asks for such a \emph{single} generator
+of a nonzero proper subspace. The absence of a common zero for an
+arbitrary subspace does not supply this generator.
+
+In any of the spaces below let
+\[
+ \begin{split}
+ \mathcal H_1&=\{x\in E:x(0)=1\},\\
+ \mathcal F&=\{f\in\mathcal H_1:f(z)\ne0\text{ for all }z\in\D\},\\
+ D(f)&=\{x\in E:\abs{x(z)}\le C\abs{f(z)}\text{ on }\D
+                   \text{ for some }C\ge0\}.
+ \end{split}
+\]
+For $f\in\mathcal F$, $D(f)=E\cap fH^\infty(\D)$ is a linear space.
+The bounded analytic factor need only take this particular $f$ into $E$.
+We have $[f]\subset\overline{D(f)}$ when $Z$ is bounded.
+
+\subsection{A nearest point}
+\begin{theorem}\label{thm:single}
+Let $\sigma\in S^+$ and $E=H^2_\sigma(\D)$. For every
+$g\in\mathcal H_1\setminus\mathcal F$ there exists a nearest point
+$f\in\mathcal F$. Every such $f$ satisfies
+\begin{equation}\label{eq:near}
+ 0<\norm{f-g}\le\norm{x-g}
+ \qquad(x\in\mathcal H_1\cap\overline{D(f)}).
+\end{equation}
+In particular $g\notin\overline{D(f)}$. Taking $g=1-2z$ gives a
+normalized zero-free noncyclic function. Its space $[f]$ is nonzero,
+proper, closed and $Z$-invariant, admits division by $z-a$ at every
+zero $a\in\D$ of any of its members, and has index one. It is also hyperinvariant.
+\end{theorem}
+
+\begin{proof}
+The adjacent ratio bounds make $Z$ and the backward shift
+$Bx=(x-x(0))/z$ bounded. Since
+$\norm{B^n}=\sup_{p\ge0}\sigma(p)/\sigma(p+n)$, its spectral radius
+is one. The same ratio bound with $p=0$ gives
+$\limsup_n\sigma(n)^{-1/n}\le1$. For $0<r<1$ the estimate
+\begin{equation}\label{eq:uniform}
+ \sup_{\abs z\le r}\left|\sum_{n\ge m}\widehat{x}(n)z^n\right|
+ \le \norm{x}\left(\sum_{n\ge m}r^{2n}\sigma(n)^{-2}\right)^{1/2}
+\end{equation}
+therefore has a finite right side tending to zero as $m\to\infty$.
+All coefficient functionals and all interior point evaluations are continuous.
+
+The set $\mathcal F$ contains $1$. A minimizing sequence in it is bounded,
+hence has a weakly convergent subsequence. Its coefficients converge
+separately, so \eqref{eq:uniform} gives uniform convergence on each
+compact subdisc. The weak limit has value one at zero and is zero-free
+by Hurwitz's theorem. Weak lower semicontinuity of the norm proves
+attainment. The distance is positive since $g$ has a zero.
+
+Fix any nearest point $f$ and put $h=f-g$. If $p\in D(f)$ and
+$p(0)=0$, then $f+tp\in\mathcal F$ for all sufficiently small complex
+$t$, since $\abs{p/f}$ is bounded. Expanding $\norm{h+tp}^2$ at
+its minimum gives $\ip{h}{p}=0$. For every $x\in D(f)$ use
+$p=x-x(0)f$. The continuous complex-linear functional
+\begin{equation}\label{eq:annihilator}
+ \Lambda(x)=\ip{h}{x}-x(0)\ip{h}{f}
+\end{equation}
+annihilates $\overline{D(f)}$, and $\Lambda(h)=\norm{h}^2>0$ because
+$h(0)=0$. If $x(0)=1$ in this closure then $x-f$ is orthogonal to $h$.
+Pythagoras gives \eqref{eq:near}. Thus $[f]$ is proper.
+Polynomials are dense by truncation, so $1\notin[f]$. Otherwise
+$Z$-invariance would give $[f]=E$. In coefficient language there is
+one $\delta>0$ such that for every polynomial $p=\sum_jp_jz^j$,
+\begin{equation}\label{eq:polygap}
+ \sum_{n\ge0}\left|\mathbf1_{\{0\}}(n)-\sum_{j=0}^np_j\widehat f(n-j)\right|^2
+       \sigma(n)^2\ge\delta .
+\end{equation}
+These are convergent series because $p(Z)f\in E$.
+
+For division, $BZ=I$ and $(I-aB)^{-1}B$ is a bounded left inverse
+of $Z-aI$ whenever $\abs a<1$. In particular $(Z-aI)[f]$ is closed.
+Adding the line $\C f$ gives a closed subspace of $[f]$ containing
+all polynomial multiples of $f$, by polynomial division at $a$.
+Consequently
+\[
+ [f]=(Z-aI)[f]\oplus\C f .
+\]
+Evaluation at $a$ gives directness since $f(a)\ne0$. The first summand
+is precisely the kernel of evaluation on $[f]$. Taking $a=0$ proves
+the index assertion and gives a second proof of Corollary~\ref{cor:EV}.
+The proof of hyperinvariance is given at the end of this section.
+\end{proof}
+
+The distinction between \eqref{eq:annihilator} and the bilinear pairing
+in Theorem~\ref{thm:pair} is important. Here
+$\ip{h}{x}=\sum_{n\ge0}\conj{\widehat h(n)}\widehat x(n)\sigma(n)^2$.
+In particular the same functional annihilates all $z^nf$, including $n=0$.
+The construction makes no monotonicity assumption on $\sigma$.
+
+For comparison, \cite[\S5]{EV2001} treats special weights. It would be
+too restrictive to require a bounded generator. For example,
+$\sigma(n)=\exp(-\sqrt n)$ belongs to $S^+$ since the two suprema of
+ratios are $e^{\sqrt n}$ and $1$, respectively. In the notation of
+El-Fallah, Kellay and Seip \cite[Theorem~1]{EKS}, take
+$\omega=1/\sigma$. Then $\log\omega(n)=o(n)$ and
+$\sum_{n\ge1}(\log\omega(n))^2/n^2=\infty$. Their theorem gives
+cyclicity of every bounded zero-free function for this weight.
+
+\subsection{A Banach space version}
+Reflexivity can be dispensed with if we allow a variational error.
+The next assertion about $D(f)$ does not even require $Z$.
+
+\begin{theorem}\label{thm:banach}
+Let $E$ be a complex Banach space of holomorphic functions on $\D$ with
+continuous point evaluations. Suppose $u\in\mathcal F$.
+For every $g\in\mathcal H_1\setminus\mathcal F$ there is $f\in\mathcal F$
+with $\norm{f-g}\le\norm{u-g}$ and
+\begin{equation}\label{eq:variation}
+  0<\norm{f-g}\le 3\norm{x-g}
+       \qquad(x\in\mathcal H_1\cap\overline{D(f)}).
+\end{equation}
+The norm closure of
+$\mathcal N=\{f\in\mathcal F:\overline{D(f)}\ne E\}$
+is exactly the boundary of $\mathcal F$ relative to $\mathcal H_1$.
+If $Z$ is bounded, there is a normalized zero-free noncyclic $f$,
+and one can arrange $(1-2z)u\notin\overline{D(f)}$.
+\end{theorem}
+
+\begin{proof}
+On each compact subdisc the evaluations are pointwise bounded on $E$,
+hence uniformly bounded in operator norm. Norm convergence implies
+compact convergence and $\mathcal F$ is closed by Hurwitz's theorem.
+
+We include the distance case of Ekeland's principle \cite[Theorem~1.1]{Ek}.
+Write $d(x)=\norm{x-g}$. Starting at $u_0=u$, put
+\[
+ K(x)=\{y\in\mathcal F:d(y)+\tfrac12\norm{y-x}\le d(x)\}.
+\]
+Choose $u_{n+1}\in K(u_n)$ with
+$2d(u_{n+1})\le d(u_n)+\inf_{K(u_n)}d$. Such a point exists by
+approximation of the infimum, taking $u_n$ itself in the equality case.
+The triangle inequality makes these closed sets nested. The decreasing
+sequence $d(u_n)$ converges, and
+$\norm{u_m-u_n}\le2(d(u_n)-d(u_m))$ for $m\ge n$.
+Thus $u_n\to f\in\bigcap_nK(u_n)$. Any $y\in K(f)$ belongs to every
+$K(u_n)$, so $2d(f)\le d(f)+d(y)$ by the choice of steps. In particular
+$d(f)\le d(u)$ and
+\[
+ d(f)\le d(y)+\tfrac12\norm{y-f}\qquad(y\in\mathcal F).
+\]
+
+More generally let the coefficient $1/2$ in the last inequality be
+$c\in[0,1)$. For $p\in D(f)$ with $p(0)=0$, choose $0<t\le1$ so small that
+$f+tp\in\mathcal F$. Convexity gives
+\[
+ d(f)\le d(f+tp)+ct\norm p
+       \le (1-t)d(f)+t d(f+p)+ct\norm p .
+\]
+Cancel $t$ and use $\norm p\le d(f)+d(f+p)$ to get
+$(1-c)d(f)\le(1+c)d(f+p)$. Apply this with $p=y-y(0)f$ for $y\in D(f)$
+and pass to $y\to x$ with $x(0)=1$. This gives \eqref{eq:variation}
+at $c=1/2$ and also proves \eqref{eq:near} at $c=0$.
+
+Suppose $u$ is a relative boundary point. It belongs to $\mathcal F$ by
+closedness. Choose $g\in\mathcal H_1\setminus\mathcal F$ arbitrarily
+close to $u$. Then $f\in\mathcal N$ and
+$\norm{f-u}\le2\norm{g-u}$. Conversely, for $f\in\mathcal N$ choose
+$x\notin D(f)$ and put $p=x-x(0)f$. Since $p/f$ is unbounded,
+there are $a\in\D$ with $\abs{f(a)/p(a)}$ arbitrarily small.
+The functions $f-(f(a)/p(a))p$ are normalized and vanish at $a$.
+Hence $\mathcal N$ lies in the relative boundary, which is closed.
+Finally, if $Z$ is bounded choose $g=u-2Zu$, which vanishes at $1/2$.
+\end{proof}
+
+There is an earlier route to the qualitative assertion about polynomial
+orbits. We give the deduction to distinguish it from the prescribed-target
+estimate. For separable $E$ regard $E$ as a real Banach space and take the
+real operator algebra of all \emph{complex} polynomials in $Z$.
+The closed set consisting of zero and all zero-free functions is nontrivial
+by $u$ and $(1-2z)u$. It is closed by compact convergence and Hurwitz's
+theorem. Each operator exponential $\exp p(Z)$ acts by multiplication by
+$\exp p(z)$, as follows by point evaluation. In the proof of
+\cite[Theorem~1, pp.~101--102]{AGK}, Atzmon, Godefroy and Kalton
+obtain a nonzero point \emph{in the closed set} whose algebra orbit
+is annihilated by a nonzero real functional. The orbit here is complex
+linear, hence its closure is a proper complex subspace. Normalize the
+point at zero. For nonseparable $E$ every polynomial orbit has separable
+closure. See also \cite[Remark~1(1)]{AGK} and \cite[Theorem~2]{AG}.
+This argument explains why the basic existence assertion also follows
+from the older method. The variation above controls all of $E\cap fH^\infty$
+relative to a chosen $g$.
+
+\begin{corollary}\label{cor:division}
+Let $E\ne\{0\}$ be a complex Banach space of holomorphic functions
+on $\D$. Suppose $Z$ and $Bx=(x-x(0))/z$ are bounded on $E$ and
+$\sigma(B)\subset\overline{\D}$. Then some $f\in\mathcal F$ generates
+a proper closed invariant subspace with division at every interior point.
+It has index one. In particular the question in the introduction of
+Esterle \cite[\S1, Definition~3.1]{Esterle2021} has an affirmative answer for the nonzero
+spaces of his Definition~3.1.
+\end{corollary}
+
+\begin{proof}
+First $BZ=I$ by the pointwise formulas away from zero and continuity
+at zero. For $\abs a<1$ put $R_a=(I-aB)^{-1}$. The operator $I-ZB$
+takes $x$ to the constant function $x(0)$. Moreover
+\[
+ ((I-ZB)R_ax)(z)=(R_ax)(0)=x(a)\qquad(z\in\D),
+\]
+by evaluating $x=(I-aB)R_ax$ at $a$. As $E$ is nonzero, some $x$ is nonzero at some $a$. Thus $1\in E$ and the displayed formula gives continuity of
+all evaluations, with bound $\norm{(I-ZB)R_a}/\norm1$.
+Apply Theorem~\ref{thm:banach} with $u=1$ and use the left inverse $R_aB$
+as at the end of the proof of Theorem~\ref{thm:single}. No spectral
+upper bound for $Z$ is used.
+\end{proof}
+
+For comparison, \cite[Proposition~3.2, Corollary~3.5 and
+Proposition~4.1]{Esterle2021} derives continuity of evaluations in
+the two-shift setting, relates division to index one and gives a
+sufficient condition using bounded evaluation norms along a sequence
+approaching the boundary. In $H^2_\sigma$ those norms are
+$(\sum_{n\ge0}\abs a^{2n}\sigma(n)^{-2})^{1/2}$ at $a$, by the
+orthonormal monomial basis. Monotone convergence shows that this last
+condition holds exactly on the summable side of the next theorem.
+
+\subsection{An exact threshold for density}
+\begin{theorem}\label{thm:density}
+For $\sigma\in S^+$, the set $\mathcal N$ of Theorem~\ref{thm:banach}
+is norm dense in $\mathcal F$ in $H^2_\sigma$ if and only if
+\begin{equation}\label{eq:threshold}
+ \sum_{n\ge0}\sigma(n)^{-2}=\infty .
+\end{equation}
+In this case normalized zero-free noncyclic functions are dense in
+$\mathcal F$. When the sum is finite, $f\in\mathcal F$ belongs to
+$\mathcal N$ exactly when $\inf_{\D}\abs f=0$.
+\end{theorem}
+
+\begin{proof}
+Suppose \eqref{eq:threshold} holds. Given $A>0$ take $m\ge1$ and then
+$0<r<1$ sufficiently close to one that
+$K=\sum_{n=1}^m r^{2n}\sigma(n)^{-2}>A^2$.
+For any $u\in\mathcal F$ there is $w$ with $\abs w=r$ and $\abs{u(w)}\le1$
+by the maximum modulus principle applied to $1/u$. The polynomial
+\[
+ v(z)=\sum_{n=1}^m \frac{\conj w^{\,n}z^n}{\sigma(n)^2}
+\]
+satisfies $v(0)=0$ and $v(w)=\norm v^2=K$.
+Thus $g=u-u(w)v/K$ has value one at zero, vanishes at $w$ and
+satisfies $\norm{u-g}<1/A$. All of $\mathcal F$ lies on its relative
+boundary, so Theorem~\ref{thm:banach} gives density.
+
+If the sum is finite, \eqref{eq:uniform} with $m=0$ gives
+$\norm{x}_\infty\le C\norm x$ on the full disc. A function $f$
+bounded away from zero then has $D(f)=E$. Conversely if $D(f)$
+is dense, choose $x\in D(f)$ with $\norm{x-1}_\infty<1/2$.
+The bound $\abs x\le C_x\abs f$ forces $f$ to be bounded away from
+zero. A norm neighborhood of $1$ in $\mathcal F$ consists of such
+functions, proving failure of density.
+\end{proof}
+
+The equivalence concerns $\overline{D(f)}$, and the polynomial-orbit
+density assertion above is one-way. For the particular polynomial
+$1-z$ there is a complementary test. It is noncyclic precisely when
+$\sum_n\sigma(n)^{-2}<\infty$. Indeed a continuous linear functional
+annihilating $z^n(1-z)$ for all $n\ge0$ must take a constant value on
+the monomials. By density this value must be nonzero for a nonzero
+functional. On the orthonormal basis $z^n/\sigma(n)$ its values are
+then square summable exactly in the stated case. Conversely this
+summability makes evaluation at $1$ a continuous annihilator.
+
+\subsection{Two tests in a fixed subspace}
+For a nonzero closed subspace $M$ with division in $H^2_\sigma$, let
+$c_M(r)$ be the infimum of the norms of its members with value one
+at zero and no zeros on $\abs z\le r$, $0<r<1$. These classes are
+nonempty. In any nonzero member one can divide out the finitely many
+zeros on that disc, with multiplicities, and then normalize.
+For each real $C$, the inequalities $c_M(r)\le C$ for all such $r$
+are equivalent to the existence of $f\in M\cap\mathcal F$ with
+$\norm f\le C$. Indeed take $r_j\uparrow1$ and norms at most $C+1/j$.
+The compactness argument for Theorem~\ref{thm:single} applies in $M$,
+using eventual absence of zeros on each compact subdisc. The converse
+uses the same $f$ at every radius. The same argument works with
+varying subspaces if one fixed nonzero continuous functional annihilates
+all the nonnegative shifts of the chosen vectors. Its equations pass to
+the weak limit, which is then noncyclic.
+
+If $M$ is also $Z$-invariant, its least-norm member $f$ with $f(0)=1$
+is orthogonal to the constant-term kernel in $M$, in particular to $ZM$.
+At a zero $a\in\D$ write $f=(1-z/a)h$ by division, with $h\in M$
+and $h(0)=1$. Orthogonality gives
+\[
+ \norm{Zh}^2+\abs a^2\norm f^2=\abs a^2\norm h^2 .
+\]
+This excludes a zero if $Z$ is expansive. For instance, when
+$\sup_{j\le n}\sigma(j)/\sigma(n)$ is bounded uniformly in $n$, the
+equivalent weight $\max_{j\le n}\sigma(j)$ makes $Z$ expansive.
+Theorem~\ref{thm:single} uses a different minimization and constructs
+its own $M=[f]$. It makes no assertion of single generation for an
+arbitrarily prescribed $M$.
+
+\subsection{The commutant of multiplication by the coordinate}
+\begin{theorem}\label{thm:mult}
+Under the assumptions of Corollary~\ref{cor:division} one may choose
+$f\in\mathcal F$ so that
+\[
+  \{0\}\ne [f]\subseteq M=\overline{E\cap fH^\infty(\D)}\subsetneq E .
+\]
+The space $M$ is hyperinvariant for $Z$ and admits division at every
+interior zero. Both $[f]$ and $M$ have index one.
+\end{theorem}
+
+\begin{proof}
+Take $f$ from Theorem~\ref{thm:banach} with $u=1$ and $g=1-2z$.
+For $a\in\D$ the range of $Z-aI$ is the kernel of evaluation $\delta_a$.
+Indeed if $x(a)=0$ and $v=R_ax$ in the notation of
+Corollary~\ref{cor:division}, then $v(0)=0$ and
+$x=v-aBv=(Z-aI)Bv$. The reverse inclusion is immediate.
+Thus $CZ=ZC$ implies, by applying $C$ to $x-x(a)1$,
+\[
+ (Cx)(a)=(C1)(a)x(a),\qquad
+ \abs{(C1)(a)}\norm{\delta_a}=\norm{\delta_a C}\le\norm{\delta_a}\norm C .
+\]
+Since $\delta_a(1)=1$, the function $C1$ is bounded by $\norm C$ on
+the disc. Thus $C$ preserves $D(f)$ and its closure $M$.
+
+For $x\in D(f)$ let $c=x(a)/f(a)$ and write $x-cf=(Z-aI)y$.
+Then $y/f$ is bounded near $a$ by continuity and outside a smaller
+neighborhood by the bound on $(x-cf)/f$ divided by the distance to $a$.
+Thus $y\in D(f)$. It follows that $D(f)\subset(Z-aI)M+\C f$.
+The right side is closed since $Z-aI$ has a bounded left inverse.
+It lies in $M$, so $M=(Z-aI)M\oplus\C f$ by evaluation at $a$.
+This gives division and index one, and the corresponding assertions
+about $[f]$ follow by applying the direct sum argument in the proof of
+Theorem~\ref{thm:single} to this same $f$. We have used
+only the indicated inclusion between the two spaces.
+\end{proof}
+
+In the weighted Hardy space even $[f]$ itself is hyperinvariant.
+In fact the commutant of $Z$ is the strong operator closure of the
+polynomials in $Z$. To see this, write $C1=\sum_{k\ge0}c_kz^k$ for
+$CZ=ZC$. Rotation $D_t x(z)=x(e^{it}z)$ is unitary and strongly
+continuous in $t$ by polynomial density. On the monomial $z^j$,
+\[
+ D_t C D_{-t}z^j=\sum_{k\ge0}e^{ikt}c_kz^{j+k}.
+\]
+Thus the Fourier coefficients of $D_t C D_{-t}$, integrated on each
+vector, are $c_k Z^k$ for $k\ge0$ and zero for $k<0$. Indeed they
+are bounded operators and monomials span a dense subspace. Taking
+Fej\'er means at zero gives strong convergence of polynomials to $C$,
+by the approximate identity property on each continuous vector orbit.
+Conversely commutation is preserved under strong limits. Every closed
+$Z$-invariant subspace is therefore hyperinvariant.
+
 \section{Formal verification}\label{sec:lean}
 
 The following declarations are proved in Lean~4.37.1 with Mathlib v4.37.1.
-All names in the table belong to the namespace \texttt{TI}. Their axiom
+All names in the tables belong to the namespace \texttt{TI}. Their axiom
 dependencies are contained in \texttt{propext}, \texttt{Classical.choice}
 and \texttt{Quot.sound}.
 
@@ -882,6 +1708,21 @@ and Remark~\ref{rem:infinite}. The finite-rank criterion works over both
 fields and gives the real finite-dimensional conclusion with $F=I$ once
 singular weights have been handled. The use of the example from
 \cite[Theorem~5.2]{MT} is separate.
+
+In Section~\ref{sec:EV} the extension satisfies all four conditions
+by \texttt{Hardy.ev62}. The external input \texttt{Hardy.EVIntersection}
+asserts that $M$ meets the one-sided coefficient space nontrivially.
+The theorem \texttt{Hardy.corollary\_of\_EV58} uses the hypothesis
+\texttt{Hardy.EV58} corresponding to the representation in
+\cite[Theorem~5.8]{EV2002}. Division in the intersection, the absence
+of common zeros and the quotient dimension are proved directly.
+
+In Remark~\ref{rem:limits} the product formula yields a nonempty open set
+of zeros. The hypothesis \texttt{CartwrightLevinsonDensity} supplies
+the full-support theorem for continuous densities. For
+Remark~\ref{rem:countable} the two families of norms define the same
+Fr\'echet topology. The nonexistence assertion for the real parameter
+family is the hypothesis \texttt{Family.EV61} from \cite[Theorem~6.1]{EV2002}.
 
 \begin{center}
 \small
@@ -926,57 +1767,138 @@ Remark~\ref{rem:infinite}, finite-rank criterion & \texttt{finite\_rank\_hyperin
 \end{tabular}
 \end{center}
 
-For Corollary~\ref{cor:EV} the extension satisfies all four conditions
-by \texttt{Hardy.ev62}. The external input \texttt{Hardy.EVIntersection}
-asserts that $M$ meets the one-sided coefficient space nontrivially.
-The proof derives this input from the representation in
-\cite[Theorem~5.8]{EV2002}. Division in the intersection, the absence
-of common zeros and the quotient dimension are proved directly.
+\subsection*{The new results}
+In the next table the same namespace convention applies. The proof
+of Theorem~\ref{thm:root} uses \eqref{eq:compressed} on single-site
+vectors in the actual $\ell^p$ space. The hypotheses require the
+coordinate identity on all vectors. Sampling is expressed by
+$k_j\to\infty$. Any initial zero times in the root formulation are
+harmless since $W_0=I$. The logarithmic argument uses the positive
+functional calculus of the Gram operator. The displayed polar
+decomposition is an alternative calculation. For the positive weights
+the spectral bound is imposed on each weight, and for
+Corollary~\ref{cor:HP} only the negative tail limit is needed.
 
-In Remark~\ref{rem:limits} the product formula yields a nonempty open set
-of zeros. The hypothesis \texttt{CartwrightLevinsonDensity} supplies
-the full-support theorem for continuous densities. For
-Remark~\ref{rem:countable} the two families of norms define the same
-Fr\'echet topology. The nonexistence assertion for the real parameter
-family is the hypothesis \texttt{Family.EV61} from \cite[Theorem~6.1]{EV2002}.
+For Theorem~\ref{thm:single}, the coefficient model uses the nonnegative
+part of $\ell^2(\Z)$, with $x_n=\sigma(n)\widehat f(n)$. The adjacent
+bounds give finite suprema for all the ratios in $S^+$ by iteration.
+The formal proof uses a weak ultrafilter limit, convergence at moving
+points and the minimum modulus principle for the zero-free limit step.
+The series at each interior point and both weighted square sums in the
+coefficient formulation are proved convergent. For Banach spaces the
+analyticity and shift identities are on the open disc. In
+Corollary~\ref{cor:division} the evaluations start as algebraic linear
+maps separating points, and their continuity is deduced. The quotients in
+Theorem~\ref{thm:mult} are identified with $\C$ at every $a\in\D$.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabular}{@{}ll@{}}
+\hline
+Statement & Lean declaration\\
+\hline
+Theorem~\ref{thm:root}, simultaneous invariance & \texttt{root\_subsequence\_chain}\\
+Theorem~\ref{thm:root}, nonscalar case & \texttt{root\_subsequence\_hyperinvariant}\\
+Corollary~\ref{cor:log} & \texttt{log\_subsequence\_hyperinvariant}\\
+Corollary~\ref{cor:means} & \texttt{commuting\_positive\_hyperinvariant}\\
+Corollary~\ref{cor:HP}, the original matrix & \texttt{hamid\_pearcy\_operator}\\
+Corollary~\ref{cor:HP}, two endpoints & \texttt{hamid\_pearcy\_problem\_4\_4}\\
+Corollary~\ref{cor:HP}, the full interval & \texttt{hamid\_pearcy\_chain}\\
+Corollary~\ref{cor:HP}, unitary equivalence & \texttt{hamid\_pearcy\_unitary\_chain}\\
+Equal limits, rational diagonal & \texttt{HPExample.constant\_example}\\
+Multiplicity two, failure of the converse & \texttt{onto\_not\_hyperinvariant}\\
+Theorem~\ref{thm:single}, minimum and distance & \texttt{Hardy.closest\_zeroFree}, \texttt{Hardy.closest\_bound}\\
+Theorem~\ref{thm:single}, functional \eqref{eq:annihilator} & \texttt{Hardy.closest\_functional}\\
+Theorem~\ref{thm:single}, coefficient gap \eqref{eq:polygap} & \texttt{zero\_free\_noncyclic}\\
+Theorem~\ref{thm:single}, single generator & \texttt{Hardy.single\_generator}\\
+Corollary~\ref{cor:EV}, unconditional & \texttt{Hardy.corollary}\\
+Theorem~\ref{thm:banach}, estimate \eqref{eq:variation} & \texttt{analytic\_separation}\\
+Theorem~\ref{thm:banach}, relative boundary & \texttt{analytic\_boundary\_iff}\\
+Theorem~\ref{thm:banach}, prescribed target $(1-2z)u$ & \texttt{analytic\_noncyclic}\\
+Corollary~\ref{cor:division}, evaluations & \texttt{backward\_evaluations}\\
+Corollary~\ref{cor:division}, division in $[f]$ & \texttt{esterle\_division}\\
+Theorem~\ref{thm:density}, density criterion & \texttt{Hardy.dominated\_density\_iff}\\
+Theorem~\ref{thm:density}, polynomial consequence & \texttt{Hardy.dense\_noncyclic}\\
+Uniform bounds on compact discs & \texttt{Hardy.discCost\_le\_iff}\\
+Theorem~\ref{thm:mult}, the full commutant & \texttt{esterle\_hyperinvariant}\\
+Theorem~\ref{thm:mult}, both quotients & \texttt{esterle\_two\_spaces}\\
+Hardy commutant & \texttt{Hardy.commutes\_iff\_mem\_polynomial\_closure}\\
+Hyperinvariance of $[f]$ in $H^2_\sigma$ & \texttt{Hardy.hyperinvariant\_generator}\\
+\hline
+\end{tabular}
+\end{center}
+
+The comparison file contains the nine earlier statements and ten
+additional ones. Its specification is separate from the proofs.
+The literature comparisons, including the deduction from \cite{AGK},
+and the example of Remark~\ref{rem:moving} are arguments in this paper.
+They are not assumptions of the Lean theorems.
+
+\subsection*{Provenance and licence}
+This work is primarily AI-generated. Version~3 was prepared using
+OpenAI Codex (GPT-6), including parallel agents for proof development,
+source checks and review. The earlier version reported OpenAI Codex
+and Anthropic Claude Code. Lean checks the formal statements. No
+independent human verification of this revision is claimed.
+The original text and proofs are licensed by Jianuo Xu under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
 
 \begin{thebibliography}{99}
 \raggedright
-\setlength{\itemsep}{2pt}
+\setlength{\itemsep}{0.4pt}
 
 \bibitem{Apostol} C.~Apostol, \emph{Hyperinvariant subspaces for bilateral weighted shifts}, Integral Equations
-Operator Theory \textbf{7} (1984), 1--9.
+Operator Theory \textbf{7} (1984), \href{https://doi.org/10.1007/BF01204909}{1--9}.
 
 \bibitem{Atzmon1984} A.~Atzmon, \emph{On the existence of hyperinvariant subspaces}, J. Operator Theory \textbf{11}
-(1984), 3--40.
+(1984), \href{https://jot.theta.ro/jot/archive/1984-011-001/1984-011-001-001.pdf}{3--40}.
 
 \bibitem{AtzmonFrechet} A.~Atzmon, \emph{An operator on a Fr\'echet space with no common invariant subspace with its
-inverse}, J. Funct. Anal. \textbf{55} (1984), 68--77.
+inverse}, J. Funct. Anal. \textbf{55} (1984), \href{https://doi.org/10.1016/0022-1236(84)90019-3}{68--77}.
 
 \bibitem{Atzmon2000} A.~Atzmon, \emph{The existence of translation invariant subspaces of symmetric self-adjoint
-sequence spaces on $\Z$}, J. Funct. Anal. \textbf{178} (2000), 372--380.
+sequence spaces on $\Z$}, J. Funct. Anal. \textbf{178} (2000), \href{https://doi.org/10.1006/jfan.2000.3660}{372--380}.
 
 \bibitem{Atzmon2001} A.~Atzmon, \emph{Reducible representations of abelian groups}, Ann. Inst. Fourier (Grenoble)
 \textbf{51} (2001), \href{https://doi.org/10.5802/aif.1859}{1407--1418}.
 
 \bibitem{Atzmon2005} A.~Atzmon, \emph{Hilbert spaces of entire functions and translation invariant subspaces},
-Oberwolfach Reports, Report No.~36/2005, 2050--2051.
+Oberwolfach Reports, Report No.~36/2005, \href{https://ems.press/content/serial-article-files/46010}{2050--2051}.
 
 \bibitem{AG} A.~Atzmon and G.~Godefroy, \emph{An application of the smooth variational principle to the existence of
 nontrivial invariant subspaces}, C. R. Acad. Sci. Paris S\'er. I Math. \textbf{332} (2001), \href{https://doi.org/10.1016/S0764-4442(00)01803-6}{151--156}.
+
+\bibitem{AGK} A.~Atzmon, G.~Godefroy and N.~J.~Kalton,
+\emph{Invariant subspaces and the exponential map}, Positivity
+\textbf{8} (2004), \href{https://doi.org/10.1023/B:POST.0000042837.92132.73}{101--107}.
+
+\bibitem{Beurling} A.~Beurling, \emph{On two problems concerning linear
+transformations in Hilbert space}, Acta Math. \textbf{81} (1949),
+\href{https://doi.org/10.1007/BF02395019}{239--255}.
 
 \bibitem{Borichev1989} A.~A.~Borichev, \emph{A Titchmarsh-type convolution theorem on the group $\Z$}, Ark. Mat.
 \textbf{27} (1989), \href{https://doi.org/10.1007/BF02386370}{179--187}.
 
 \bibitem{Borichev} A.~A.~Borichev, \emph{Completeness of systems of translates and uniqueness
 theorems for asymptotically holomorphic functions}, in \emph{Progress in Approximation Theory}
-(A.~A.~Gonchar and E.~B.~Saff, eds.), Springer, 1992, 285--293.
+(A.~A.~Gonchar and E.~B.~Saff, eds.), Springer, 1992, \href{https://doi.org/10.1007/978-1-4612-2966-7_12}{285--293}.
+
+\bibitem{BHV} A.~Borichev, H.~Hedenmalm and A.~Volberg,
+\emph{Large Bergman spaces: invertibility, cyclicity, and subspaces of
+arbitrary index}, J. Funct. Anal. \textbf{207} (2004),
+\href{https://doi.org/10.1016/S0022-1236(03)00193-9}{111--160}.
 
 \bibitem{CPS} B.~Chevreau, C.~M.~Pearcy and A.~L.~Shields, \emph{Finitely connected domains $G$, representations of
-$H^\infty(G)$, and invariant subspaces}, J. Operator Theory \textbf{6} (1981), 375--405.
+$H^\infty(G)$, and invariant subspaces}, J. Operator Theory \textbf{6} (1981), \href{https://www.theta.ro/jot/archive/1981-006-002/1981-006-002-008.pdf}{375--405}.
+
+\bibitem{Deddens} J.~A.~Deddens, \emph{Another description of nest algebras},
+in \emph{Hilbert Space Operators}, Lecture Notes in Math. \textbf{693},
+Springer, 1978, \href{https://doi.org/10.1007/BFb0064662}{77--86}.
 
 \bibitem{Domar1981} Y.~Domar, \emph{Translation invariant subspaces of weighted $\ell^p$ and $L^p$ spaces}, Math. Scand.
-\textbf{49} (1981), 133--144.
+\textbf{49} (1981), \href{https://doi.org/10.7146/math.scand.a-11926}{133--144}.
 
 \bibitem{Domar1983} Y.~Domar, \emph{A solution of the translation-invariant subspace problem
 for weighted $L^p$ on $\R$, $\R^+$ or $\Z$}, Lecture Notes in Math. \textbf{975} (1983),
@@ -985,27 +1907,54 @@ for weighted $L^p$ on $\R$, $\R^+$ or $\Z$}, Lecture Notes in Math. \textbf{975}
 \bibitem{Domar1997} Y.~Domar, \emph{Entire functions of order $\le1$, with bounds on both axes}, Ann. Acad. Sci. Fenn.
 Math. \textbf{22} (1997), \href{https://acadsci.fi/mathematica/Vol22/domar.pdf}{339--348}.
 
+\bibitem{Ek} I.~Ekeland, \emph{On the variational principle},
+J. Math. Anal. Appl. \textbf{47} (1974),
+\href{https://doi.org/10.1016/0022-247X(74)90025-0}{324--353}.
+
+\bibitem{EKS} O.~El-Fallah, K.~Kellay and K.~Seip,
+\emph{Cyclicity of singular inner functions from the corona theorem},
+J. Inst. Math. Jussieu \textbf{11} (2012),
+\href{https://doi.org/10.1017/S1474748012000035}{815--824}.
+
 \bibitem{Esterle1997} J.~Esterle, \emph{Singular inner functions and biinvariant subspaces for dissymetric weighted
 shifts}, J. Funct. Anal. \textbf{144} (1997), \href{https://doi.org/10.1006/jfan.1996.2996}{64--104}.
 
+\bibitem{Esterle2021} J.~Esterle, \emph{Do some nontrivial closed
+$z$-invariant subspaces have the division property?}, Algebra i Analiz
+\textbf{33} (2021), no.~4, 173--209. English version, St. Petersburg
+Math. J. \textbf{33} (2022), \href{https://doi.org/10.1090/spmj/1724}{711--738}.
+\href{https://arxiv.org/abs/2005.02695}{arXiv:2005.02695}.
+
+\bibitem{EV2001} J.~Esterle and A.~Volberg, \emph{Analytic left-invariant
+subspaces of weighted Hilbert spaces of sequences}, J. Operator Theory
+\textbf{45} (2001), \href{https://www.theta.ro/jot/archive/2001-045-002/2001-045-002-003.pdf}{265--301}.
+
 \bibitem{EV2002} J.~Esterle and A.~Volberg, \emph{Asymptotically holomorphic functions and translation invariant
-subspaces of weighted Hilbert spaces of sequences}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{35} (2002), \href{https://www.numdam.org/item/ASENS_2002_4_35_2_185_0/}{185--230}.
+subspaces of weighted Hilbert spaces of sequences}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{35} (2002), \href{https://doi.org/10.1016/S0012-9593(02)01088-1}{185--230}.
+\href{https://www.numdam.org/article/ASENS_2002_4_35_2_185_0.pdf}{Numdam text}.
 
 \bibitem{GH} R.~Gellar and D.~A.~Herrero, \emph{Hyperinvariant subspaces of bilateral weighted shifts}, Indiana Univ.
-Math. J. \textbf{23} (1974), 771--790.
+Math. J. \textbf{23} (1974), \href{https://doi.org/10.1512/iumj.1974.23.23065}{771--790}.
 
-\bibitem{HD} M.~Hazarika and C.~Das, \emph{Spectral radius algebras for bilateral weighted shifts},
-Indian J. Pure Appl. Math. (2026), \href{https://doi.org/10.1007/s13226-026-00931-9}{doi:10.1007/s13226-026-00931-9}.
-
-\bibitem{Lu} F.~L\"u, \emph{On Rosenthal--Shields' problem}, Acta Math. Sinica (N.S.) \textbf{8} (1992), \href{https://doi.org/10.1007/BF02629939}{189--203}.
+\bibitem{HS} U.~Haagerup and H.~Schultz, \emph{Invariant subspaces for
+operators in a general $\mathrm{II}_1$-factor}, Publ. Math. Inst. Hautes
+\'Etudes Sci. \textbf{109} (2009),
+\href{https://doi.org/10.1007/s10240-009-0018-7}{19--111}.
 
 \bibitem{HP} S.~M.~Hamid and C.~Pearcy, \emph{Hyperinvariant subspaces for some operator-weighted bilateral shifts},
-Acta Sci. Math. (Szeged) \textbf{72} (2006), 663--676.
+Acta Sci. Math. (Szeged) \textbf{72} (2006), \href{https://acta.hu/download.phtml?id=2912}{663--676}.
 
 \bibitem{HH} H.~Hamrouni and K.~H.~Hofmann, \emph{Locally compact groups approximable by subgroups isomorphic to $\Z$
 or $\R$}, \href{https://arxiv.org/abs/1604.05885}{arXiv:1604.05885}.
 
-\bibitem{HM} K.~H.~Hofmann and S.~A.~Morris, \emph{The Structure of Compact Groups}, 3rd ed., De Gruyter, 2013.
+\bibitem{HD} M.~Hazarika and C.~Das, \emph{Spectral radius algebras for bilateral weighted shifts},
+Indian J. Pure Appl. Math. (2026), \href{https://doi.org/10.1007/s13226-026-00931-9}{doi:10.1007/s13226-026-00931-9}.
+
+\bibitem{HM} K.~H.~Hofmann and S.~A.~Morris, \emph{The Structure of Compact Groups}, \href{https://doi.org/10.1515/9783110296792}{3rd ed.}, De Gruyter, 2013.
+
+\bibitem{JY} Y.~Ji and B.~Yang, \emph{Asymptotic numerical ranges and
+invariant subspaces of operators}, preprint,
+\href{https://arxiv.org/abs/2608.21553v2}{arXiv:2608.21553v2}, 8 September 2026.
 
 \bibitem{KP} L.~K\'erchy and C.~Pearcy, \emph{Hyperinvariant subspaces of block-triangular operators on Hilbert space},
 \href{https://arxiv.org/abs/2503.13005v1}{arXiv:2503.13005v1} (17 March 2025),
@@ -1017,14 +1966,26 @@ withdrawn in \href{https://arxiv.org/abs/2503.13005v2}{v2} (29 March 2025).
 \bibitem{LS} V.~I.~Lomonosov and V.~S.~Shulman, \emph{Halmos problems and related results in the theory of invariant
 subspaces}, Russian Math. Surveys \textbf{73} (2018), \href{https://doi.org/10.1070/RM9793}{31--90}.
 
+\bibitem{Lu} F.~L\"u, \emph{On Rosenthal--Shields' problem}, Acta Math. Sinica (N.S.) \textbf{8} (1992), \href{https://doi.org/10.1007/BF02629939}{189--203}.
+
 \bibitem{MT} V.~M\"uller and Y.~Tomilov, \emph{On the AI's solution to the hyperinvariant subspace problem},
 \href{https://arxiv.org/abs/2612.00340}{arXiv:2612.00340} (2026).
 
 \bibitem{OpenAI} OpenAI, \emph{Backward intertwiners and a transitive commutant}, preprint, 27 September 2026,
 \href{https://github.com/openai/math/blob/main/preprints/Backward-intertwiners-and-a-transitive-commutant-September-27-2026/paper.pdf}{preprint archive}.
 
+\bibitem{PS} S.~Petrovic and D.~Sievewright, \emph{Deddens algebras and
+weighted shifts of infinite multiplicity}, Acta Sci. Math. (Szeged)
+\textbf{82} (2016), \href{https://doi.org/10.14232/actasm-014-789-3}{577--595}.
+
 \bibitem{Shields} A.~L.~Shields, \emph{Weighted shift operators and analytic function theory}, in \emph{Topics in Operator
 Theory}, Math. Surveys \textbf{13}, Amer. Math. Soc., 1974, \href{https://doi.org/10.1090/surv/013/02}{49--128}.
+
+\bibitem{XuV2} J.~Xu, \emph{Every bilateral weighted shift has a nontrivial
+hyperinvariant subspace}, previous version,
+\href{https://hexagonmath.org/2612.07899v2}{Hexagon 2612.07899v2},
+25 December 2026.
+\href{https://github.com/x-jn/bilateral-weighted-shifts-lean/tree/58991889ca801cfbd3086b07294e67808af701be}{Accompanying Lean sources}.
 
 \end{thebibliography}
 

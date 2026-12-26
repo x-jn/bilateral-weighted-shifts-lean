@@ -1,45 +1,72 @@
 # Every bilateral weighted shift has a nontrivial hyperinvariant subspace
 
-**Jianuo Xu** · 25 December 2026
+**Jianuo Xu** · Version 3 · 26 December 2026
 
-[Paper (PDF)](paper/paper.pdf) · [Single-file pdfLaTeX source](paper/main.tex) · [Source ZIP](dist/bilateral-weighted-shifts-hexagon.zip)
+[Paper](paper/paper.pdf) · [TeX](paper/main.tex) · [Source ZIP](dist/bilateral-weighted-shifts-hexagon.zip) · [Hexagon record](https://hexagonmath.org/2612.07899) · [Proof guide](docs/verification.md) · [Literature](docs/literature.md)
 
-Every nonzero bilateral shift with scalar weights on a complex Hilbert space has a closed subspace, different from zero and the whole space, that is invariant under **every** bounded operator commuting with the shift. Individual weights may vanish. This answers Shields’s Question 23.
+Every nonzero bilateral shift with scalar weights on a complex Hilbert space has a closed subspace, different from zero and the whole space, invariant under **every** bounded operator commuting with the shift. Individual weights may vanish. This answers Shields’s Question 23. The proof constructs two normalized sequences whose bilinear cross-correlation vanishes at every integer lag.
 
-The proof constructs two normalized sequences whose bilinear cross-correlation vanishes at every integer lag. Theorem 1 gives the explicit constant $\sqrt{11}\exp(8(L+2))$. Applications include weighted sequence spaces, generalized shifts on Banach spaces, finite-dimensional operator weights for $1\le p\le\infty$, and left translations on locally compact groups.
+## Two further questions
 
-## Operator weights over both fields
+### Hamid–Pearcy Problem 4.4
 
-The revised manuscript extends the finite multiplicity result to real scalars. In the transitive case the proof gives an explicit similarity to a shift with scalar weights. On an arbitrary real or complex Banach fibre, a nonzero finite-rank operator with uniformly bounded conjugates by the cumulative weight products suffices, provided each weight is invertible. These three statements in [Remarks 13 and 17](paper/main.tex) are proved in [Lean](lean/FibreResults.lean).
+For the [original operator matrix](https://acta.hu/download.phtml?id=2912#page=13), the answer is affirmative. With the given positivity, common lower bound and commutation, it suffices that both spectral endpoints belong to the spectrum of the negative strong limit. The full interval gives a strictly increasing family of nontrivial closed hyperinvariant subspaces, even when both limits coincide. [The Lean proof](lean/HamidPearcy.lean) retains both central identity blocks.
 
-[Hexagon v1](https://hexagonmath.org/2612.07899v1) and the [v1.0.0 release](https://github.com/x-jn/bilateral-weighted-shifts-lean/releases/tag/v1.0.0) contain the earlier paper. All six earlier comparison statements are preserved. Check the exact commit and the theorem list in the registry record when citing a verification.
+The underlying criterion works on $\ell^p(\mathbb Z,H)$ for any complex Hilbert fibre and $1\le p\le\infty$. Write $(Tx)(n+1)=A_nx(n)$, $W_0=I$ and $W_{n+1}=A_nW_n$ for $n\ge0$. A nonscalar strong subsequential limit of $(W_n^*W_n)^{1/(2n)}$ suffices. Products may be singular. [Theorem 18](lean/RootChain.lean) constructs a common invariant family even for all operators satisfying a uniform comparison of powers along the same subsequence. The [logarithmic criterion](lean/HamidPearcy.lean) requires invertibility only of the sampled products.
+
+### A single zero-free generator
+
+For each of the weights $\sigma\in S^+$ of [Esterle and Volberg](https://www.numdam.org/article/ASENS_2002_4_35_2_185_0.pdf#page=34), one $f\in H^2_\sigma$ satisfies $f(0)=1$, has no zeros in the disc and obeys
+
+$$
+\inf_{p\in\mathbb C[z]}\|1-pf\|_\sigma>0.
+$$
+
+Take a nearest normalized zero-free function to $1-2z$. Small variations by bounded analytic factors give the separation. Its [closed polynomial orbit](lean/HardyCommutant.lean) is proper, hyperinvariant, admits division and has index one. This gives an [unconditional proof of Corollary 6](lean/HardyCorollary.lean) independent of the earlier argument from Esterle–Volberg’s Theorem 5.8.
+
+The [Banach space result](lean/AnalyticResult.lean) controls the distance to a prescribed target even for bounded analytic multiples that belong to the space. [Theorem 26](lean/HardyBoundary.lean) gives an exact density criterion for this stronger obstruction. Under Esterle’s shift hypotheses the [two closed spaces](lean/AnalyticIndex.lean) have one-dimensional quotients at every interior point. They need not be identified in the proof.
+
+The paper distinguishes these arguments from qualitative deductions available from the work of Ji and Yang and of Atzmon, Godefroy and Kalton. The [literature notes](docs/literature.md) explain both deductions. No general conclusion is drawn for arbitrary infinite-dimensional operator weights.
 
 ## Formal statements
 
-The coordinate and Hilbert-basis formulations are [`TI.shields_question_23`](lean/TranslationInvariant.lean) and [`TI.hilbert_weighted_shift_hyperinvariant`](lean/Extensions.lean). Section 8 and the [statement map](docs/coverage.tsv) distinguish direct proofs, equivalent models and conditional deductions. The [declaration table](docs/declarations.tsv) records the checked types and axioms of 349 declarations in namespace `TI`. The [verification report](docs/verification.md) explains the proof audit and the external mathematical inputs.
+The [v2 snapshot](https://github.com/x-jn/bilateral-weighted-shifts-lean/tree/58991889ca801cfbd3086b07294e67808af701be) and [paper](https://hexagonmath.org/2612.07899v2) contain the first nine comparisons. The third revision retains all 23 earlier TI libraries and 349 declaration records, including real and complex finite multiplicity, diagonal similarity under transitivity, the finite-rank criterion on Banach fibres and the weighted translation results.
 
-The Hardy-space application uses a consequence of Esterle–Volberg, Theorem 5.8. The weight extension, division property and index computation are proved in Lean. Remarks 14 and 15 use the Cartwright–Levinson theorem and Esterle–Volberg, Theorem 6.1, respectively.
+| Guide | Contents |
+| --- | --- |
+| [Statement map](docs/coverage.tsv) | Numbered results, hypotheses, precise scope and evidence |
+| [Lean declarations](docs/declarations.tsv) | Types and axiom lists for 498 TI declarations |
+| [Challenge](lean/Challenge.lean) and [Solution](lean/Solution.lean) | 19 independent specifications and their proofs, with [applications](checks/Acceptance.lean) |
+| [Comparison guide](docs/palomar.md) | [Comparator configuration](lean/comparator.json), [metadata](lean/formalization.yaml) and reproduction instructions |
+
+Only the isolated Challenge specifications contain proof holes. The proofs import no Challenge declarations. Section 10 and the [verification notes](docs/verification.md) describe the conditional arguments in Section 6 and Remarks 14–15 and identify the examples proved only on paper. A verification applies to the recorded commit and target list.
 
 ## Reproduce
 
-Use Git, Bash, Python 3.9 or newer and elan. The `BilateralWeightedShifts` package pins Lean 4.37.1 and Mathlib v4.37.1 at `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`. From this directory run
+Use Git, Bash, Python 3.11 or newer and elan. The package pins Lean 4.37.1 and Mathlib v4.37.1 at `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`. For a direct build and independent applications, start in the repository root.
+
+```sh
+(
+  set -e
+  cd lean
+  export LEAN_NUM_THREADS=1
+  lake --no-build build +Mathlib:olean || lake exe cache get
+  lake --no-build build +Mathlib:olean
+  lake build
+  lake env lean -DwarningAsError=true ../checks/Acceptance.lean
+)
+```
+
+The longer audit checks the 58 default proof modules, declaration types, dependencies, module replay and a closed export with 517 roots. The paper check needs pdfLaTeX, `kpsewhich`, `pdfinfo` and `pdftotext`. It compiles from the ZIP, whose only member is `main.tex`. The bibliography is embedded. Exact PDF bytes require the reference TeX environment.
 
 ```sh
 ./scripts/verify.sh
-```
-
-This retrieves the Mathlib cache and builds the 24 default proof modules. Separate Lean processes check the 349 declarations against the table and the nine `Solution` theorems against the corresponding `TI` types and axioms. The audit replays the modules and checks all 358 export roots. Use `LEAN_NUM_THREADS=2` to limit Lean parallelism.
-
-The [guide to local verification](docs/palomar.md) describes the [nine statements](lean/Challenge.lean), their [proofs](lean/Solution.lean) and the [metadata](lean/formalization.yaml). The full `./scripts/verify-palomar.sh` entry point also builds `Challenge` separately, checks the paper package and runs the sandboxed Comparator in a local Linux guest. It needs Python 3.11 or later and the additional tools listed in that guide. The nine specification holes are excluded from the proof audit.
-
-With pdfLaTeX, `kpsewhich` and Poppler’s `pdfinfo` and `pdftotext` on the search path, run
-
-```sh
 ./scripts/package-hexagon.sh --check
-./scripts/package-hexagon.sh
 ```
 
-The first command checks the committed ZIP and PDF byte for byte with the reference TeX installation. The second rebuilds both from `paper/main.tex`, compiling the extracted ZIP in an empty temporary directory. The archive contains only `main.tex`. The bibliography is embedded.
+See [local and hosted comparison](docs/palomar.md) for `./scripts/verify-palomar.sh`, which has additional prerequisites. The official full preflight is a separate [manually dispatched workflow](.github/workflows/palomar-preflight.yml).
+
+The paper and development are primarily AI-generated. The [disclosure](lean/formalization.yaml) identifies the tools and agent reviews. No human mathematical verification is claimed.
 
 ## License and attribution
 

@@ -1,5 +1,5 @@
 name = "BilateralWeightedShifts"
-defaultTargets = ["TranslationInvariant", "Extensions", "RealScalars", "Hardy", "Decay", "Growth", "HardyExtension", "HardyIndex", "HardyDivision", "Fourier", "Countable", "Commutant", "FamilyTopology", "Coordinates", "FibreRange", "FibreBound", "FibrePair", "FibreCondition", "FibreSimilarity", "FibreShift", "FibreResults", "Reflection", "WeightGrowth", "Solution"]
+defaultTargets = ["TranslationInvariant", "Extensions", "RealScalars", "Hardy", "Decay", "Growth", "HardyExtension", "HardyIndex", "HardyDivision", "Fourier", "Countable", "Commutant", "FamilyTopology", "Coordinates", "FibreRange", "FibreBound", "FibrePair", "FibreCondition", "FibreSimilarity", "FibreShift", "FibreResults", "Reflection", "WeightGrowth", "SpectralCut", "StrongCalculus", "ProductRoots", "PositiveMeans", "ShiftGrowth", "HamidPearcy", "HardyExtremal", "HardyCompact", "HardyCyclic", "HardyMinimum", "HardySeparation", "HardyResult", "Variational", "AnalyticClosed", "HardyGenerated", "HardyPolynomial", "HardyCorollary", "AnalyticOrbit", "AnalyticResult", "BackwardResolvent", "ClosedOrbit", "Esterle", "HardyDensity", "HardyBoundary", "ShiftModels", "HardyCertificate", "AnalyticBoundary", "RootChain", "AnalyticCommutant", "EsterleCommutant", "HardyCommutant", "AnalyticIndex", "ShiftEquivalence", "HPExample", "Solution"]
 
 [[require]]
 name = "mathlib"
@@ -74,6 +74,108 @@ name = "Reflection"
 
 [[lean_lib]]
 name = "WeightGrowth"
+
+[[lean_lib]]
+name = "SpectralCut"
+
+[[lean_lib]]
+name = "StrongCalculus"
+
+[[lean_lib]]
+name = "ProductRoots"
+
+[[lean_lib]]
+name = "PositiveMeans"
+
+[[lean_lib]]
+name = "ShiftGrowth"
+
+[[lean_lib]]
+name = "HamidPearcy"
+
+[[lean_lib]]
+name = "HardyExtremal"
+
+[[lean_lib]]
+name = "HardyCompact"
+
+[[lean_lib]]
+name = "HardyCyclic"
+
+[[lean_lib]]
+name = "HardyMinimum"
+
+[[lean_lib]]
+name = "HardySeparation"
+
+[[lean_lib]]
+name = "HardyResult"
+
+[[lean_lib]]
+name = "Variational"
+
+[[lean_lib]]
+name = "AnalyticClosed"
+
+[[lean_lib]]
+name = "HardyGenerated"
+
+[[lean_lib]]
+name = "HardyPolynomial"
+
+[[lean_lib]]
+name = "HardyCorollary"
+
+[[lean_lib]]
+name = "AnalyticOrbit"
+
+[[lean_lib]]
+name = "AnalyticResult"
+
+[[lean_lib]]
+name = "BackwardResolvent"
+
+[[lean_lib]]
+name = "ClosedOrbit"
+
+[[lean_lib]]
+name = "Esterle"
+
+[[lean_lib]]
+name = "HardyDensity"
+
+[[lean_lib]]
+name = "HardyBoundary"
+
+[[lean_lib]]
+name = "ShiftModels"
+
+[[lean_lib]]
+name = "HardyCertificate"
+
+[[lean_lib]]
+name = "AnalyticBoundary"
+
+[[lean_lib]]
+name = "RootChain"
+
+[[lean_lib]]
+name = "AnalyticCommutant"
+
+[[lean_lib]]
+name = "EsterleCommutant"
+
+[[lean_lib]]
+name = "HardyCommutant"
+
+[[lean_lib]]
+name = "AnalyticIndex"
+
+[[lean_lib]]
+name = "ShiftEquivalence"
+
+[[lean_lib]]
+name = "HPExample"
 
 [[lean_lib]]
 name = "Solution"

@@ -1,6 +1,9 @@
 module
 
 public import FibreResults
+public import RootChain
+public import HardyCorollary
+public import EsterleCommutant
 
 public section
 
@@ -13,7 +16,7 @@ with density wᵖ unfolds the weighted space used in the proof.
 -/
 
 open scoped ENNReal
-open MeasureTheory
+open MeasureTheory Filter Topology
 
 namespace BWSRegistry
 
@@ -123,5 +126,154 @@ theorem finite_rank_hyperinvariant {𝕜 V : Type*} [RCLike 𝕜]
       ∀ B : lp (fun _ : ℤ => V) p →L[𝕜] lp (fun _ : ℤ => V) p,
         B ∘L T = T ∘L B → ∀ x ∈ M, B x ∈ M := by
   exact TI.finite_rank_hyperinvariant a T hT W R hWR hRW hs F hF hfin hb
+
+theorem root_subsequence_chain {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] [Nontrivial H] {p : ℝ≥0∞} [Fact (1 ≤ p)]
+    (A : ℤ → H →L[ℂ] H) (T : lp (fun _ : ℤ => H) p →L[ℂ] lp (fun _ : ℤ => H) p)
+    (hT : ∀ x (n : ℤ), T x (n + 1) = A n (x n))
+    (W : ℕ → H →L[ℂ] H) (hw : W 0 = 1) (hs : ∀ n, W (n + 1) = A n * W n)
+    (k : ℕ → ℕ) (hk : Tendsto k atTop atTop)
+    (L : H →L[ℂ] H)
+    (ht : ∀ x, Tendsto (fun j => ((star (W (k j)) * W (k j)) ^
+      ((2 * (k j : ℝ))⁻¹) : H →L[ℂ] H) x) atTop (𝓝 (L x))) :
+    ∃ M : ℝ → Submodule ℂ (lp (fun _ : ℤ => H) p), Monotone M ∧
+      (∀ s, IsClosed (M s : Set (lp (fun _ : ℤ => H) p))) ∧
+      (∀ s (C : lp (fun _ : ℤ => H) p →L[ℂ] lp (fun _ : ℤ => H) p),
+        (∃ K : ℝ, 0 ≤ K ∧ ∀ j x, ‖(T ^ k j) (C x)‖ ≤ K * ‖(T ^ k j) x‖) →
+        ∀ x ∈ M s, C x ∈ M s) ∧
+      ∀ s t c : ℝ, s < c → c < t → c ∈ spectrum ℝ L → M s < M t := by
+  exact TI.root_subsequence_chain A T hT W hw hs k hk L ht
+
+theorem root_subsequence_hyperinvariant {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] [Nontrivial H] {p : ℝ≥0∞} [Fact (1 ≤ p)]
+    (A : ℤ → H →L[ℂ] H) (T : lp (fun _ : ℤ => H) p →L[ℂ] lp (fun _ : ℤ => H) p)
+    (hT : ∀ x (n : ℤ), T x (n + 1) = A n (x n))
+    (W : ℕ → H →L[ℂ] H) (hw : W 0 = 1) (hs : ∀ n, W (n + 1) = A n * W n)
+    (k : ℕ → ℕ) (hk : Tendsto k atTop atTop)
+    (L : H →L[ℂ] H)
+    (ht : ∀ x, Tendsto (fun j => ((star (W (k j)) * W (k j)) ^
+      ((2 * (k j : ℝ))⁻¹) : H →L[ℂ] H) x) atTop (𝓝 (L x)))
+    (hL : ∀ t : ℝ, L ≠ algebraMap ℝ (H →L[ℂ] H) t) :
+    ∃ M : Submodule ℂ (lp (fun _ : ℤ => H) p),
+      IsClosed (M : Set (lp (fun _ : ℤ => H) p)) ∧ M ≠ ⊥ ∧ M ≠ ⊤ ∧
+      ∀ B : lp (fun _ : ℤ => H) p →L[ℂ] lp (fun _ : ℤ => H) p,
+        B ∘L T = T ∘L B → ∀ x ∈ M, B x ∈ M := by
+  exact TI.root_subsequence_hyperinvariant A T hT W hw hs k hk L ht hL
+
+theorem log_subsequence_hyperinvariant {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] [Nontrivial H] {p : ℝ≥0∞} [Fact (1 ≤ p)]
+    (A : ℤ → H →L[ℂ] H) (T : lp (fun _ : ℤ => H) p →L[ℂ] lp (fun _ : ℤ => H) p)
+    (hT : ∀ x (n : ℤ), T x (n + 1) = A n (x n))
+    (W : ℕ → H →L[ℂ] H) (hw : W 0 = 1) (hs : ∀ n, W (n + 1) = A n * W n)
+    (k : ℕ → ℕ) (hk : Tendsto k atTop atTop) (hu : ∀ j, IsUnit (W (k j)))
+    (L : H →L[ℂ] H) (hsa : IsSelfAdjoint L)
+    (ht : ∀ x, Tendsto (fun j => ((k j : ℝ)⁻¹ • CFC.log (CFC.abs (W (k j)))) x)
+      atTop (𝓝 (L x)))
+    (hL : ∀ t : ℝ, L ≠ algebraMap ℝ (H →L[ℂ] H) t) :
+    ∃ M : Submodule ℂ (lp (fun _ : ℤ => H) p),
+      IsClosed (M : Set (lp (fun _ : ℤ => H) p)) ∧ M ≠ ⊥ ∧ M ≠ ⊤ ∧
+      ∀ B : lp (fun _ : ℤ => H) p →L[ℂ] lp (fun _ : ℤ => H) p,
+        B ∘L T = T ∘L B → ∀ x ∈ M, B x ∈ M := by
+  exact TI.log_subsequence_hyperinvariant A T hT W hw hs k hk hu L hsa ht hL
+
+theorem commuting_positive_hyperinvariant {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] [Nontrivial H] {p : ℝ≥0∞} [Fact (1 ≤ p)]
+    (A : ℤ → H →L[ℂ] H) (T : lp (fun _ : ℤ => H) p →L[ℂ] lp (fun _ : ℤ => H) p)
+    (hT : ∀ x (n : ℤ), T x (n + 1) = A n (x n))
+    (θ : ℝ) (hθ : 0 < θ) (hb : ∀ n : ℕ, algebraMap ℝ (H →L[ℂ] H) θ ≤ A n)
+    (hc : ∀ m n : ℕ, Commute (A m) (A n)) (P : H →L[ℂ] H)
+    (ht : ∀ x, Tendsto (fun n : ℕ => A n x) atTop (𝓝 (P x)))
+    (hP : ∃ a b : ℝ, a ∈ spectrum ℝ P ∧ b ∈ spectrum ℝ P ∧ a < b) :
+    ∃ M : Submodule ℂ (lp (fun _ : ℤ => H) p),
+      IsClosed (M : Set (lp (fun _ : ℤ => H) p)) ∧ M ≠ ⊥ ∧ M ≠ ⊤ ∧
+      ∀ B : lp (fun _ : ℤ => H) p →L[ℂ] lp (fun _ : ℤ => H) p,
+        B ∘L T = T ∘L B → ∀ x ∈ M, B x ∈ M := by
+  exact TI.commuting_positive_hyperinvariant A T hT θ hθ hb hc P ht hP
+
+theorem hamid_pearcy_problem_4_4 {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] [Nontrivial H]
+    (P : ℤ → H →L[ℂ] H) (T : lp (fun _ : ℤ => H) 2 →L[ℂ] lp (fun _ : ℤ => H) 2)
+    (hT : ∀ x (j : ℤ), T x (j - 1) =
+      (if j < 0 then P j else if j ≤ 1 then 1 else P (j - 1)) (x j))
+    (θ : ℝ) (hθ : 0 < θ) (hθ1 : θ < 1)
+    (hp : ∀ n, 0 ≤ P n) (hb : ∀ n, spectrum ℝ (P n) ⊆ Set.Icc θ 1)
+    (hc : ∀ m n, Commute (P m) (P n))
+    (L : H →L[ℂ] H) (ht : ∀ x, Tendsto (fun n : ℕ => P (-(n : ℤ)) x) atTop (𝓝 (L x)))
+    (hl : θ ∈ spectrum ℝ L) (hu : 1 ∈ spectrum ℝ L) :
+    ∃ M : Submodule ℂ (lp (fun _ : ℤ => H) 2),
+      IsClosed (M : Set (lp (fun _ : ℤ => H) 2)) ∧ M ≠ ⊥ ∧ M ≠ ⊤ ∧
+      ∀ B : lp (fun _ : ℤ => H) 2 →L[ℂ] lp (fun _ : ℤ => H) 2,
+        B ∘L T = T ∘L B → ∀ x ∈ M, B x ∈ M := by
+  exact TI.hamid_pearcy_problem_4_4 P T hT θ hθ hθ1 hp hb hc L ht hl hu
+
+theorem hamid_pearcy_chain {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [CompleteSpace H] [Nontrivial H]
+    (P : ℤ → H →L[ℂ] H) (T : lp (fun _ : ℤ => H) 2 →L[ℂ] lp (fun _ : ℤ => H) 2)
+    (hT : ∀ x (j : ℤ), T x (j - 1) =
+      (if j < 0 then P j else if j ≤ 1 then 1 else P (j - 1)) (x j))
+    (θ : ℝ) (hθ : 0 < θ) (hθ1 : θ < 1)
+    (hp : ∀ n, 0 ≤ P n) (hb : ∀ n, spectrum ℝ (P n) ⊆ Set.Icc θ 1)
+    (hc : ∀ m n, Commute (P m) (P n))
+    (L : H →L[ℂ] H) (ht : ∀ x, Tendsto (fun n : ℕ => P (-(n : ℤ)) x) atTop (𝓝 (L x)))
+    (hL : Set.Icc θ 1 ⊆ spectrum ℝ L) :
+    ∃ M : ℝ → Submodule ℂ (lp (fun _ : ℤ => H) 2), StrictMonoOn M (Set.Ioo θ 1) ∧
+      ∀ r ∈ Set.Ioo θ 1, IsClosed (M r : Set (lp (fun _ : ℤ => H) 2)) ∧
+        M r ≠ ⊥ ∧ M r ≠ ⊤ ∧
+        ∀ C : lp (fun _ : ℤ => H) 2 →L[ℂ] lp (fun _ : ℤ => H) 2,
+          C ∘L T = T ∘L C → ∀ x ∈ M r, C x ∈ M r := by
+  exact TI.hamid_pearcy_chain P T hT θ hθ hθ1 hp hb hc L ht hL
+
+theorem zero_free_noncyclic (σ : ℕ → ℝ) (hpos : ∀ n, 0 < σ n)
+    (hadj : ∃ C : ℝ, (∀ n, σ (n + 1) ≤ C * σ n) ∧ ∀ n, σ n ≤ C * σ (n + 1))
+    (hb : Tendsto (fun n : ℕ => (⨆ p : ℕ, σ p / σ (n + p)) ^ (n : ℝ)⁻¹) atTop (𝓝 1))
+    (hf : Tendsto (fun n : ℕ => (⨆ p : ℕ, σ (n + p) / σ p) ^ (n : ℝ)⁻¹) atTop (𝓝 1)) :
+    ∃ a : ℕ → ℂ, a 0 = 1 ∧ Summable (fun n : ℕ => ‖a n‖ ^ 2 * σ n ^ 2) ∧
+      (∀ z : ℂ, ‖z‖ < 1 → ∃ v : ℂ, v ≠ 0 ∧ HasSum (fun n => a n * z ^ n) v) ∧
+      ∃ δ : ℝ, 0 < δ ∧ ∀ p : Polynomial ℂ, ∃ r : ℝ, δ ≤ r ∧ HasSum
+        (fun n : ℕ => ‖(if n = 0 then (1 : ℂ) else 0) -
+          ∑ j ∈ Finset.range (n + 1), p.coeff j * a (n - j)‖ ^ 2 * σ n ^ 2) r := by
+  exact TI.zero_free_noncyclic σ hpos hadj hb hf
+
+theorem analytic_noncyclic {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℂ E] [CompleteSpace E]
+    (V : ℂ → E →L[ℂ] ℂ)
+    (ha : ∀ x : E, ∀ z : ℂ, ‖z‖ < 1 → AnalyticAt ℂ (fun w => V w x) z)
+    (Z : E →L[ℂ] E) (hZ : ∀ x z, ‖z‖ < 1 → V z (Z x) = z * V z x)
+    (u : E) (hu₀ : V 0 u = 1) (hu : ∀ z : ℂ, ‖z‖ < 1 → V z u ≠ 0) :
+    ∃ f : E, V 0 f = 1 ∧ (∀ z : ℂ, ‖z‖ < 1 → V z f ≠ 0) ∧
+      (Submodule.span ℂ (Set.range fun n : ℕ => (Z ^ n) f)).topologicalClosure ≠ ⊤ ∧
+      u - (2 : ℂ) • Z u ∉ closure {x : E | ∃ C : ℝ, 0 ≤ C ∧
+        ∀ z : ℂ, ‖z‖ < 1 → ‖V z x‖ ≤ C * ‖V z f‖} := by
+  exact TI.analytic_noncyclic V ha Z hZ u hu₀ hu
+
+theorem esterle_division {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℂ E] [CompleteSpace E]
+    [Nontrivial E] (V : ℂ → E →ₗ[ℂ] ℂ)
+    (ha : ∀ x : E, ∀ z : ℂ, ‖z‖ < 1 → AnalyticAt ℂ (fun w => V w x) z)
+    (he : ∀ x y : E, (∀ z : ℂ, ‖z‖ < 1 → V z x = V z y) → x = y)
+    (Z T : E →L[ℂ] E) (hZ : ∀ x z, ‖z‖ < 1 → V z (Z x) = z * V z x)
+    (hT : ∀ x z, ‖z‖ < 1 → V z x - V 0 x = z * V z (T x))
+    (hs : ∀ w ∈ spectrum ℂ T, ‖w‖ ≤ 1) :
+    ∃ f : E, V 0 f = 1 ∧ (∀ z : ℂ, ‖z‖ < 1 → V z f ≠ 0) ∧
+      let M := (Submodule.span ℂ (Set.range fun n : ℕ => (Z ^ n) f)).topologicalClosure
+      IsClosed (M : Set E) ∧ M ≠ ⊥ ∧ M ≠ ⊤ ∧ (∀ x ∈ M, Z x ∈ M) ∧
+        ∀ a : ℂ, ‖a‖ < 1 → ∀ x ∈ M, V a x = 0 → ∃ y ∈ M, Z y - a • y = x := by
+  exact TI.esterle_division V ha he Z T hZ hT hs
+
+theorem esterle_hyperinvariant {E : Type*} [NormedAddCommGroup E]
+    [NormedSpace ℂ E] [CompleteSpace E]
+    [Nontrivial E] (V : ℂ → E →ₗ[ℂ] ℂ)
+    (ha : ∀ x : E, ∀ z : ℂ, ‖z‖ < 1 → AnalyticAt ℂ (fun w => V w x) z)
+    (he : ∀ x y : E, (∀ z : ℂ, ‖z‖ < 1 → V z x = V z y) → x = y)
+    (Z T : E →L[ℂ] E) (hZ : ∀ x z, ‖z‖ < 1 → V z (Z x) = z * V z x)
+    (hT : ∀ x z, ‖z‖ < 1 → V z x - V 0 x = z * V z (T x))
+    (hs : ∀ w ∈ spectrum ℂ T, ‖w‖ ≤ 1) :
+    ∃ f : E, V 0 f = 1 ∧ (∀ z : ℂ, ‖z‖ < 1 → V z f ≠ 0) ∧
+      ∃ M : Submodule ℂ E, (M : Set E) = closure {x : E | ∃ K : ℝ, 0 ≤ K ∧
+        ∀ z : ℂ, ‖z‖ < 1 → ‖V z x‖ ≤ K * ‖V z f‖} ∧
+      IsClosed (M : Set E) ∧ M ≠ ⊥ ∧ M ≠ ⊤ ∧
+      (∀ C : E →L[ℂ] E, C ∘L Z = Z ∘L C → ∀ x ∈ M, C x ∈ M) ∧
+      ∀ a : ℂ, ‖a‖ < 1 → ∀ x ∈ M, V a x = 0 → ∃ y ∈ M, Z y - a • y = x := by
+  exact TI.esterle_hyperinvariant V ha he Z T hZ hT hs
 
 end BWSRegistry

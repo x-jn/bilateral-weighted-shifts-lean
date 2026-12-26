@@ -12,6 +12,13 @@ ROOT = Path(__file__).resolve().parent.parent
 LEAN = ROOT / "lean"
 MODULES = ["TranslationInvariant", "Extensions", "RealScalars", "Hardy", "Decay", "Growth", "HardyExtension", "HardyIndex", "HardyDivision", "Fourier", "Countable", "Commutant", "FamilyTopology", "Coordinates"]
 MODULES += ["FibreRange", "FibreBound", "FibrePair", "FibreCondition", "FibreSimilarity", "FibreShift", "FibreResults", "Reflection", "WeightGrowth"]
+MODULES += ["SpectralCut", "StrongCalculus", "ProductRoots", "PositiveMeans", "ShiftGrowth"]
+MODULES += ["HamidPearcy", "HardyExtremal", "HardyCompact", "HardyCyclic", "HardyMinimum"]
+MODULES += ["HardySeparation", "HardyResult", "Variational", "AnalyticClosed", "HardyGenerated"]
+MODULES += ["HardyPolynomial", "HardyCorollary", "AnalyticOrbit", "AnalyticResult", "BackwardResolvent"]
+MODULES += ["ClosedOrbit", "Esterle", "HardyDensity", "HardyBoundary", "ShiftModels"]
+MODULES += ["HardyCertificate", "AnalyticBoundary", "RootChain", "AnalyticCommutant", "EsterleCommutant"]
+MODULES += ["HardyCommutant", "AnalyticIndex", "ShiftEquivalence", "HPExample"]
 PROOF_MODULES = [*MODULES, "Solution"]
 LAKE_MODULES = [*PROOF_MODULES, "Challenge"]
 REGISTRY = {
@@ -21,6 +28,11 @@ REGISTRY = {
         "gbws_hyperinvariant", "finite_multiplicity_hyperinvariant", "lcg_left_action",
         "real_finite_multiplicity_hyperinvariant", "finite_multiplicity_similarity",
         "finite_rank_hyperinvariant",
+        "root_subsequence_chain", "root_subsequence_hyperinvariant",
+        "log_subsequence_hyperinvariant", "commuting_positive_hyperinvariant",
+        "hamid_pearcy_problem_4_4", "hamid_pearcy_chain",
+        "zero_free_noncyclic", "analytic_noncyclic",
+        "esterle_division", "esterle_hyperinvariant",
     )
 }
 LOCK = "58c6d92675d93a780d1d024facde5bed30d899562420ae0a9f2bc5fb60d97e13"
@@ -49,6 +61,40 @@ TI.hasNHS_of_shift
 TI.real_finite_multiplicity_hyperinvariant
 TI.finite_multiplicity_similarity
 TI.finite_rank_hyperinvariant
+TI.root_subsequence_chain
+TI.root_subsequence_hyperinvariant
+TI.log_subsequence_hyperinvariant
+TI.commuting_positive_hyperinvariant
+TI.hamid_pearcy_problem_4_4
+TI.hamid_pearcy_chain
+TI.zero_free_noncyclic
+TI.analytic_noncyclic
+TI.esterle_division
+TI.esterle_hyperinvariant
+TI.Hardy.zeroFree_noncyclic
+TI.Hardy.single_generator
+TI.Hardy.corollary
+TI.Hardy.closest_functional
+TI.Hardy.dominated_density_iff
+TI.Hardy.dense_noncyclic
+TI.analytic_separation
+TI.analytic_boundary_iff
+TI.Spectral.root_power_chain
+TI.hamid_pearcy_complex
+TI.hamid_pearcy_operator
+TI.onto_not_hyperinvariant
+TI.onto_of_hyperinvariant
+TI.hyperinvariant_of_intertwining
+TI.hyperinvariant_chain_of_intertwining
+TI.hamid_pearcy_unitary_chain
+TI.HPExample.fibre
+TI.HPExample.hypotheses
+TI.HPExample.constant_example
+TI.Hardy.commutes_iff_mem_polynomial_closure
+TI.Hardy.hyperinvariant_of_invariant
+TI.Hardy.hyperinvariant_generator
+TI.quotient_of_division
+TI.esterle_two_spaces
 """.split())
 
 
@@ -96,6 +142,7 @@ def check_config():
 def source_digests():
     files = [LEAN / (m + ".lean") for m in PROOF_MODULES]
     files.append(ROOT / "docs" / "declarations.tsv")
+    files.append(ROOT / "checks" / "Acceptance.lean")
     files += [ROOT / "scripts" / name for name in ("verify.sh", "audit.py", "replay.py")]
     return {f: hashlib.sha256(f.read_bytes()).digest() for f in files}
 
@@ -155,9 +202,13 @@ def reference():
     require(hashlib.sha256(original).hexdigest()
             == "4d98f4032557927d708a010787c34b333985e7aa5462cbdaf2b7e3e22c1ab143",
             "the v1 declaration table changed")
-    require(hashlib.sha256(data).hexdigest()
+    version_two = b"".join(data.splitlines(keepends=True)[:350])
+    require(hashlib.sha256(version_two).hexdigest()
             == "289a77ff7e3538223dad39bd36c948074f8b38005d05643c1897cdb1c9557df6",
-            "the extended declaration table changed")
+            "the v2 declaration table changed")
+    require(hashlib.sha256(data).hexdigest()
+            == "53cea33ee98fd839ccf83fd710de0ad24ffd2a5010ffc6f403d305511dca9faa",
+            "the v3 declaration table changed")
     lines = data.decode("utf-8").splitlines()
     require(lines[0] == "Declaration\tModule\tAxioms\tChecked type", "invalid declaration table")
     result = {}
@@ -313,7 +364,13 @@ def main():
     print(version)
     require("version 4.37.1," in version, "unexpected active toolchain")
     run("lake", "--version")
-    run("lake", "exe", "cache", "get")
+    # Fetch the locked Mathlib cache only if the prescribed probe fails.
+    try:
+        run("lake", "--no-build", "build", "+Mathlib:olean")
+    except subprocess.CalledProcessError:
+        check_deps(deps, True)
+        run("lake", "exe", "cache", "get")
+        run("lake", "--no-build", "build", "+Mathlib:olean")
     check_deps(deps, True)
     run("lake", "build", "TranslationInvariant", "Extensions")
     run("lake", "build")
@@ -321,6 +378,7 @@ def main():
     results = audit(names)
     compare_results(results)
     solution = audit_solution()
+    run("lake", "env", "lean", "-DwarningAsError=true", "../checks/Acceptance.lean")
     # Replay the complete modules, including private lemmas, from their imports.
     output = run("lake", "env", "leanchecker", "--verbose", *PROOF_MODULES, capture=True)
     print(output, end="", flush=True)
@@ -336,7 +394,7 @@ def main():
     if opts.report:
         with opts.report.open("x") as output:
             output.write(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
-    print(f"Checked {len(results)} original declarations and {len(solution)} Solution theorems, "
+    print(f"Checked {len(results)} TI declarations and {len(solution)} Solution theorems, "
           f"{len(PROOF_MODULES)} proof modules replayed.")
 
 

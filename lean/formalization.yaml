@@ -1,253 +1,423 @@
-version: "v0.4"
-
+version: v0.4
 project:
-  name: "Every bilateral weighted shift has a nontrivial hyperinvariant subspace"
+  name: Every bilateral weighted shift has a nontrivial hyperinvariant subspace
   description: >-
-    Every nonzero bilateral shift with complex scalar weights on a Hilbert
-    space has a nonzero proper closed subspace invariant under every bounded
-    operator commuting with the shift. Individual weights may vanish.
-    The development proves a quantitative theorem on sequences with
-    vanishing cross-correlation, treats generalized bilateral shifts on
-    complex Banach spaces and operator weights of finite multiplicity on
-    ℓᵖ for 1 ≤ p ≤ ∞, and constructs a common nontrivial closed invariant
-    subspace for all left translations on weighted Lᵖ spaces on nontrivial
-    locally compact Hausdorff groups for 1 ≤ p < ∞. The group result uses
-    regular left Haar measure and positive Borel weights with local upper
-    and lower bounds and bounded ratios under each left translation.
-    This revision also treats real finite multiplicity, diagonal similarity
-    in the transitive case and a finite-rank criterion over either field
-    on Banach fibres of arbitrary dimension.
-  license: "CC-BY-4.0"
-  authors: ["Jianuo Xu"]
-  responsible_maintainers: ["Jianuo Xu"]
-
+    Every nonzero bilateral shift with complex scalar weights on a Hilbert space has a nonzero
+    proper closed subspace invariant under every bounded operator commuting with the shift.
+    Individual weights may vanish. The development proves a quantitative theorem on sequences
+    with vanishing cross-correlation, treats generalized bilateral shifts on complex Banach
+    spaces and operator weights of finite multiplicity on ℓᵖ for 1 ≤ p ≤ ∞, and constructs a
+    common nontrivial closed invariant subspace for all left translations on weighted Lᵖ spaces
+    on nontrivial locally compact Hausdorff groups for 1 ≤ p < ∞. The group result uses regular
+    left Haar measure and positive Borel weights with local upper and lower bounds and bounded
+    ratios under each left translation. The proofs also cover real finite multiplicity, diagonal
+    similarity in the transitive case and a finite-rank criterion over either field on Banach
+    fibres of arbitrary dimension. A strong subsequential limit of positive product roots on
+    one complex Hilbert fibre gives a family of common invariant subspaces. Applied to Hamid
+    and Pearcy’s Problem 4.4, this yields a strictly increasing family of hyperinvariant subspaces.
+    For every Esterle–Volberg weight in S⁺ there is a single normalized zero-free noncyclic
+    function. The development also treats spaces of holomorphic functions with bounded forward
+    and backward shifts.
+  license: CC-BY-4.0
+  authors:
+  - Jianuo Xu
+  responsible_maintainers:
+  - Jianuo Xu
 classification:
-  arxiv: ["math.FA"]
-  msc2020: ["47A15", "47B37", "43A15", "46E30"]
-
+  arxiv:
+  - math.FA
+  msc2020:
+  - 47A15
+  - 47B37
+  - 43A15
+  - 46E30
+  - 30H10
 sources:
-  - title: "Every bilateral weighted shift has a nontrivial hyperinvariant subspace"
-    authors: ["Jianuo Xu"]
-    type: paper
-    relationship: formalizes
-    id: "sha256:44929c75becc9b56be8dd80d5df5b0a439855b53cefe6c8b4e9e0ce51504788f"
-    location: >-
-      This repository, paper/main.tex, Theorems 1 and 3–5, Remarks 13 and 17
-      and the correspondence table in Section 8. The identifier is the SHA-256
-      digest of the TeX source in this revision.
-    note: >-
-      The revised paper and Lean development are by the same project.
-      This source adds three comparison statements to the earlier version.
-      Priority has not been established.
-  - title: "Every bilateral weighted shift has a nontrivial hyperinvariant subspace"
-    authors: ["Jianuo Xu"]
-    type: paper
-    relationship: formalizes
-    id: "https://hexagonmath.org/2612.07899v1"
-    location: "Version 1, Sections 1–5, 25 December 2026."
-    note: >-
-      The first six comparison statements are retained from this version.
-      The real finite-fibre theorem, similarity and finite-rank criterion
-      are additions in the revised manuscript supplied with this repository.
-  - title: "Weighted shift operators and analytic function theory"
-    authors: ["A. L. Shields"]
-    type: other
-    relationship: background
-    id: "https://doi.org/10.1090/surv/013/02"
-    location: "Topics in Operator Theory, Mathematical Surveys 13 (1974), pp. 49–128, Question 23."
-    note: "The identification of Question 23 follows Atzmon's account on p. 1410."
-  - title: "Reducible representations of abelian groups"
-    authors: ["A. Atzmon"]
-    type: paper
-    relationship: background
-    id: "https://doi.org/10.5802/aif.1859"
-    location: "Annales de l'Institut Fourier 51 (2001), pp. 1409–1410 and Theorem 3."
-    note: >-
-      Relates the weighted translation problem on the integers at p = 2
-      to Shields's question and treats a class of weights on abelian groups.
-  - title: "On the existence of hyperinvariant subspaces"
-    authors: ["A. Atzmon"]
-    type: paper
-    relationship: background
-    id: "https://jot.theta.ro/jot/archive/1984-011-001/1984-011-001-001.pdf"
-    location: "Journal of Operator Theory 11 (1984), Section 5, Theorem 5.1, p. 32."
-    note: >-
-      Discusses the generalized shifts considered in Theorem 3 and proves
-      earlier cases, including the case where the weight moduli have infimum
-      zero. The Lean development supplies the argument for this case.
-
+- title: Every bilateral weighted shift has a nontrivial hyperinvariant subspace
+  authors:
+  - Jianuo Xu
+  type: paper
+  relationship: formalizes
+  id: sha256:28918e7b4dfe1097e47c1633152fbe3e36294b3423541ca97394939a30abe6ff
+  location: The included paper/main.tex, Sections 1–10. The identifier is the SHA-256 of the
+    source of the third revision.
+  note: >-
+    This project supplies both the manuscript and the Lean development. The nineteen selected
+    statements are listed below. The discussion of related work in Sections 1, 8 and 9 distinguishes
+    new arguments from consequences of earlier results. No priority claim is made.
+- title: Every bilateral weighted shift has a nontrivial hyperinvariant subspace
+  authors: &id001
+  - Jianuo Xu
+  type: paper
+  relationship: formalizes
+  id: https://hexagonmath.org/2612.07899v2
+  location: Version 2, Sections 1–8, 25 December 2026.
+  note: >-
+    The first nine comparison statements are preserved, including the three additions in Remarks
+    13 and 17. The proof using the intersection consequence of Theorem 5.8 of Esterle and Volberg
+    retains that input. Version 3 supplies a separate direct proof of Corollary 6.
+- title: Every bilateral weighted shift has a nontrivial hyperinvariant subspace
+  authors: *id001
+  type: paper
+  relationship: formalizes
+  id: https://hexagonmath.org/2612.07899v1
+  location: Version 1, Sections 1–5, 25 December 2026.
+  note: The first six comparison statements are retained from this version.
+- title: Weighted shift operators and analytic function theory
+  authors:
+  - A. L. Shields
+  type: other
+  relationship: background
+  id: https://doi.org/10.1090/surv/013/02
+  location: Topics in Operator Theory, Mathematical Surveys 13 (1974), pp. 49–128, Question
+    23.
+  note: The identification of Question 23 follows Atzmon's account on p. 1410.
+- title: Reducible representations of abelian groups
+  authors:
+  - A. Atzmon
+  type: paper
+  relationship: background
+  id: https://doi.org/10.5802/aif.1859
+  location: Annales de l'Institut Fourier 51 (2001), pp. 1409–1410 and Theorem 3.
+  note: >-
+    Relates the weighted translation problem on the integers at p = 2 to Shields's question
+    and treats a class of weights on abelian groups.
+- title: On the existence of hyperinvariant subspaces
+  authors:
+  - A. Atzmon
+  type: paper
+  relationship: background
+  id: https://jot.theta.ro/jot/archive/1984-011-001/1984-011-001-001.pdf
+  location: Journal of Operator Theory 11 (1984), Section 5, Theorem 5.1, p. 32.
+  note: >-
+    Discusses the generalized shifts considered in Theorem 3 and proves earlier cases, including
+    the case where the weight moduli have infimum zero. The Lean development supplies the argument
+    for this case.
+- title: Hyperinvariant subspaces for some operator-weighted bilateral shifts
+  authors:
+  - S. M. Hamid
+  - C. Pearcy
+  type: paper
+  relationship: background
+  id: https://acta.hu/download.phtml?id=2912
+  location: Acta Sci. Math. (Szeged) 72 (2006), pp. 665–667 and 672–675, Problem 4.4.
+  note: >-
+    The original matrix shifts to the left and contains two central identities. Corollary 21
+    needs only the negative limit.
+- title: Asymptotically holomorphic functions and translation invariant subspaces of weighted
+    Hilbert spaces of sequences
+  authors:
+  - J. Esterle
+  - A. Volberg
+  type: paper
+  relationship: background
+  id: https://doi.org/10.1016/S0012-9593(02)01088-1
+  location: Ann. Sci. École Norm. Sup. (4) 35 (2002), pp. 191, 214 and 218.
+  note: Theorem 23 treats the single-function question just after Problem 3 independently of
+    their representation theorem.
+- title: Do some nontrivial closed z-invariant subspaces have the division property?
+  authors:
+  - J. Esterle
+  type: paper
+  relationship: background
+  id: https://doi.org/10.1090/spmj/1724
+  location: English version, St. Petersburg Math. J. 33 (2022), pp. 711–738.
+  note: Corollary 25 and Theorem 27 use the backward spectral bound. Evaluation continuity is
+    derived.
+- title: Asymptotic numerical ranges and invariant subspaces of operators
+  authors:
+  - Y. Ji
+  - B. Yang
+  type: paper
+  relationship: background
+  id: https://arxiv.org/abs/2608.21553v2
+  location: Version 2, Proposition 3.4.
+  note: >-
+    Section 8 also deduces existence in Problem 4.4 by a fixed-vector test. The Lean proof uses
+    continuous cutoffs instead.
+- title: Invariant subspaces and the exponential map
+  authors:
+  - A. Atzmon
+  - G. Godefroy
+  - N. J. Kalton
+  type: paper
+  relationship: background
+  id: https://doi.org/10.1023/B:POST.0000042837.92132.73
+  location: Positivity 8 (2004), proof of Theorem 1, pp. 101–102.
+  note: >-
+    Their proof gives another qualitative route to a zero-free noncyclic function. The Lean
+    proof gives a quantitative separation result.
 related_formalizations:
-  - id: "https://github.com/x-jn/bilateral-weighted-shifts-lean/tree/d831ca40aeacc04fefe71bdad2f018b47415b20d/lean"
-    relationship: builds-on
-    note: >-
-      Version 1.0.0 of this development. The original 14 TI modules, 336
-      reviewed declarations and six comparison statements are preserved.
-      This revision includes the substantive proofs of all three additions.
-
+- id: https://github.com/x-jn/bilateral-weighted-shifts-lean/tree/58991889ca801cfbd3086b07294e67808af701be/lean
+  relationship: builds-on
+  note: >-
+    All twenty-three TI modules, the first 349 declaration rows and nine comparison targets
+    are retained from version 2. The ten further targets are proved in this development.
+- id: https://github.com/x-jn/bilateral-weighted-shifts-lean/tree/d831ca40aeacc04fefe71bdad2f018b47415b20d/lean
+  relationship: builds-on
+  note: The first fourteen TI modules, 336 declarations and six comparison statements are retained
+    from version 1.
 status:
   scope: >-
-    Comparator selects the nine BWSRegistry theorems below. Challenge states
-    them independently using Mathlib objects and Solution proves them from TI.
-    The counts exclude the nine intentional holes in Challenge. Each selected
-    theorem is proved without a literature hypothesis. The wider development
-    also includes conditional deductions outside this selection. Corollary 6
-    uses the intersection consequence of Esterle–Volberg, Theorem 5.8.
-    Remark 14 uses the Cartwright–Levinson theorem for continuous densities.
-    Remark 15 uses Esterle–Volberg, Theorem 6.1. Section 8 of the paper and
-    docs/coverage.tsv describe these boundaries. The final example in
-    Remark 17 cites an external counterexample and is outside the comparison.
+    Comparator selects nineteen statements in BWSRegistry. Their Solution proofs and all dependencies
+    have zero proof holes. The independent Mathlib-only Challenge file states the same targets
+    with one intentional proof hole each. It is excluded from the counts and from proof imports.
+    No selected proof takes an external literature assertion as a hypothesis. Elsewhere, the
+    first proof of Corollary 6 uses an intersection assertion from Esterle–Volberg, Theorem
+    5.8. TI.Hardy.corollary proves it independently via Theorem 23. Remarks 14 and 15 retain
+    explicit hypotheses for the continuous-density Cartwright–Levinson theorem and Esterle–Volberg,
+    Theorem 6.1, respectively. The example concluding Remark 17 and the example in Remark 22
+    are written arguments. Section 10 and docs/coverage.tsv detail the wider scope.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: ["propext", "Classical.choice", "Quot.sound"]
-
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
 automation:
   methods:
-    - method: agent
-      framework: "Codex"
-      models: ["Astra 6.3"]
-      tool_setup: "Codex with Astra 6.3 Ultra"
-    - method: agent
-      framework: "Claude Code"
-      models: ["Opus 5.6"]
-      tool_setup: "Claude Code with Opus 5.6"
+  - method: agent
+    framework: Codex
+    models:
+    - Astra 6.3
+    tool_setup: Codex with Astra 6.3 Ultra
+  - method: agent
+    framework: Claude Code
+    models:
+    - Opus 5.6
+    tool_setup: Claude Code with Opus 5.6
+  - method: agent
+    framework: Codex
+    models:
+    - GPT-6
+    tool_setup: Codex with GPT-6
   notes: >-
-    Jianuo Xu confirmed these tool and model descriptions for the project.
-    Claude Code contributed to the initial mathematical research, manuscript drafts and early Lean development. Codex contributed
-    to subsequent formalization, additional proofs, verification and
-    preparation of the comparison files. These roles describe the project
-    as a whole. Individual lemma discoveries are not attributed separately.
-
+    The first two entries reproduce the previous disclosure. Claude Code contributed to early
+    research, drafts and Lean proofs. Codex with Astra 6.3 Ultra contributed to subsequent proofs,
+    verification and comparison files. Codex with GPT-6 and parallel agents developed the additional
+    results, wrote and checked proofs, reviewed the literature, revised the paper and prepared
+    the third comparison. The work is primarily AI-generated. No human mathematical verification
+    or understanding is claimed.
 fidelity:
   divergences: >-
-    The first two statements give coordinate and Hilbert basis forms of
-    the same consequence. Hyperinvariance means one nonzero proper closed
-    linear subspace preserved by the full commutant over the indicated field.
-    Theorem 4 and its real version use the coordinate formula on every vector,
-    including at p = ∞. Finite-dimensional linear weights are continuous.
-    Theorem 5 uses the equivalent measure wᵖ dμ and gives a bounded left
-    action with explicit norm bounds. The last two statements use families
-    W and R with WR = RW = I at each index and allow arbitrary invertible W₀.
-    The recurrence gives individual invertibility of the weights. No uniform
-    bound on their inverses is required. Taking W₀ = I recovers Section 4.
-
+    The first two statements give coordinate and Hilbert basis forms of the same consequence.
+    Hyperinvariance means one nonzero proper closed linear subspace preserved by the full commutant
+    over the indicated field. Theorem 4 and its real version use the coordinate formula on every
+    vector, including at p = ∞. Finite-dimensional linear weights are continuous. Theorem 5
+    uses the equivalent measure wᵖ dμ and gives a bounded left action with explicit norm bounds.
+    Statements eight and nine use families W and R with WR = RW = I at each index and allow
+    arbitrary invertible W₀. The recurrence gives individual invertibility of the weights. No
+    uniform bound on their inverses is required. Taking W₀ = I recovers Section 4. In Section
+    8 real spectra of positive operators express the spectral inequalities. Reflection retains
+    the two identity blocks. Both the general root criterion and its logarithmic counterpart
+    use ordered forward products. The coefficient formulation of Theorem 23 asks for actual
+    sums and a single positive lower bound on squared polynomial errors. The Banach-space comparison
+    separates the closed polynomial span from the closure of bounded analytic products. The
+    two spaces may agree. Stronger quantitative, density, quotient and unitary transport results
+    are listed separately in docs/coverage.tsv.
 review:
   status: agent-reviewed
-  reviewers: ["Codex"]
+  reviewers:
+  - Codex
   notes: >-
-    A Codex agent who wrote neither comparison interface checked the nine
-    signatures, the proof calls and the mathematical assumptions. It also
-    contributed two supporting lemmas. The six earlier targets were compared
-    with the previous release. The three additions were checked for field,
-    dimension, invertibility, the p = ∞ endpoint and the order of conjugation.
-    The reviewed Challenge file has SHA-256
-    761d470ef8761d7129863b3cabfca7033baba6b903e2db356dface81e710c327.
-    This records agent review only. No human peer review is claimed.
-
+    Codex agents checked the spectral and analytic interfaces separately against the underlying
+    questions and the proof calls. Checks covered the order of products, singular weights, quantification
+    over all commuting operators, the two central blocks, the weight class, power series convergence,
+    the uniform polynomial gap and the distinction between the two closed spaces. The first
+    nine comparison signatures were checked against version 2. The reviewed Challenge file has
+    SHA-256 6238e2673f906856a7602dff02d5e223d3feaa8fa0824352e7fe13c86739ffb0. These are agent
+    checks only.
 alignment:
-  namespace: "BWSRegistry"
+  namespace: BWSRegistry
   statements:
-    - source: "Theorem 3, scalar Hilbert space case in coordinates, Sections 1 and 8"
-      lean: "BWSRegistry.shields_question_23"
-      module: "Solution"
-      implementation: "TI.shields_question_23"
-      implementation_module: "TranslationInvariant"
-      status: proved
-      note: >-
-        For every complex sequence a and nonzero bounded operator T on
-        complex ℓ²(ℤ) with (Tx)(n+1) = a(n)x(n) for all x and n, one closed
-        nonzero proper subspace is preserved by every bounded B with BT = TB.
-        Individual weights can be zero. No inverse or lower bound is assumed.
-    - source: "Theorem 3, Hilbert basis consequence, Sections 1 and 8"
-      lean: "BWSRegistry.hilbert_weighted_shift_hyperinvariant"
-      module: "Solution"
-      implementation: "TI.hilbert_weighted_shift_hyperinvariant"
-      implementation_module: "Extensions"
-      status: proved
-      note: >-
-        On any complex Hilbert space with an orthonormal basis (bₙ) indexed
-        by ℤ, a nonzero bounded A with A bₙ = αₙ bₙ₊₁ for arbitrary complex
-        weights has a nontrivial closed subspace invariant under its entire
-        commutant.
-    - source: "Theorem 1, Sections 1, 2 and 8"
-      lean: "BWSRegistry.exists_pair_exact"
-      module: "Solution"
-      implementation: "TI.exists_pair_exact"
-      implementation_module: "TranslationInvariant"
-      status: proved
-      note: >-
-        For φ on ℤ with real values and |φ(n+1)−φ(n)| ≤ L, set
-        K = √11 exp(8(L+2)). There are complex sequences f,y with f(0) = y(0) = 1,
-        |f(n)| ≤ K exp(φ(0)−φ(n))/(1+n²) and |y(n)| ≤ K exp(φ(n)−φ(0))/(1+n²).
-        For every integer m the series ∑ₙ f(n)y(n+m) converges absolutely
-        to zero. The product is bilinear.
-    - source: "Theorem 3, Sections 1, 3 and 8"
-      lean: "BWSRegistry.gbws_hyperinvariant"
-      module: "Solution"
-      implementation: "TI.gbws_hyperinvariant"
-      implementation_module: "Extensions"
-      status: proved
-      note: >-
-        In a complex Banach space let unit vectors (eₙ) indexed by ℤ have
-        dense linear span and uniformly bounded continuous biorthogonal
-        functionals. Every nonzero bounded A with A eₙ = αₙ eₙ₊₁ for complex
-        weights admits a nontrivial closed hyperinvariant subspace.
-    - source: "Theorem 4, Sections 1, 4 and 8"
-      lean: "BWSRegistry.finite_multiplicity_hyperinvariant"
-      module: "Solution"
-      implementation: "TI.finite_multiplicity_hyperinvariant"
-      implementation_module: "Extensions"
-      status: proved
-      note: >-
-        Let V be any finite-dimensional complex normed space and 1 ≤ p ≤ ∞.
-        A nonzero bounded T on ℓᵖ(ℤ,V) with (Tx)(n+1) = Aₙ(x(n)) for linear
-        maps Aₙ on V has a nontrivial closed hyperinvariant subspace. The
-        coordinate formula holds for all x and all n, including at p = ∞.
-    - source: "Theorem 5, Sections 1, 5 and 8"
-      lean: "BWSRegistry.lcg_left_action"
-      module: "Solution"
-      implementation: "TI.lcg_left_action"
-      implementation_module: "Extensions"
-      status: proved
-      note: >-
-        Let G be a nontrivial locally compact Hausdorff group with regular
-        left Haar measure μ on the Borel sets and 1 ≤ p < ∞. Assume that a
-        positive Borel weight w is bounded above and away from zero on each
-        compact set and that w(sx)/w(x) is bounded in x for each s. On complex
-        Lᵖ(G,wᵖ dμ), the bounded operators L(s)F(x) = F(s⁻¹x) almost
-        everywhere have norms at most any corresponding ratio bound.
-        They satisfy L(1) = I and L(s)L(t) = L(st). One closed nonzero proper
-        subspace M satisfies L(s)M = M for every s.
-    - source: "Remark 13, real form of Theorem 4, Sections 4, 7 and 8"
-      lean: "BWSRegistry.real_finite_multiplicity_hyperinvariant"
-      module: "Solution"
-      implementation: "TI.real_finite_multiplicity_hyperinvariant"
-      implementation_module: "FibreResults"
-      status: proved
-      note: >-
-        A nonzero bounded weighted shift on ℓᵖ(ℤ,V) with V a finite-dimensional
-        real normed space and 1 ≤ p ≤ ∞ has a nontrivial closed hyperinvariant
-        real subspace. The individual weights can be singular.
-    - source: "Remark 13, bounded condition numbers and similarity, Sections 4 and 7"
-      lean: "BWSRegistry.finite_multiplicity_similarity"
-      module: "Solution"
-      implementation: "TI.finite_multiplicity_similarity"
-      implementation_module: "FibreResults"
-      status: proved
-      note: >-
-        On a nonzero finite-dimensional real or complex fibre assume that for
-        each nonzero u and nonzero functional φ some B with bounded conjugates
-        Wₙ B Rₙ satisfies φ(Bu) ≠ 0. Then the condition numbers are uniformly
-        bounded. The diagonal isomorphism with blocks Wₙ/‖Wₙ‖ conjugates T to
-        the shift with scalar weights ‖Wₙ₊₁‖/‖Wₙ‖ for 1 ≤ p ≤ ∞.
-    - source: "Remark 17, finite-rank criterion, Sections 4, 7 and 8"
-      lean: "BWSRegistry.finite_rank_hyperinvariant"
-      module: "Solution"
-      implementation: "TI.finite_rank_hyperinvariant"
-      implementation_module: "FibreResults"
-      status: proved
-      note: >-
-        On any real or complex Banach fibre let T be a bounded weighted
-        shift for 1 ≤ p ≤ ∞. Given products Wₙ with inverses Rₙ as above,
-        if some nonzero finite-rank bounded operator F has uniformly
-        bounded conjugates Wₙ F Rₙ then T has a nontrivial closed
-        hyperinvariant subspace. The hypothesis is sufficient only.
+  - source: Theorem 3, scalar Hilbert space case in coordinates, Sections 1 and 10
+    lean: BWSRegistry.shields_question_23
+    module: Solution
+    implementation: TI.shields_question_23
+    implementation_module: TranslationInvariant
+    status: proved
+    note: >-
+      For every complex sequence a and nonzero bounded operator T on complex ℓ²(ℤ) with (Tx)(n+1)
+      = a(n)x(n) for all x and n, one closed nonzero proper subspace is preserved by every bounded
+      B with BT = TB. Individual weights can be zero. No inverse or lower bound is assumed.
+  - source: Theorem 3, Hilbert basis consequence, Sections 1 and 10
+    lean: BWSRegistry.hilbert_weighted_shift_hyperinvariant
+    module: Solution
+    implementation: TI.hilbert_weighted_shift_hyperinvariant
+    implementation_module: Extensions
+    status: proved
+    note: >-
+      On any complex Hilbert space with an orthonormal basis (bₙ) indexed by ℤ, a nonzero bounded
+      A with A bₙ = αₙ bₙ₊₁ for arbitrary complex weights has a nontrivial closed subspace invariant
+      under its entire commutant.
+  - source: Theorem 1, Sections 1, 2 and 10
+    lean: BWSRegistry.exists_pair_exact
+    module: Solution
+    implementation: TI.exists_pair_exact
+    implementation_module: TranslationInvariant
+    status: proved
+    note: >-
+      For φ on ℤ with real values and |φ(n+1)−φ(n)| ≤ L, set K = √11 exp(8(L+2)). There are
+      complex sequences f,y with f(0) = y(0) = 1, |f(n)| ≤ K exp(φ(0)−φ(n))/(1+n²) and |y(n)|
+      ≤ K exp(φ(n)−φ(0))/(1+n²). For every integer m the series ∑ₙ f(n)y(n+m) converges absolutely
+      to zero. The product is bilinear.
+  - source: Theorem 3, Sections 1, 3 and 10
+    lean: BWSRegistry.gbws_hyperinvariant
+    module: Solution
+    implementation: TI.gbws_hyperinvariant
+    implementation_module: Extensions
+    status: proved
+    note: >-
+      In a complex Banach space let unit vectors (eₙ) indexed by ℤ have dense linear span and
+      uniformly bounded continuous biorthogonal functionals. Every nonzero bounded A with A
+      eₙ = αₙ eₙ₊₁ for complex weights admits a nontrivial closed hyperinvariant subspace.
+  - source: Theorem 4, Sections 1, 4 and 10
+    lean: BWSRegistry.finite_multiplicity_hyperinvariant
+    module: Solution
+    implementation: TI.finite_multiplicity_hyperinvariant
+    implementation_module: Extensions
+    status: proved
+    note: >-
+      Let V be any finite-dimensional complex normed space and 1 ≤ p ≤ ∞. A nonzero bounded
+      T on ℓᵖ(ℤ,V) with (Tx)(n+1) = Aₙ(x(n)) for linear maps Aₙ on V has a nontrivial closed
+      hyperinvariant subspace. The coordinate formula holds for all x and all n, including at
+      p = ∞.
+  - source: Theorem 5, Sections 1, 5 and 10
+    lean: BWSRegistry.lcg_left_action
+    module: Solution
+    implementation: TI.lcg_left_action
+    implementation_module: Extensions
+    status: proved
+    note: >-
+      Let G be a nontrivial locally compact Hausdorff group with regular left Haar measure μ
+      on the Borel sets and 1 ≤ p < ∞. Assume that a positive Borel weight w is bounded above
+      and away from zero on each compact set and that w(sx)/w(x) is bounded in x for each s.
+      On complex Lᵖ(G,wᵖ dμ), the bounded operators L(s)F(x) = F(s⁻¹x) almost everywhere have
+      norms at most any corresponding ratio bound. They satisfy L(1) = I and L(s)L(t) = L(st).
+      One closed nonzero proper subspace M satisfies L(s)M = M for every s.
+  - source: Remark 13, real form of Theorem 4, Sections 4, 7 and 10
+    lean: BWSRegistry.real_finite_multiplicity_hyperinvariant
+    module: Solution
+    implementation: TI.real_finite_multiplicity_hyperinvariant
+    implementation_module: FibreResults
+    status: proved
+    note: >-
+      A nonzero bounded weighted shift on ℓᵖ(ℤ,V) with V a finite-dimensional real normed space
+      and 1 ≤ p ≤ ∞ has a nontrivial closed hyperinvariant real subspace. The individual weights
+      can be singular.
+  - source: Remark 13, bounded condition numbers and similarity, Sections 4 and 7
+    lean: BWSRegistry.finite_multiplicity_similarity
+    module: Solution
+    implementation: TI.finite_multiplicity_similarity
+    implementation_module: FibreResults
+    status: proved
+    note: >-
+      On a nonzero finite-dimensional real or complex fibre assume that for each nonzero u and
+      nonzero functional φ some B with bounded conjugates Wₙ B Rₙ satisfies φ(Bu) ≠ 0. Then
+      the condition numbers are uniformly bounded. The diagonal isomorphism with blocks Wₙ/‖Wₙ‖
+      conjugates T to the shift with scalar weights ‖Wₙ₊₁‖/‖Wₙ‖ for 1 ≤ p ≤ ∞.
+  - source: Remark 17, finite-rank criterion, Sections 4, 7 and 10
+    lean: BWSRegistry.finite_rank_hyperinvariant
+    module: Solution
+    implementation: TI.finite_rank_hyperinvariant
+    implementation_module: FibreResults
+    status: proved
+    note: >-
+      On any real or complex Banach fibre let T be a bounded weighted shift for 1 ≤ p ≤ ∞. Given
+      products Wₙ with inverses Rₙ as above, if some nonzero finite-rank bounded operator F
+      has uniformly bounded conjugates Wₙ F Rₙ then T has a nontrivial closed hyperinvariant
+      subspace. The hypothesis is sufficient only.
+  - source: Theorem 18, Section 8, simultaneous invariant family
+    lean: BWSRegistry.root_subsequence_chain
+    module: Solution
+    implementation: TI.root_subsequence_chain
+    implementation_module: RootChain
+    status: proved
+    note: >-
+      For kⱼ → ∞, strong convergence of the positive Gram roots on one Hilbert fibre yields
+      an increasing family invariant under all operators with the sampled power bound. Inclusion
+      is strict across a spectral point.
+  - source: Theorem 18, Section 8, hyperinvariance
+    lean: BWSRegistry.root_subsequence_hyperinvariant
+    module: Solution
+    implementation: TI.root_subsequence_hyperinvariant
+    implementation_module: HamidPearcy
+    status: proved
+    note: >-
+      A nonscalar root limit gives one nonzero proper closed subspace invariant under every
+      commuting operator, even for singular weights and p = ∞.
+  - source: Corollary 19, Section 8
+    lean: BWSRegistry.log_subsequence_hyperinvariant
+    module: Solution
+    implementation: TI.log_subsequence_hyperinvariant
+    implementation_module: HamidPearcy
+    status: proved
+    note: >-
+      Strong subsequential convergence of the normalized logarithms of the absolute products
+      to a nonscalar self-adjoint operator suffices. Only the sampled products have to be invertible.
+  - source: Corollary 20, Section 8
+    lean: BWSRegistry.commuting_positive_hyperinvariant
+    module: Solution
+    implementation: TI.commuting_positive_hyperinvariant
+    implementation_module: HamidPearcy
+    status: proved
+    note: >-
+      Commuting forward weights bounded below by a positive multiple of the identity converge
+      strongly. Two distinct spectral points of their limit suffice.
+  - source: Corollary 21, Section 8, Problem 4.4
+    lean: BWSRegistry.hamid_pearcy_problem_4_4
+    module: Solution
+    implementation: TI.hamid_pearcy_problem_4_4
+    implementation_module: HamidPearcy
+    status: proved
+    note: >-
+      For the original Hamid–Pearcy matrix, both endpoints in the spectrum of the negative limit
+      suffice. Neither a positive tail limit nor a point-spectrum restriction is needed.
+  - source: Corollary 21, Section 8, strict chain
+    lean: BWSRegistry.hamid_pearcy_chain
+    module: Solution
+    implementation: TI.hamid_pearcy_chain
+    implementation_module: HamidPearcy
+    status: proved
+    note: >-
+      When the limiting spectrum contains [θ,1], the same left shift has a strictly increasing
+      family of nontrivial closed hyperinvariant subspaces indexed by (θ,1).
+  - source: Theorem 23, Section 9, coefficients
+    lean: BWSRegistry.zero_free_noncyclic
+    module: Solution
+    implementation: TI.zero_free_noncyclic
+    implementation_module: HardyCorollary
+    status: proved
+    note: >-
+      For each σ in S⁺ one normalized zero-free series belongs to the weighted space. For every
+      polynomial p the series of squared weighted errors for 1−pf converges to a value at least
+      δ for the same δ > 0.
+  - source: Theorem 24, Section 9, bounded coordinate multiplication
+    lean: BWSRegistry.analytic_noncyclic
+    module: Solution
+    implementation: TI.analytic_noncyclic
+    implementation_module: AnalyticResult
+    status: proved
+    note: >-
+      Given a normalized zero-free u, a normalized zero-free f has proper closed polynomial
+      span. The closure of all in-space bounded analytic multiples of f misses (1−2z)u.
+  - source: Corollary 25, Section 9
+    lean: BWSRegistry.esterle_division
+    module: Solution
+    implementation: TI.esterle_division
+    implementation_module: Esterle
+    status: proved
+    note: >-
+      On a nonzero Banach space of holomorphic functions with bounded forward and backward shifts
+      and backward spectrum in the closed disc, a normalized zero-free f generates a proper
+      closed invariant space admitting division.
+  - source: Theorem 27, Section 9
+    lean: BWSRegistry.esterle_hyperinvariant
+    module: Solution
+    implementation: TI.esterle_hyperinvariant
+    implementation_module: EsterleCommutant
+    status: proved
+    note: >-
+      Under the same shift hypotheses, the closure of the in-space bounded analytic multiples
+      of some normalized zero-free f is proper, hyperinvariant and admits division at every
+      point of the disc.

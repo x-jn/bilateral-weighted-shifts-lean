@@ -10,7 +10,17 @@
     "BWSRegistry.lcg_left_action",
     "BWSRegistry.real_finite_multiplicity_hyperinvariant",
     "BWSRegistry.finite_multiplicity_similarity",
-    "BWSRegistry.finite_rank_hyperinvariant"
+    "BWSRegistry.finite_rank_hyperinvariant",
+    "BWSRegistry.root_subsequence_chain",
+    "BWSRegistry.root_subsequence_hyperinvariant",
+    "BWSRegistry.log_subsequence_hyperinvariant",
+    "BWSRegistry.commuting_positive_hyperinvariant",
+    "BWSRegistry.hamid_pearcy_problem_4_4",
+    "BWSRegistry.hamid_pearcy_chain",
+    "BWSRegistry.zero_free_noncyclic",
+    "BWSRegistry.analytic_noncyclic",
+    "BWSRegistry.esterle_division",
+    "BWSRegistry.esterle_hyperinvariant"
   ],
   "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
 }

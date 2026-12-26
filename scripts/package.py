@@ -21,7 +21,8 @@ AUTHOR = "Jianuo Xu"
 MIB = 1024 * 1024
 LABELS = ("thm:pair cor:lp thm:gbws thm:matrix thm:group cor:EV lem:move lem:main "
           "rem:k rem:real prop:orbit rem:kappa rem:scalars rem:limits rem:countable "
-          "rem:unicellular rem:infinite").split()
+          "rem:unicellular rem:infinite thm:root cor:log cor:means cor:HP rem:moving "
+          "thm:single thm:banach cor:division thm:density thm:mult").split()
 
 
 def require(condition, message):
@@ -35,7 +36,7 @@ def sha(path):
 
 def create(archive):
     # A fixed timestamp and a stored member give an identical ZIP across zlib releases.
-    entry = ZipInfo("main.tex", date_time=(2026, 12, 25, 0, 0, 0))
+    entry = ZipInfo("main.tex", date_time=(2026, 12, 26, 0, 0, 0))
     entry.create_system = 3
     entry.external_attr = (stat.S_IFREG | 0o644) << 16
     with ZipFile(archive, "x", compression=ZIP_STORED) as bundle:
@@ -73,7 +74,7 @@ def run(command, cwd, env):
 
 def compile_tex(directory):
     env = {"PATH": os.environ["PATH"], "HOME": str(directory.parent),
-           "TZ": "UTC", "LC_ALL": "C", "SOURCE_DATE_EPOCH": "1798156800",
+           "TZ": "UTC", "LC_ALL": "C", "SOURCE_DATE_EPOCH": "1798243200",
            "FORCE_SOURCE_DATE": "1", "openin_any": "p", "openout_any": "p",
            "TEXMFHOME": str(directory.parent / "empty")}
     command = ["pdflatex", "-recorder", "-no-shell-escape", "-interaction=nonstopmode",
@@ -119,6 +120,7 @@ def inspect(directory, env):
     pages = int(fields["Pages"])
     source = (directory / "main.tex").read_text()
     require(re.findall(r"\\author\{([^}]+)\}", source) == [AUTHOR], "wrong author in source")
+    require(r"\date{Version 3, 26 December 2026}" in source, "revision or date mismatch")
     aux = (directory / "main.aux").read_text()
     nums = re.findall(r"^\\newlabel\{([^}]+)\}\{\{([^}]+)\}\{(\d+)\}", aux, re.M)
     labels = re.findall(r"\\label\{([^}]+)\}", source)
